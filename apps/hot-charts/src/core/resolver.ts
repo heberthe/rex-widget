@@ -66,7 +66,7 @@ function toFallbackVideoItem(item: RawChartItem): VideoItem {
 
 export async function loadStoredFallbackDetail(link: string): Promise<VideoItem | null> {
   const trimmed = link.trim();
-  if (!/^(?:tencent|youku|iqiyi|mgtv|bilibili):[a-zA-Z0-9_-]+$/.test(trimmed)) {
+  if (!/^(?:tencent|youku|iqiyi|mgtv|bilibili|douban):[a-zA-Z0-9_-]+$/.test(trimmed)) {
     throw new Error(`无法识别的详情链接: ${link}`);
   }
   return storage.getJson<VideoItem>(`${DETAIL_CACHE_PREFIX}${trimmed}`);

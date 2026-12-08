@@ -1,4 +1,4 @@
-export type ChartPlatform = "tencent" | "youku" | "iqiyi" | "mgtv" | "bilibili";
+export type ChartPlatform = "tencent" | "youku" | "iqiyi" | "mgtv" | "bilibili" | "douban";
 
 export type ChartMediaType = "movie" | "tv";
 

@@ -1,32 +1,521 @@
 [
   {
-    "title": "豆瓣榜单",
+    "title": "轮播图",
     "isActive": true,
-    "id": "a1b2c3d4-5678-4abc-9def-012345678901",
+    "id": "a1a1a1a1-b2b2-c3c3-d4d4-e5e5e5e5e5e5",
+    "items": [
+      {
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@feature/hot-charts/apps/hot-charts/hot-charts.js",
+        "functionId": "loadDoubanCharts",
+        "style": "fullWidthBackdrop",
+        "params": [{ "key": "chart", "value": "movie:热门" }],
+        "iconUrl": "",
+        "widgetBundleId": "baranwang.charts.hot",
+        "count": 8,
+        "name": "豆瓣热门电影",
+        "gridSize": [-1, 3],
+        "widgetId": "baranwang.charts.hot",
+        "subtitle": "实时热门电影排行榜",
+        "id": "c01-c01-c01-c01-c01c01c01c01",
+        "title": "豆瓣热门电影"
+      },
+      {
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@feature/hot-charts/apps/hot-charts/hot-charts.js",
+        "functionId": "loadTencentCharts",
+        "style": "fullWidthBackdrop",
+        "params": [{ "key": "chart", "value": "tv|hot_rank:HotPlay" }],
+        "iconUrl": "",
+        "widgetBundleId": "baranwang.charts.hot",
+        "count": 8,
+        "name": "腾讯视频热播",
+        "gridSize": [-1, 3],
+        "widgetId": "baranwang.charts.hot",
+        "subtitle": "腾讯视频热播排行榜",
+        "id": "c02-c02-c02-c02-c02c02c02c02",
+        "title": "腾讯视频热播"
+      },
+      {
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@feature/hot-charts/apps/hot-charts/hot-charts.js",
+        "functionId": "loadIqiyiCharts",
+        "style": "fullWidthBackdrop",
+        "params": [{ "key": "chart", "value": "tv|0" }],
+        "iconUrl": "",
+        "widgetBundleId": "baranwang.charts.hot",
+        "count": 8,
+        "name": "爱奇艺热播",
+        "gridSize": [-1, 3],
+        "widgetId": "baranwang.charts.hot",
+        "subtitle": "爱奇艺热播排行榜",
+        "id": "c03-c03-c03-c03-c03c03c03c03",
+        "title": "爱奇艺热播"
+      },
+      {
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@feature/hot-charts/apps/hot-charts/hot-charts.js",
+        "functionId": "loadDoubanCharts",
+        "style": "fullWidthBackdrop",
+        "params": [{ "key": "chart", "value": "movie:豆瓣高分" }],
+        "iconUrl": "",
+        "widgetBundleId": "baranwang.charts.hot",
+        "count": 8,
+        "name": "豆瓣高分电影",
+        "gridSize": [-1, 3],
+        "widgetId": "baranwang.charts.hot",
+        "subtitle": "豆瓣高分电影榜单",
+        "id": "c04-c04-c04-c04-c04c04c04c04",
+        "title": "豆瓣高分电影"
+      },
+      {
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@feature/hot-charts/apps/hot-charts/hot-charts.js",
+        "functionId": "loadDoubanTop250",
+        "style": "fullWidthBackdrop",
+        "params": [],
+        "iconUrl": "",
+        "widgetBundleId": "baranwang.charts.hot",
+        "count": 8,
+        "name": "豆瓣 Top250",
+        "gridSize": [-1, 3],
+        "widgetId": "baranwang.charts.hot",
+        "subtitle": "豆瓣电影 Top250 经典榜单",
+        "id": "c05-c05-c05-c05-c05c05c05c05",
+        "title": "豆瓣 Top250"
+      }
+    ]
+  },
+  {
+    "title": "继续观看",
+    "isActive": true,
+    "id": "a2a2a2a2-b2b2-c3c3-d4d4-e6e6e6e6e6e6",
+    "items": [
+      {
+        "widgetURL": "",
+        "functionId": "",
+        "style": "fullWidthWatchProgress",
+        "params": [],
+        "iconUrl": "",
+        "widgetBundleId": "",
+        "count": 0,
+        "name": "继续观看",
+        "gridSize": [-1, 3],
+        "widgetId": "",
+        "subtitle": "",
+        "id": "w01-w01-w01-w01-w01w01w01w01",
+        "title": "继续观看"
+      }
+    ]
+  },
+  {
+    "title": "正在热映",
+    "isActive": true,
+    "id": "a3a3a3a3-b2b2-c3c3-d4d4-e7e7e7e7e7e7",
     "items": [
       {
         "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@feature/hot-charts/apps/hot-charts/hot-charts.js",
         "functionId": "loadDoubanCharts",
         "style": "posterWall",
-        "params": [
-          { "key": "chart", "value": "movie:热门" }
-        ],
+        "params": [{ "key": "chart", "value": "movie:热门" }],
         "iconUrl": "",
         "widgetBundleId": "baranwang.charts.hot",
-        "count": 20,
-        "name": "热门榜单 - 豆瓣",
+        "count": 15,
+        "name": "豆瓣热门电影",
         "gridSize": [-1, 3],
         "widgetId": "baranwang.charts.hot",
-        "subtitle": "热门电影/剧集、高分经典与分类题材榜",
-        "id": "b2c3d4e5-6789-4abc-9def-123456789012",
-        "title": "豆瓣榜单"
+        "subtitle": "",
+        "id": "h01-h01-h01-h01-h01h01h01h01",
+        "title": "豆瓣热门"
+      },
+      {
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@feature/hot-charts/apps/hot-charts/hot-charts.js",
+        "functionId": "loadTencentCharts",
+        "style": "posterWall",
+        "params": [{ "key": "chart", "value": "movie|hot_rank:HotPlay" }],
+        "iconUrl": "",
+        "widgetBundleId": "baranwang.charts.hot",
+        "count": 15,
+        "name": "腾讯视频热映",
+        "gridSize": [-1, 3],
+        "widgetId": "baranwang.charts.hot",
+        "subtitle": "",
+        "id": "h02-h02-h02-h02-h02h02h02h02",
+        "title": "腾讯热映"
       }
     ]
   },
   {
-    "title": "豆瓣 Top250",
+    "title": "电视剧",
     "isActive": true,
-    "id": "c3d4e5f6-7890-4abc-9def-234567890123",
+    "id": "a4a4a4a4-b2b2-c3c3-d4d4-e8e8e8e8e8e8",
+    "items": [
+      {
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@feature/hot-charts/apps/hot-charts/hot-charts.js",
+        "functionId": "loadDoubanCharts",
+        "style": "posterWall",
+        "params": [{ "key": "chart", "value": "tv:热门" }],
+        "iconUrl": "",
+        "widgetBundleId": "baranwang.charts.hot",
+        "count": 15,
+        "name": "豆瓣热门剧集",
+        "gridSize": [-1, 3],
+        "widgetId": "baranwang.charts.hot",
+        "subtitle": "",
+        "id": "t01-t01-t01-t01-t01t01t01t01",
+        "title": "豆瓣热门"
+      },
+      {
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@feature/hot-charts/apps/hot-charts/hot-charts.js",
+        "functionId": "loadTencentCharts",
+        "style": "posterWall",
+        "params": [{ "key": "chart", "value": "tv|hot_rank:HotPlay" }],
+        "iconUrl": "",
+        "widgetBundleId": "baranwang.charts.hot",
+        "count": 15,
+        "name": "腾讯视频电视剧",
+        "gridSize": [-1, 3],
+        "widgetId": "baranwang.charts.hot",
+        "subtitle": "",
+        "id": "t02-t02-t02-t02-t02t02t02t02",
+        "title": "腾讯热播"
+      },
+      {
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@feature/hot-charts/apps/hot-charts/hot-charts.js",
+        "functionId": "loadIqiyiCharts",
+        "style": "posterWall",
+        "params": [{ "key": "chart", "value": "tv|0" }],
+        "iconUrl": "",
+        "widgetBundleId": "baranwang.charts.hot",
+        "count": 15,
+        "name": "爱奇艺电视剧",
+        "gridSize": [-1, 3],
+        "widgetId": "baranwang.charts.hot",
+        "subtitle": "",
+        "id": "t03-t03-t03-t03-t03t03t03t03",
+        "title": "爱奇艺热播"
+      }
+    ]
+  },
+  {
+    "title": "电影",
+    "isActive": true,
+    "id": "a5a5a5a5-b2b2-c3c3-d4d4-e9e9e9e9e9e9",
+    "items": [
+      {
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@feature/hot-charts/apps/hot-charts/hot-charts.js",
+        "functionId": "loadDoubanCharts",
+        "style": "posterWall",
+        "params": [{ "key": "chart", "value": "movie:豆瓣高分" }],
+        "iconUrl": "",
+        "widgetBundleId": "baranwang.charts.hot",
+        "count": 15,
+        "name": "豆瓣高分电影",
+        "gridSize": [-1, 3],
+        "widgetId": "baranwang.charts.hot",
+        "subtitle": "",
+        "id": "m01-m01-m01-m01-m01m01m01m01",
+        "title": "豆瓣高分"
+      },
+      {
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@feature/hot-charts/apps/hot-charts/hot-charts.js",
+        "functionId": "loadDoubanCharts",
+        "style": "posterWall",
+        "params": [{ "key": "chart", "value": "movie:经典" }],
+        "iconUrl": "",
+        "widgetBundleId": "baranwang.charts.hot",
+        "count": 15,
+        "name": "豆瓣经典电影",
+        "gridSize": [-1, 3],
+        "widgetId": "baranwang.charts.hot",
+        "subtitle": "",
+        "id": "m02-m02-m02-m02-m02m02m02m02",
+        "title": "豆瓣经典"
+      },
+      {
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@feature/hot-charts/apps/hot-charts/hot-charts.js",
+        "functionId": "loadTencentCharts",
+        "style": "posterWall",
+        "params": [{ "key": "chart", "value": "movie|hot_rank:HotPlay" }],
+        "iconUrl": "",
+        "widgetBundleId": "baranwang.charts.hot",
+        "count": 15,
+        "name": "腾讯视频电影",
+        "gridSize": [-1, 3],
+        "widgetId": "baranwang.charts.hot",
+        "subtitle": "",
+        "id": "m03-m03-m03-m03-m03m03m03m03",
+        "title": "腾讯电影"
+      }
+    ]
+  },
+  {
+    "title": "综艺",
+    "isActive": true,
+    "id": "a6a6a6a6-b2b2-c3c3-d4d4-f0f0f0f0f0f0",
+    "items": [
+      {
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@feature/hot-charts/apps/hot-charts/hot-charts.js",
+        "functionId": "loadDoubanCharts",
+        "style": "posterWall",
+        "params": [{ "key": "chart", "value": "tv:综艺" }],
+        "iconUrl": "",
+        "widgetBundleId": "baranwang.charts.hot",
+        "count": 15,
+        "name": "豆瓣热门综艺",
+        "gridSize": [-1, 3],
+        "widgetId": "baranwang.charts.hot",
+        "subtitle": "",
+        "id": "v01-v01-v01-v01-v01v01v01v01",
+        "title": "豆瓣综艺"
+      },
+      {
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@feature/hot-charts/apps/hot-charts/hot-charts.js",
+        "functionId": "loadMgtvCharts",
+        "style": "posterWall",
+        "params": [{ "key": "chart", "value": "tv|pianku:c2:a1:a1:a1" }],
+        "iconUrl": "",
+        "widgetBundleId": "baranwang.charts.hot",
+        "count": 15,
+        "name": "芒果TV综艺",
+        "gridSize": [-1, 3],
+        "widgetId": "baranwang.charts.hot",
+        "subtitle": "",
+        "id": "v02-v02-v02-v02-v02v02v02v02",
+        "title": "芒果综艺"
+      }
+    ]
+  },
+  {
+    "title": "动漫",
+    "isActive": true,
+    "id": "a7a7a7a7-b2b2-c3c3-d4d4-f1f1f1f1f1f1",
+    "items": [
+      {
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@feature/hot-charts/apps/hot-charts/hot-charts.js",
+        "functionId": "loadDoubanCharts",
+        "style": "posterWall",
+        "params": [{ "key": "chart", "value": "tv:日本动画" }],
+        "iconUrl": "",
+        "widgetBundleId": "baranwang.charts.hot",
+        "count": 15,
+        "name": "豆瓣日本动画",
+        "gridSize": [-1, 3],
+        "widgetId": "baranwang.charts.hot",
+        "subtitle": "",
+        "id": "a01-a01-a01-a01-a01a01a01a01",
+        "title": "豆瓣动画"
+      },
+      {
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@feature/hot-charts/apps/hot-charts/hot-charts.js",
+        "functionId": "loadBilibiliCharts",
+        "style": "posterWall",
+        "params": [{ "key": "chart", "value": "bangumi|rank:3" }],
+        "iconUrl": "",
+        "widgetBundleId": "baranwang.charts.hot",
+        "count": 15,
+        "name": "B站番剧",
+        "gridSize": [-1, 3],
+        "widgetId": "baranwang.charts.hot",
+        "subtitle": "",
+        "id": "a02-a02-a02-a02-a02a02a02a02",
+        "title": "B站番剧"
+      }
+    ]
+  },
+  {
+    "title": "平台热榜",
+    "isActive": true,
+    "id": "a8a8a8a8-b2b2-c3c3-d4d4-f2f2f2f2f2f2",
+    "items": [
+      {
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@feature/hot-charts/apps/hot-charts/hot-charts.js",
+        "functionId": "loadTencentCharts",
+        "style": "posterWall",
+        "params": [{ "key": "chart", "value": "tv|hot_rank:HotPlay" }],
+        "iconUrl": "",
+        "widgetBundleId": "baranwang.charts.hot",
+        "count": 12,
+        "name": "腾讯视频热播榜",
+        "gridSize": [-1, 3],
+        "widgetId": "baranwang.charts.hot",
+        "subtitle": "",
+        "id": "p01-p01-p01-p01-p01p01p01p01",
+        "title": "腾讯视频"
+      },
+      {
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@feature/hot-charts/apps/hot-charts/hot-charts.js",
+        "functionId": "loadIqiyiCharts",
+        "style": "posterWall",
+        "params": [{ "key": "chart", "value": "tv|0" }],
+        "iconUrl": "",
+        "widgetBundleId": "baranwang.charts.hot",
+        "count": 12,
+        "name": "爱奇艺热播榜",
+        "gridSize": [-1, 3],
+        "widgetId": "baranwang.charts.hot",
+        "subtitle": "",
+        "id": "p02-p02-p02-p02-p02p02p02p02",
+        "title": "爱奇艺"
+      },
+      {
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@feature/hot-charts/apps/hot-charts/hot-charts.js",
+        "functionId": "loadYoukuCharts",
+        "style": "posterWall",
+        "params": [{ "key": "chart", "value": "tv|6906" }],
+        "iconUrl": "",
+        "widgetBundleId": "baranwang.charts.hot",
+        "count": 12,
+        "name": "优酷热播榜",
+        "gridSize": [-1, 3],
+        "widgetId": "baranwang.charts.hot",
+        "subtitle": "",
+        "id": "p03-p03-p03-p03-p03p03p03p03",
+        "title": "优酷"
+      },
+      {
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@feature/hot-charts/apps/hot-charts/hot-charts.js",
+        "functionId": "loadMgtvCharts",
+        "style": "posterWall",
+        "params": [{ "key": "chart", "value": "tv|pianku:c2:a1:a1:a1" }],
+        "iconUrl": "",
+        "widgetBundleId": "baranwang.charts.hot",
+        "count": 12,
+        "name": "芒果TV热播榜",
+        "gridSize": [-1, 3],
+        "widgetId": "baranwang.charts.hot",
+        "subtitle": "",
+        "id": "p04-p04-p04-p04-p04p04p04p04",
+        "title": "芒果TV"
+      },
+      {
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@feature/hot-charts/apps/hot-charts/hot-charts.js",
+        "functionId": "loadBilibiliCharts",
+        "style": "posterWall",
+        "params": [{ "key": "chart", "value": "bangumi|rank:3" }],
+        "iconUrl": "",
+        "widgetBundleId": "baranwang.charts.hot",
+        "count": 12,
+        "name": "哔哩哔哩热门榜",
+        "gridSize": [-1, 3],
+        "widgetId": "baranwang.charts.hot",
+        "subtitle": "",
+        "id": "p05-p05-p05-p05-p05p05p05p05",
+        "title": "哔哩哔哩"
+      }
+    ]
+  },
+  {
+    "title": "分类",
+    "isActive": true,
+    "id": "a9a9a9a9-b2b2-c3c3-d4d4-f3f3f3f3f3f3",
+    "items": [
+      {
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@feature/hot-charts/apps/hot-charts/hot-charts.js",
+        "functionId": "loadDoubanCharts",
+        "style": "posterWall",
+        "params": [{ "key": "chart", "value": "movie:华语" }],
+        "iconUrl": "",
+        "widgetBundleId": "baranwang.charts.hot",
+        "count": 15,
+        "name": "华语电影",
+        "gridSize": [-1, 3],
+        "widgetId": "baranwang.charts.hot",
+        "subtitle": "",
+        "id": "cat01-cat01-cat01-cat01-cat01",
+        "title": "华语电影"
+      },
+      {
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@feature/hot-charts/apps/hot-charts/hot-charts.js",
+        "functionId": "loadDoubanCharts",
+        "style": "posterWall",
+        "params": [{ "key": "chart", "value": "movie:欧美" }],
+        "iconUrl": "",
+        "widgetBundleId": "baranwang.charts.hot",
+        "count": 15,
+        "name": "欧美电影",
+        "gridSize": [-1, 3],
+        "widgetId": "baranwang.charts.hot",
+        "subtitle": "",
+        "id": "cat02-cat02-cat02-cat02-cat02",
+        "title": "欧美电影"
+      },
+      {
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@feature/hot-charts/apps/hot-charts/hot-charts.js",
+        "functionId": "loadDoubanCharts",
+        "style": "posterWall",
+        "params": [{ "key": "chart", "value": "tv:国产剧" }],
+        "iconUrl": "",
+        "widgetBundleId": "baranwang.charts.hot",
+        "count": 15,
+        "name": "国产剧",
+        "gridSize": [-1, 3],
+        "widgetId": "baranwang.charts.hot",
+        "subtitle": "",
+        "id": "cat03-cat03-cat03-cat03-cat03",
+        "title": "国产剧"
+      },
+      {
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@feature/hot-charts/apps/hot-charts/hot-charts.js",
+        "functionId": "loadDoubanCharts",
+        "style": "posterWall",
+        "params": [{ "key": "chart", "value": "tv:美剧" }],
+        "iconUrl": "",
+        "widgetBundleId": "baranwang.charts.hot",
+        "count": 15,
+        "name": "美剧",
+        "gridSize": [-1, 3],
+        "widgetId": "baranwang.charts.hot",
+        "subtitle": "",
+        "id": "cat04-cat04-cat04-cat04-cat04",
+        "title": "美剧"
+      },
+      {
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@feature/hot-charts/apps/hot-charts/hot-charts.js",
+        "functionId": "loadDoubanCharts",
+        "style": "posterWall",
+        "params": [{ "key": "chart", "value": "tv:日剧" }],
+        "iconUrl": "",
+        "widgetBundleId": "baranwang.charts.hot",
+        "count": 15,
+        "name": "日剧",
+        "gridSize": [-1, 3],
+        "widgetId": "baranwang.charts.hot",
+        "subtitle": "",
+        "id": "cat05-cat05-cat05-cat05-cat05",
+        "title": "日剧"
+      },
+      {
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@feature/hot-charts/apps/hot-charts/hot-charts.js",
+        "functionId": "loadDoubanCharts",
+        "style": "posterWall",
+        "params": [{ "key": "chart", "value": "tv:韩剧" }],
+        "iconUrl": "",
+        "widgetBundleId": "baranwang.charts.hot",
+        "count": 15,
+        "name": "韩剧",
+        "gridSize": [-1, 3],
+        "widgetId": "baranwang.charts.hot",
+        "subtitle": "",
+        "id": "cat06-cat06-cat06-cat06-cat06",
+        "title": "韩剧"
+      },
+      {
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@feature/hot-charts/apps/hot-charts/hot-charts.js",
+        "functionId": "loadDoubanCharts",
+        "style": "posterWall",
+        "params": [{ "key": "chart", "value": "tv:纪录片" }],
+        "iconUrl": "",
+        "widgetBundleId": "baranwang.charts.hot",
+        "count": 15,
+        "name": "纪录片",
+        "gridSize": [-1, 3],
+        "widgetId": "baranwang.charts.hot",
+        "subtitle": "",
+        "id": "cat07-cat07-cat07-cat07-cat07",
+        "title": "纪录片"
+      }
+    ]
+  },
+  {
+    "title": "高分推荐",
+    "isActive": true,
+    "id": "b0b0b0b0-b2b2-c3c3-d4d4-f4f4f4f4f4f4",
     "items": [
       {
         "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@feature/hot-charts/apps/hot-charts/hot-charts.js",
@@ -36,132 +525,42 @@
         "iconUrl": "",
         "widgetBundleId": "baranwang.charts.hot",
         "count": 20,
-        "name": "热门榜单 - 豆瓣Top250",
+        "name": "豆瓣 Top250",
         "gridSize": [-1, 3],
         "widgetId": "baranwang.charts.hot",
         "subtitle": "豆瓣电影 Top250 经典榜单",
-        "id": "d4e5f6a7-8901-4abc-9def-345678901234",
+        "id": "s01-s01-s01-s01-s01s01s01s01",
         "title": "豆瓣 Top250"
-      }
-    ]
-  },
-  {
-    "title": "腾讯视频",
-    "isActive": true,
-    "id": "e5f6a7b8-9012-4abc-9def-456789012345",
-    "items": [
+      },
       {
         "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@feature/hot-charts/apps/hot-charts/hot-charts.js",
-        "functionId": "loadTencentCharts",
+        "functionId": "loadDoubanCharts",
         "style": "posterWall",
-        "params": [
-          { "key": "chart", "value": "tv|hot_rank:HotPlay" }
-        ],
+        "params": [{ "key": "chart", "value": "movie:豆瓣高分" }],
         "iconUrl": "",
         "widgetBundleId": "baranwang.charts.hot",
         "count": 20,
-        "name": "热门榜单 - 腾讯视频",
+        "name": "豆瓣高分电影",
         "gridSize": [-1, 3],
         "widgetId": "baranwang.charts.hot",
-        "subtitle": "热播榜、飙升榜、热搜榜与分类榜单",
-        "id": "f6a7b8c9-0123-4abc-9def-567890123456",
-        "title": "腾讯视频"
-      }
-    ]
-  },
-  {
-    "title": "爱奇艺",
-    "isActive": true,
-    "id": "a7b8c9d0-1234-4abc-9def-678901234567",
-    "items": [
+        "subtitle": "8分以上的高分电影",
+        "id": "s02-s02-s02-s02-s02s02s02s02",
+        "title": "豆瓣高分"
+      },
       {
         "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@feature/hot-charts/apps/hot-charts/hot-charts.js",
-        "functionId": "loadIqiyiCharts",
+        "functionId": "loadDoubanCharts",
         "style": "posterWall",
-        "params": [
-          { "key": "chart", "value": "tv|0" }
-        ],
+        "params": [{ "key": "chart", "value": "movie:经典" }],
         "iconUrl": "",
         "widgetBundleId": "baranwang.charts.hot",
         "count": 20,
-        "name": "热门榜单 - 爱奇艺",
+        "name": "豆瓣经典电影",
         "gridSize": [-1, 3],
         "widgetId": "baranwang.charts.hot",
-        "subtitle": "热播榜、飙升榜、必看榜、高分榜与题材榜",
-        "id": "b8c9d0e1-2345-4abc-9def-789012345678",
-        "title": "爱奇艺"
-      }
-    ]
-  },
-  {
-    "title": "优酷视频",
-    "isActive": true,
-    "id": "c9d0e1f2-3456-4abc-9def-890123456789",
-    "items": [
-      {
-        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@feature/hot-charts/apps/hot-charts/hot-charts.js",
-        "functionId": "loadYoukuCharts",
-        "style": "posterWall",
-        "params": [
-          { "key": "chart", "value": "tv|6906" }
-        ],
-        "iconUrl": "",
-        "widgetBundleId": "baranwang.charts.hot",
-        "count": 20,
-        "name": "热门榜单 - 优酷",
-        "gridSize": [-1, 3],
-        "widgetId": "baranwang.charts.hot",
-        "subtitle": "热度榜、必看榜、畅销榜、热搜榜与分类榜单",
-        "id": "d0e1f2a3-4567-4abc-9def-901234567890",
-        "title": "优酷视频"
-      }
-    ]
-  },
-  {
-    "title": "芒果 TV",
-    "isActive": true,
-    "id": "e1f2a3b4-5678-4abc-9def-012345678901",
-    "items": [
-      {
-        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@feature/hot-charts/apps/hot-charts/hot-charts.js",
-        "functionId": "loadMgtvCharts",
-        "style": "posterWall",
-        "params": [
-          { "key": "chart", "value": "tv|pianku:c2:a1:a1:a1" }
-        ],
-        "iconUrl": "",
-        "widgetBundleId": "baranwang.charts.hot",
-        "count": 20,
-        "name": "热门榜单 - 芒果TV",
-        "gridSize": [-1, 3],
-        "widgetId": "baranwang.charts.hot",
-        "subtitle": "热播榜、王牌节目、最新榜与题材榜单",
-        "id": "f2a3b4c5-6789-4abc-9def-123456789012",
-        "title": "芒果 TV"
-      }
-    ]
-  },
-  {
-    "title": "哔哩哔哩",
-    "isActive": true,
-    "id": "a3b4c5d6-7890-4abc-9def-234567890123",
-    "items": [
-      {
-        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@feature/hot-charts/apps/hot-charts/hot-charts.js",
-        "functionId": "loadBilibiliCharts",
-        "style": "posterWall",
-        "params": [
-          { "key": "chart", "value": "bangumi|rank:3" }
-        ],
-        "iconUrl": "",
-        "widgetBundleId": "baranwang.charts.hot",
-        "count": 20,
-        "name": "热门榜单 - B站",
-        "gridSize": [-1, 3],
-        "widgetId": "baranwang.charts.hot",
-        "subtitle": "番剧、国创、电影、剧集、纪录片与综艺热播/高分榜",
-        "id": "b4c5d6e7-8901-4abc-9def-345678901234",
-        "title": "哔哩哔哩"
+        "subtitle": "经得起时间考验的经典",
+        "id": "s03-s03-s03-s03-s03s03s03s03",
+        "title": "经典电影"
       }
     ]
   }

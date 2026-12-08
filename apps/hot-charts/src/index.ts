@@ -310,12 +310,12 @@ WidgetMetadata = {
 
 loadDoubanCharts = async (params) => {
   const page = parsePage(params.page);
-  return fetchDoubanTagChartVideoItems({ chart: params.chart, page });
+  return fetchDoubanTagChartVideoItems({ ...params, page });
 };
 
 loadDoubanTop250 = async (params) => {
   const page = parsePage(params.page);
-  return fetchDoubanTop250VideoItems({ page });
+  return fetchDoubanTop250VideoItems({ ...params, page });
 };
 
 loadTencentCharts = async (params) => {
