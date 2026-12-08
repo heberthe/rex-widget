@@ -1,10 +1,16 @@
 // 必须最先导入：Rex 运行时没有 Text Encoding API，protobuf 加载时就要用。
 import "./libs/text-encoding";
 import "./libs/fetch";
-import { loadStoredFallbackDetail } from "./core/resolver";
+import { loadStoredFallbackDetail, resolveChartItems } from "./core/resolver";
+import type { RawChartItem } from "./core/types";
 import { parseGlobalConfig, parsePage } from "./libs/config";
 import { BILIBILI_CHANNELS, BILIBILI_CHARTS_BY_CHANNEL, fetchBilibiliChartVideoItems } from "./platforms/bilibili";
-import { DOUBAN_CHART_OPTIONS, fetchDoubanTagChartVideoItems, fetchDoubanTop250VideoItems } from "./platforms/douban";
+import {
+  DOUBAN_CHART_OPTIONS,
+  DoubanChartClient,
+  fetchDoubanTagChartVideoItems,
+  fetchDoubanTop250VideoItems,
+} from "./platforms/douban";
 import { fetchIqiyiChartVideoItems, IQIYI_CHANNELS, IQIYI_CHARTS_BY_CHANNEL } from "./platforms/iqiyi";
 import { fetchMgtvChartVideoItems, MGTV_CHANNELS, MGTV_CHARTS_BY_CHANNEL } from "./platforms/mgtv";
 import { fetchTencentChartVideoItems, TENCENT_CHANNELS, TENCENT_CHARTS_BY_CHANNEL } from "./platforms/tencent";
@@ -20,6 +26,7 @@ if (import.meta.rstest) {
     "loadYoukuCharts",
     "loadMgtvCharts",
     "loadBilibiliCharts",
+    "loadCarouselVideos",
     "loadDetail",
   ]) {
     if (!(name in globalThis)) {
@@ -353,6 +360,45 @@ loadBilibiliCharts = async (params) => {
   return fetchBilibiliChartVideoItems({ channel, chart, page }, config);
 };
 
+loadCarouselVideos = async (params) => {
+  const config = parseGlobalConfig(params as unknown as Record<string, unknown>);
+  const client = new DoubanChartClient();
+
+  // Fetch "热门" (hot) and "最新" (latest) movie charts
+  const [hotItems, latestItems] = await Promise.all([
+    client.fetchTagChart("movie", "热门", 1),
+    client.fetchTagChart("movie", "最新", 1),
+  ]);
+
+  // Combine and deduplicate by title
+  const seen = new Set<string>();
+  const uniqueItems: (typeof hotItems)[] = [];
+  for (const item of [...hotItems, ...latestItems]) {
+    const key = item.title.trim();
+    if (!seen.has(key)) {
+      seen.add(key);
+      uniqueItems.push(item);
+    }
+  }
+
+  // Convert to RawChartItem for TMDB resolution
+  const rawChartItems: RawChartItem[] = uniqueItems.map((item) => ({
+    platform: "douban",
+    nativeId: item.id,
+    title: item.title,
+    subtitle: item.subtitle,
+    mediaType: "movie",
+    posterUrl: item.posterPath ?? item.coverUrl,
+    rating: item.rating,
+  }));
+
+  // Resolve through TMDB
+  const resolved = await resolveChartItems(rawChartItems, config);
+
+  // Sort by combined Douban + TMDB rating, return top 20
+  return resolved.sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0)).slice(0, 20);
+};
+
 loadDetail = async (link) => {
   const cached = await loadStoredFallbackDetail(link);
   return cached ?? [];
@@ -371,6 +417,7 @@ if (import.meta.rstest) {
     expect(typeof loadYoukuCharts).toBe("function");
     expect(typeof loadMgtvCharts).toBe("function");
     expect(typeof loadBilibiliCharts).toBe("function");
+    expect(typeof loadCarouselVideos).toBe("function");
     expect(typeof loadDetail).toBe("function");
   });
 

@@ -11238,6 +11238,36 @@ oX.map((e) => ({
         })()
       );
     })()),
+  (loadCarouselVideos = (e) =>
+    o9(function* () {
+      let t = i7(e),
+        n = new aj(),
+        [r, i] = yield Promise.all([n.fetchTagChart("movie", "热门", 1), n.fetchTagChart("movie", "最新", 1)]),
+        a = new Set(),
+        o = [];
+      for (let e of [...r, ...i]) {
+        let t = e.title.trim();
+        a.has(t) || (a.add(t), o.push(e));
+      }
+      let l = o.map((e) => {
+        var t;
+        return {
+          platform: "douban",
+          nativeId: e.id,
+          title: e.title,
+          subtitle: e.subtitle,
+          mediaType: "movie",
+          posterUrl: null != (t = e.posterPath) ? t : e.coverUrl,
+          rating: e.rating,
+        };
+      });
+      return (yield i9(l, t))
+        .sort((e, t) => {
+          var n, r;
+          return (null != (n = t.rating) ? n : 0) - (null != (r = e.rating) ? r : 0);
+        })
+        .slice(0, 20);
+    })()),
   (loadDetail = (e) =>
     o9(function* () {
       let t = yield i3(function* () {
