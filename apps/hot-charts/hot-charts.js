@@ -11017,24 +11017,8 @@ oX.map((e) => ({
         })),
         aI(function* () {
           var e, n;
-          let r = i7(t),
-            i = ((e = t.chart), null != (n = aP.get(String(null != e ? e : "").trim())) ? n : aS[0]),
-            a = new aj();
-          return i9(
-            (yield a.fetchTagChart(i.type, i.tag, t.page)).map((e) => {
-              var t;
-              return {
-                platform: "douban",
-                nativeId: e.id,
-                title: e.title,
-                subtitle: e.subtitle,
-                mediaType: "movie" === i.type ? "movie" : "tv",
-                posterUrl: null != (t = e.posterPath) ? t : e.coverUrl,
-                rating: e.rating,
-              };
-            }),
-            r,
-          );
+          let r = ((e = t.chart), null != (n = aP.get(String(null != e ? e : "").trim())) ? n : aS[0]);
+          return new aj().fetchTagChart(r.type, r.tag, t.page);
         })()
       );
     })()),
@@ -11047,24 +11031,7 @@ oX.map((e) => ({
           page: n,
         })),
         aI(function* () {
-          let e = i7(t),
-            n = new aj();
-          return i9(
-            (yield n.fetchTop250(t.page)).map((e) => {
-              var t;
-              return {
-                platform: "douban",
-                nativeId: e.id,
-                title: e.title,
-                subtitle: e.subtitle,
-                description: e.description,
-                mediaType: "movie",
-                posterUrl: null != (t = e.posterPath) ? t : e.coverUrl,
-                rating: e.rating,
-              };
-            }),
-            e,
-          );
+          return new aj().fetchTop250(t.page);
         })()
       );
     })()),
@@ -11240,28 +11207,15 @@ oX.map((e) => ({
     })()),
   (loadCarouselVideos = (e) =>
     o9(function* () {
-      let t = i7(e),
-        n = new aj(),
-        [r, i] = yield Promise.all([n.fetchTagChart("movie", "热门", 1), n.fetchTagChart("movie", "最新", 1)]),
-        a = new Set(),
-        o = [];
-      for (let e of [...r, ...i]) {
+      let e = new aj(),
+        [t, n] = yield Promise.all([e.fetchTagChart("movie", "热门", 1), e.fetchTagChart("movie", "最新", 1)]),
+        r = new Set(),
+        i = [];
+      for (let e of [...t, ...n]) {
         let t = e.title.trim();
-        a.has(t) || (a.add(t), o.push(e));
+        r.has(t) || (r.add(t), i.push(e));
       }
-      let l = o.map((e) => {
-        var t;
-        return {
-          platform: "douban",
-          nativeId: e.id,
-          title: e.title,
-          subtitle: e.subtitle,
-          mediaType: "movie",
-          posterUrl: null != (t = e.posterPath) ? t : e.coverUrl,
-          rating: e.rating,
-        };
-      });
-      return (yield i9(l, t))
+      return i
         .sort((e, t) => {
           var n, r;
           return (null != (n = t.rating) ? n : 0) - (null != (r = e.rating) ? r : 0);
