@@ -2,6 +2,7 @@
 import "./libs/text-encoding";
 import "./libs/fetch";
 import { loadStoredFallbackDetail, resolveChartItems } from "./core/resolver";
+import { fetchTrendingVideoItems } from "./core/tmdb";
 import type { RawChartItem } from "./core/types";
 import { parseGlobalConfig, parsePage } from "./libs/config";
 import { BILIBILI_CHANNELS, BILIBILI_CHARTS_BY_CHANNEL, fetchBilibiliChartVideoItems } from "./platforms/bilibili";
@@ -26,6 +27,7 @@ if (import.meta.rstest) {
     "loadYoukuCharts",
     "loadMgtvCharts",
     "loadBilibiliCharts",
+    "loadTrending",
     "loadCarouselVideos",
     "loadDetail",
   ]) {
@@ -86,6 +88,8 @@ const i18n = {
   "zh-Hant": {
     热门榜单: "熱門榜單",
     豆瓣榜单: "豆瓣榜單",
+    本周趋势: "本週趨勢",
+    本周热门: "本週熱門",
     "豆瓣 Top250": "豆瓣 Top250",
     腾讯视频: "騰訊視頻",
     爱奇艺: "愛奇藝",
@@ -111,6 +115,8 @@ const i18n = {
   en: {
     热门榜单: "Hot Charts",
     豆瓣榜单: "Douban Charts",
+    本周趋势: "Trending",
+    本周热门: "This Week",
     "豆瓣 Top250": "Douban Top 250",
     腾讯视频: "Tencent Video",
     爱奇艺: "iQIYI",
@@ -165,6 +171,25 @@ WidgetMetadata = {
     },
   ],
   modules: [
+    {
+      id: "trending",
+      title: "本周趋势",
+      subtitle: "TMDB 每日/每周热门趋势榜",
+      functionName: "loadTrending",
+      cacheDuration: 1800,
+      params: [
+        {
+          name: "time_window",
+          title: "时间范围",
+          type: "enumeration",
+          value: "week",
+          enumOptions: [
+            { title: "本周", value: "week" },
+            { title: "今日", value: "day" },
+          ],
+        },
+      ],
+    },
     {
       id: "douban",
       title: "豆瓣榜单",
@@ -320,6 +345,12 @@ loadDoubanCharts = async (params) => {
   return fetchDoubanTagChartVideoItems({ ...params, page });
 };
 
+loadTrending = async (params) => {
+  const config = parseGlobalConfig(params as unknown as Record<string, unknown>);
+  const timeWindow = params?.time_window === "day" ? "day" : "week";
+  return fetchTrendingVideoItems(timeWindow, config.language);
+};
+
 loadDoubanTop250 = async (params) => {
   const page = parsePage(params.page);
   return fetchDoubanTop250VideoItems({ ...params, page });
@@ -422,6 +453,7 @@ if (import.meta.rstest) {
     expect(typeof loadYoukuCharts).toBe("function");
     expect(typeof loadMgtvCharts).toBe("function");
     expect(typeof loadBilibiliCharts).toBe("function");
+    expect(typeof loadTrending).toBe("function");
     expect(typeof loadCarouselVideos).toBe("function");
     expect(typeof loadDetail).toBe("function");
   });
