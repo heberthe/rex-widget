@@ -1,7 +1,8 @@
 // 必须最先导入：Rex 运行时没有 Text Encoding API，protobuf 加载时就要用。
 import "./libs/text-encoding";
 import "./libs/fetch";
-import { loadStoredFallbackDetail } from "./core/resolver";
+import { loadStoredFallbackDetail, resolveChartItems } from "./core/resolver";
+import type { RawChartItem } from "./core/types";
 import { parseGlobalConfig, parsePage } from "./libs/config";
 import { BILIBILI_CHANNELS, BILIBILI_CHARTS_BY_CHANNEL, fetchBilibiliChartVideoItems } from "./platforms/bilibili";
 import {
@@ -360,6 +361,7 @@ loadBilibiliCharts = async (params) => {
 };
 
 loadCarouselVideos = async (params) => {
+  const config = parseGlobalConfig(params as unknown as Record<string, unknown>);
   const client = new DoubanChartClient();
 
   // Fetch "热门" (hot) and "最新" (latest) movie charts
@@ -379,8 +381,27 @@ loadCarouselVideos = async (params) => {
     }
   }
 
-  // Sort by Douban rating, return top 20
-  return uniqueItems.sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0)).slice(0, 20);
+  // TMDB resolution: matched items get rich metadata (title, backdrop, rating, description)
+  const rawChartItems: RawChartItem[] = uniqueItems.map((item) => ({
+    platform: "douban",
+    nativeId: item.id,
+    title: item.title,
+    subtitle: item.subtitle,
+    mediaType: "movie",
+    rating: item.rating,
+    posterUrl: item.posterPath ?? item.coverUrl,
+  }));
+
+  const resolved = await resolveChartItems(rawChartItems, { ...config, skipUnmatched: false });
+
+  // Sort by rating, take top 20; ensure backdropPath exists for the fullWidthBackdrop carousel
+  return resolved
+    .sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0))
+    .slice(0, 20)
+    .map((item) => ({
+      ...item,
+      backdropPath: item.backdropPath ?? item.posterPath,
+    }));
 };
 
 loadDetail = async (link) => {
