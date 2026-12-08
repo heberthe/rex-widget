@@ -6531,353 +6531,7 @@ function r8(e) {
   let t = Number(null != e ? e : 1);
   return !Number.isSafeInteger(t) || t < 1 ? 1 : t;
 }
-function ae(e, t, n, i, r, a, o) {
-  try {
-    var l = e[a](o),
-      s = l.value;
-  } catch (e) {
-    n(e);
-    return;
-  }
-  l.done ? t(s) : Promise.resolve(s).then(i, r);
-}
-function at(e) {
-  return function () {
-    var t = this,
-      n = arguments;
-    return new Promise(function (i, r) {
-      var a = e.apply(t, n);
-      function o(e) {
-        ae(a, i, r, o, l, "next", e);
-      }
-      function l(e) {
-        ae(a, i, r, o, l, "throw", e);
-      }
-      o(void 0);
-    });
-  };
-}
-function an(e, t, n) {
-  return (
-    t in e
-      ? Object.defineProperty(e, t, {
-          value: n,
-          enumerable: !0,
-          configurable: !0,
-          writable: !0,
-        })
-      : (e[t] = n),
-    e
-  );
-}
-function ai(e) {
-  for (var t = 1; t < arguments.length; t++) {
-    var n = null != arguments[t] ? arguments[t] : {},
-      i = Object.keys(n);
-    "function" == typeof Object.getOwnPropertySymbols &&
-      (i = i.concat(
-        Object.getOwnPropertySymbols(n).filter(function (e) {
-          return Object.getOwnPropertyDescriptor(n, e).enumerable;
-        }),
-      )),
-      i.forEach(function (t) {
-        an(e, t, n[t]);
-      });
-  }
-  return e;
-}
-let ar = {
-    Accept: "application/json, text/plain, */*",
-    "Accept-Language": "zh-CN,zh;q=0.9",
-    Referer: "https://movie.douban.com/",
-    "User-Agent":
-      "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-  },
-  aa = [
-    {
-      type: "movie",
-      tag: "热门",
-      title: "热门电影",
-    },
-    {
-      type: "movie",
-      tag: "最新",
-      title: "最新电影",
-    },
-    {
-      type: "movie",
-      tag: "经典",
-      title: "经典电影",
-    },
-    {
-      type: "movie",
-      tag: "豆瓣高分",
-      title: "高分电影",
-    },
-    {
-      type: "movie",
-      tag: "冷门佳片",
-      title: "冷门佳片",
-    },
-    {
-      type: "movie",
-      tag: "华语",
-      title: "华语电影",
-    },
-    {
-      type: "movie",
-      tag: "欧美",
-      title: "欧美电影",
-    },
-    {
-      type: "movie",
-      tag: "日本",
-      title: "日本电影",
-    },
-    {
-      type: "movie",
-      tag: "韩国",
-      title: "韩国电影",
-    },
-    {
-      type: "tv",
-      tag: "热门",
-      title: "热门剧集",
-    },
-    {
-      type: "tv",
-      tag: "国产剧",
-      title: "国产剧",
-    },
-    {
-      type: "tv",
-      tag: "美剧",
-      title: "美剧",
-    },
-    {
-      type: "tv",
-      tag: "英剧",
-      title: "英剧",
-    },
-    {
-      type: "tv",
-      tag: "日剧",
-      title: "日剧",
-    },
-    {
-      type: "tv",
-      tag: "韩剧",
-      title: "韩剧",
-    },
-    {
-      type: "tv",
-      tag: "港剧",
-      title: "港剧",
-    },
-    {
-      type: "tv",
-      tag: "日本动画",
-      title: "日本动画",
-    },
-    {
-      type: "tv",
-      tag: "综艺",
-      title: "综艺",
-    },
-    {
-      type: "tv",
-      tag: "纪录片",
-      title: "纪录片",
-    },
-  ],
-  ao = new Map(aa.map((e) => [`${e.type}:${e.tag}`, e])),
-  al = rg({
-    subjects: rv(
-      rg({
-        id: iq(),
-        title: iq(),
-        rate: iq().catch(""),
-        url: iq().catch(""),
-        cover: iq().catch(""),
-        episodes_info: iq().catch(""),
-      }),
-    ).default([]),
-  });
-class as {
-  fetchTagChart(e, t, n) {
-    return at(function* () {
-      var i, r;
-      return (
-        null !=
-        (i =
-          null ==
-          (r = (yield this.fetch.get(
-            "https://movie.douban.com/j/search_subjects",
-            {
-              params: {
-                type: e,
-                tag: t,
-                sort: "recommend",
-                page_limit: 20,
-                page_start: (n - 1) * 20,
-              },
-            },
-            {
-              schema: al,
-              successStatus: [200],
-              cache: {
-                cacheKey: `charts:douban:tag:${e}:${t}:${n}`,
-                ttl: 1800000,
-              },
-            },
-          )).data)
-            ? void 0
-            : r.subjects)
-          ? i
-          : []
-      )
-        .map((t, i) =>
-          (function (e, t, n) {
-            let i = e.id.trim(),
-              r = e.title.trim();
-            if (!i || !r) return null;
-            let a = Number(e.rate),
-              o = e.episodes_info.trim();
-            return ai(
-              {
-                id: i,
-                type: "douban",
-                mediaType: "movie" === t ? "movie" : "tv",
-                title: r,
-              },
-              o
-                ? {
-                    subtitle: o,
-                  }
-                : n > 0
-                  ? {
-                      subtitle: `No.${n}`,
-                    }
-                  : {},
-              e.cover
-                ? {
-                    posterPath: e.cover,
-                    coverUrl: e.cover,
-                  }
-                : {},
-              Number.isFinite(a) && a > 0
-                ? {
-                    rating: Number(a.toFixed(1)),
-                  }
-                : {},
-            );
-          })(t, e, (n - 1) * 20 + i + 1),
-        )
-        .filter((e) => null !== e);
-    }).call(this);
-  }
-  fetchTop250(e) {
-    return at(function* () {
-      if (e < 1 || e > 10) return [];
-      let t = (e - 1) * 25,
-        n = `charts:douban:top250:${e}`,
-        i = yield rK.getJson(n);
-      if (i) return i;
-      let r = yield Widget.http.get(`https://movie.douban.com/top250?start=${t}`, {
-          headers: ar,
-        }),
-        a = "string" == typeof r.data ? r.data : "",
-        o = Widget.html.load(a),
-        l = [];
-      return (
-        o("ol.grid_view > li").each((e, n) => {
-          var i, r, a, s, u, c, d;
-          let p = o(n),
-            f = null != (i = p.find("a").attr("href")) ? i : "",
-            h = null != (r = null == (u = /subject\/(\d+)/.exec(f)) ? void 0 : u[1]) ? r : "",
-            m = p.find(".title").first().text().trim();
-          if (!h || !m) return;
-          let v = null != (a = null == (c = p.find("img").attr("src")) ? void 0 : c.trim()) ? a : "",
-            y = Number(p.find(".rating_num").text().trim()),
-            g = p.find(".bd p").first().text(),
-            _ = null != (s = null == (d = /(\d{4})/.exec(g)) ? void 0 : d[1]) ? s : "",
-            b = p.find(".inq").text().trim();
-          l.push(
-            ai(
-              {
-                id: h,
-                type: "douban",
-                mediaType: "movie",
-                title: m,
-                subtitle: `No.${t + e + 1}${_ ? ` · ${_}` : ""}`,
-              },
-              v
-                ? {
-                    posterPath: v,
-                    coverUrl: v,
-                  }
-                : {},
-              Number.isFinite(y) && y > 0
-                ? {
-                    rating: y,
-                  }
-                : {},
-              b
-                ? {
-                    description: b,
-                  }
-                : {},
-            ),
-          );
-        }),
-        rK.setJson(n, l, {
-          ttl: 1800000,
-        }),
-        l
-      );
-    })();
-  }
-  constructor() {
-    an(
-      this,
-      "fetch",
-      new eD({
-        headers: ar,
-      }),
-    );
-  }
-}
-function au(e, t, n, i, r, a, o) {
-  try {
-    var l = e[a](o),
-      s = l.value;
-  } catch (e) {
-    n(e);
-    return;
-  }
-  l.done ? t(s) : Promise.resolve(s).then(i, r);
-}
-function ac(e) {
-  return function () {
-    var t = this,
-      n = arguments;
-    return new Promise(function (i, r) {
-      var a = e.apply(t, n);
-      function o(e) {
-        au(a, i, r, o, l, "next", e);
-      }
-      function l(e) {
-        au(a, i, r, o, l, "throw", e);
-      }
-      o(void 0);
-    });
-  };
-}
-let ad = aa.map((e) => ({
-    title: e.title,
-    value: `${e.type}:${e.tag}`,
-  })),
-  ap = r_({
+let ae = r_({
     season_id: rk([rl(), iq()]).transform((e) => String(e)),
     title: iq().optional().default(""),
     cover: iq().optional().default(""),
@@ -6898,14 +6552,14 @@ let ad = aa.map((e) => ({
       index_show: iq().optional(),
     }).optional(),
   }),
-  af = r_({
+  at = r_({
     code: rl().optional(),
     message: iq().optional(),
     data: r_({
-      list: rv(ap).optional().default([]),
+      list: rv(ae).optional().default([]),
     }).optional(),
   }),
-  ah = r_({
+  an = r_({
     season_id: rk([rl(), iq()]).transform((e) => String(e)),
     title: iq().optional().default(""),
     subTitle: iq().optional().default(""),
@@ -6920,7 +6574,7 @@ let ad = aa.map((e) => ({
       cover: iq().optional(),
     }).optional(),
   }),
-  am = r_({
+  ai = r_({
     code: rl().optional(),
     message: iq().optional(),
     data: r_({
@@ -6928,10 +6582,10 @@ let ad = aa.map((e) => ({
       num: rl().optional(),
       size: rl().optional(),
       total: rl().optional(),
-      list: rv(ah).optional().default([]),
+      list: rv(an).optional().default([]),
     }).optional(),
   });
-function av(e, t, n, i, r, a, o) {
+function ar(e, t, n, i, r, a, o) {
   try {
     var l = e[a](o),
       s = l.value;
@@ -6941,23 +6595,23 @@ function av(e, t, n, i, r, a, o) {
   }
   l.done ? t(s) : Promise.resolve(s).then(i, r);
 }
-function ay(e) {
+function aa(e) {
   return function () {
     var t = this,
       n = arguments;
     return new Promise(function (i, r) {
       var a = e.apply(t, n);
       function o(e) {
-        av(a, i, r, o, l, "next", e);
+        ar(a, i, r, o, l, "next", e);
       }
       function l(e) {
-        av(a, i, r, o, l, "throw", e);
+        ar(a, i, r, o, l, "throw", e);
       }
       o(void 0);
     });
   };
 }
-function ag(e, t, n) {
+function ao(e, t, n) {
   return (
     t in e
       ? Object.defineProperty(e, t, {
@@ -6970,7 +6624,7 @@ function ag(e, t, n) {
     e
   );
 }
-function a_(e) {
+function al(e) {
   for (var t = 1; t < arguments.length; t++) {
     var n = null != arguments[t] ? arguments[t] : {},
       i = Object.keys(n);
@@ -6981,12 +6635,12 @@ function a_(e) {
         }),
       )),
       i.forEach(function (t) {
-        ag(e, t, n[t]);
+        ao(e, t, n[t]);
       });
   }
   return e;
 }
-function ab(e, t) {
+function as(e, t) {
   return (
     (t = null != t ? t : {}),
     Object.getOwnPropertyDescriptors
@@ -7004,7 +6658,7 @@ function ab(e, t) {
     e
   );
 }
-let ak = {
+let au = {
     Accept: "application/json, text/plain, */*",
     "Accept-Language": "zh-CN,zh;q=0.9",
     Origin: "https://www.bilibili.com",
@@ -7012,7 +6666,7 @@ let ak = {
     "User-Agent":
       "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
   },
-  aw = [
+  ac = [
     {
       key: "bangumi",
       title: "番剧",
@@ -7051,14 +6705,14 @@ let ak = {
       mediaType: "tv",
     },
   ],
-  aO = aw[0],
-  a$ = new Map(aw.map((e) => [e.key, e]));
-function az(e) {
+  ad = ac[0],
+  ap = new Map(ac.map((e) => [e.key, e]));
+function af(e) {
   var t;
   let n = String(null != e ? e : "").trim();
-  return null != (t = a$.get(n)) ? t : aO;
+  return null != (t = ap.get(n)) ? t : ad;
 }
-let aS = {
+let ah = {
   bangumi: [
     {
       title: "热播榜（3日）",
@@ -7256,30 +6910,30 @@ let aS = {
     },
   ],
 };
-function ax(e) {
+function am(e) {
   let t = null == e ? void 0 : e.trim();
   if (t) return t.startsWith("//") ? `https:${t}` : t.startsWith("http://") ? `https://${t.slice(7)}` : t;
 }
-function aP(e) {
+function av(e) {
   let t = /^(\d+(?:\.\d+)?)/.exec(String(null != e ? e : "").trim());
   if (!t) return;
   let n = Number(t[1]);
   return Number.isFinite(n) && n > 0 ? n : void 0;
 }
-function aj(e) {
+function ay(e) {
   let t = String(null != e ? e : "").trim(),
     n = /^(\d{4}-\d{2}-\d{2})/.exec(t);
   if (n) return n[1];
   let i = /^(\d{4})年(\d{1,2})月(\d{1,2})日/.exec(t);
   if (i) return `${i[1]}-${i[2].padStart(2, "0")}-${i[3].padStart(2, "0")}`;
 }
-function aT(e) {
+function ag(e) {
   let t = e.trim();
   return t ? (/^ss\d+$/i.test(t) ? t.toLowerCase() : `ss${t}`) : "";
 }
-class aI {
+class a_ {
   fetchPgcRank(e, t, n) {
-    return ay(function* () {
+    return aa(function* () {
       var i, r, a;
       let o =
           null !=
@@ -7290,7 +6944,7 @@ class aI {
                   day: t,
                   season_type: e.seasonType,
                 },
-                schema: af,
+                schema: at,
                 successStatus: [200],
                 cache: {
                   cacheKey: `charts:bilibili:rank:${e.seasonType}:${t}`,
@@ -7308,11 +6962,11 @@ class aI {
       for (let t = 0; t < s.length; t += 1) {
         let n = (function (e, t, n) {
           var i, r, a, o, l;
-          let s = aT(e.season_id),
+          let s = ag(e.season_id),
             u = e.title.trim();
           if (!s || !u) return null;
-          let c = aj((null == (r = e.new_ep) || null == (i = r.index_show) ? void 0 : i.trim()) || ""),
-            d = aP(e.rating),
+          let c = ay((null == (r = e.new_ep) || null == (i = r.index_show) ? void 0 : i.trim()) || ""),
+            d = av(e.rating),
             p =
               [
                 void 0 !== d ? `${d}分` : void 0,
@@ -7333,13 +6987,13 @@ class aI {
               ]
                 .filter(Boolean)
                 .join(" · ") || void 0,
-            f = ax(e.cover),
-            h = ax(e.ss_horizontal_cover || (null == (l = e.new_ep) ? void 0 : l.cover));
-          return a_(
-            ab(
-              a_(
-                ab(
-                  a_(
+            f = am(e.cover),
+            h = am(e.ss_horizontal_cover || (null == (l = e.new_ep) ? void 0 : l.cover));
+          return al(
+            as(
+              al(
+                as(
+                  al(
                     {
                       platform: "bilibili",
                       nativeId: s,
@@ -7393,7 +7047,7 @@ class aI {
     }).call(this);
   }
   fetchPgcIndex(e, t, n) {
-    return ay(function* () {
+    return aa(function* () {
       var i, r, a;
       let o =
           null !=
@@ -7418,7 +7072,7 @@ class aI {
                   year: "-1",
                   style_id: "-1",
                 },
-                schema: am,
+                schema: ai,
                 successStatus: [200],
                 cache: {
                   cacheKey: `charts:bilibili:index:${e.seasonType}:${t}:${n}`,
@@ -7434,21 +7088,21 @@ class aI {
         let i = (n - 1) * 20 + t + 1,
           r = (function (e, t, n) {
             var i;
-            let r = aT(e.season_id),
+            let r = ag(e.season_id),
               a = e.title.trim();
             if (!r || !a) return null;
-            let o = aj(e.index_show.trim()),
-              l = aP(e.score),
+            let o = ay(e.index_show.trim()),
+              l = av(e.score),
               s = e.subTitle.trim() || void 0,
               u = e.order.trim() || void 0,
               c = s || u || (void 0 !== l ? `${l}分` : void 0) || void 0,
-              d = ax(e.cover),
-              p = ax(null == (i = e.first_ep) ? void 0 : i.cover);
-            return a_(
-              ab(
-                a_(
-                  ab(
-                    a_(
+              d = am(e.cover),
+              p = am(null == (i = e.first_ep) ? void 0 : i.cover);
+            return al(
+              as(
+                al(
+                  as(
+                    al(
                       {
                         platform: "bilibili",
                         nativeId: r,
@@ -7507,29 +7161,29 @@ class aI {
     }).call(this);
   }
   fetchChart(e, t, n) {
-    return ay(function* () {
+    return aa(function* () {
       var i, r;
       let a,
         o,
-        l = az(e),
+        l = af(e),
         [s, u] = ((i = l.key),
-        (a = aS[i]),
+        (a = ah[i]),
         (o = String(null != t ? t : "").trim()),
         null != (r = a.find((e) => e.value === o)) ? r : a[0]).value.split(":");
       return "index" === s ? this.fetchPgcIndex(l, u || "2", n) : this.fetchPgcRank(l, u || "3", n);
     }).call(this);
   }
   constructor() {
-    ag(
+    ao(
       this,
       "fetch",
       new eD({
-        headers: ak,
+        headers: au,
       }),
     );
   }
 }
-function aA(e, t, n, i, r, a, o) {
+function ab(e, t, n, i, r, a, o) {
   try {
     var l = e[a](o),
       s = l.value;
@@ -7539,11 +7193,357 @@ function aA(e, t, n, i, r, a, o) {
   }
   l.done ? t(s) : Promise.resolve(s).then(i, r);
 }
-aw.map((e) => ({
+function ak(e, t, n, i, r, a, o) {
+  try {
+    var l = e[a](o),
+      s = l.value;
+  } catch (e) {
+    n(e);
+    return;
+  }
+  l.done ? t(s) : Promise.resolve(s).then(i, r);
+}
+function aw(e) {
+  return function () {
+    var t = this,
+      n = arguments;
+    return new Promise(function (i, r) {
+      var a = e.apply(t, n);
+      function o(e) {
+        ak(a, i, r, o, l, "next", e);
+      }
+      function l(e) {
+        ak(a, i, r, o, l, "throw", e);
+      }
+      o(void 0);
+    });
+  };
+}
+function aO(e, t, n) {
+  return (
+    t in e
+      ? Object.defineProperty(e, t, {
+          value: n,
+          enumerable: !0,
+          configurable: !0,
+          writable: !0,
+        })
+      : (e[t] = n),
+    e
+  );
+}
+function a$(e) {
+  for (var t = 1; t < arguments.length; t++) {
+    var n = null != arguments[t] ? arguments[t] : {},
+      i = Object.keys(n);
+    "function" == typeof Object.getOwnPropertySymbols &&
+      (i = i.concat(
+        Object.getOwnPropertySymbols(n).filter(function (e) {
+          return Object.getOwnPropertyDescriptor(n, e).enumerable;
+        }),
+      )),
+      i.forEach(function (t) {
+        aO(e, t, n[t]);
+      });
+  }
+  return e;
+}
+ac.map((e) => ({
   title: e.title,
   value: e.key,
 }));
-let aN = rg({
+let az = {
+    Accept: "application/json, text/plain, */*",
+    "Accept-Language": "zh-CN,zh;q=0.9",
+    Referer: "https://movie.douban.com/",
+    "User-Agent":
+      "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+  },
+  aS = [
+    {
+      type: "movie",
+      tag: "热门",
+      title: "热门电影",
+    },
+    {
+      type: "movie",
+      tag: "最新",
+      title: "最新电影",
+    },
+    {
+      type: "movie",
+      tag: "经典",
+      title: "经典电影",
+    },
+    {
+      type: "movie",
+      tag: "豆瓣高分",
+      title: "高分电影",
+    },
+    {
+      type: "movie",
+      tag: "冷门佳片",
+      title: "冷门佳片",
+    },
+    {
+      type: "movie",
+      tag: "华语",
+      title: "华语电影",
+    },
+    {
+      type: "movie",
+      tag: "欧美",
+      title: "欧美电影",
+    },
+    {
+      type: "movie",
+      tag: "日本",
+      title: "日本电影",
+    },
+    {
+      type: "movie",
+      tag: "韩国",
+      title: "韩国电影",
+    },
+    {
+      type: "tv",
+      tag: "热门",
+      title: "热门剧集",
+    },
+    {
+      type: "tv",
+      tag: "国产剧",
+      title: "国产剧",
+    },
+    {
+      type: "tv",
+      tag: "美剧",
+      title: "美剧",
+    },
+    {
+      type: "tv",
+      tag: "英剧",
+      title: "英剧",
+    },
+    {
+      type: "tv",
+      tag: "日剧",
+      title: "日剧",
+    },
+    {
+      type: "tv",
+      tag: "韩剧",
+      title: "韩剧",
+    },
+    {
+      type: "tv",
+      tag: "港剧",
+      title: "港剧",
+    },
+    {
+      type: "tv",
+      tag: "日本动画",
+      title: "日本动画",
+    },
+    {
+      type: "tv",
+      tag: "综艺",
+      title: "综艺",
+    },
+    {
+      type: "tv",
+      tag: "纪录片",
+      title: "纪录片",
+    },
+  ],
+  ax = new Map(aS.map((e) => [`${e.type}:${e.tag}`, e])),
+  aP = rg({
+    subjects: rv(
+      rg({
+        id: iq(),
+        title: iq(),
+        rate: iq().catch(""),
+        url: iq().catch(""),
+        cover: iq().catch(""),
+        episodes_info: iq().catch(""),
+      }),
+    ).default([]),
+  });
+class aj {
+  fetchTagChart(e, t, n) {
+    return aw(function* () {
+      var i, r;
+      return (
+        null !=
+        (i =
+          null ==
+          (r = (yield this.fetch.get(
+            "https://movie.douban.com/j/search_subjects",
+            {
+              params: {
+                type: e,
+                tag: t,
+                sort: "recommend",
+                page_limit: 20,
+                page_start: (n - 1) * 20,
+              },
+            },
+            {
+              schema: aP,
+              successStatus: [200],
+              cache: {
+                cacheKey: `charts:douban:tag:${e}:${t}:${n}`,
+                ttl: 1800000,
+              },
+            },
+          )).data)
+            ? void 0
+            : r.subjects)
+          ? i
+          : []
+      )
+        .map((t, i) =>
+          (function (e, t, n) {
+            let i = e.id.trim(),
+              r = e.title.trim();
+            if (!i || !r) return null;
+            let a = Number(e.rate),
+              o = e.episodes_info.trim();
+            return a$(
+              {
+                id: i,
+                type: "douban",
+                mediaType: "movie" === t ? "movie" : "tv",
+                title: r,
+              },
+              o
+                ? {
+                    subtitle: o,
+                  }
+                : n > 0
+                  ? {
+                      subtitle: `No.${n}`,
+                    }
+                  : {},
+              e.cover
+                ? {
+                    posterPath: e.cover,
+                    coverUrl: e.cover,
+                  }
+                : {},
+              Number.isFinite(a) && a > 0
+                ? {
+                    rating: Number(a.toFixed(1)),
+                  }
+                : {},
+            );
+          })(t, e, (n - 1) * 20 + i + 1),
+        )
+        .filter((e) => null !== e);
+    }).call(this);
+  }
+  fetchTop250(e) {
+    return aw(function* () {
+      if (e < 1 || e > 10) return [];
+      let t = (e - 1) * 25,
+        n = `charts:douban:top250:${e}`,
+        i = yield rK.getJson(n);
+      if (i) return i;
+      let r = yield Widget.http.get(`https://movie.douban.com/top250?start=${t}`, {
+          headers: az,
+        }),
+        a = "string" == typeof r.data ? r.data : "",
+        o = Widget.html.load(a),
+        l = [];
+      return (
+        o("ol.grid_view > li").each((e, n) => {
+          var i, r, a, s, u, c, d;
+          let p = o(n),
+            f = null != (i = p.find("a").attr("href")) ? i : "",
+            h = null != (r = null == (u = /subject\/(\d+)/.exec(f)) ? void 0 : u[1]) ? r : "",
+            m = p.find(".title").first().text().trim();
+          if (!h || !m) return;
+          let v = null != (a = null == (c = p.find("img").attr("src")) ? void 0 : c.trim()) ? a : "",
+            y = Number(p.find(".rating_num").text().trim()),
+            g = p.find(".bd p").first().text(),
+            _ = null != (s = null == (d = /(\d{4})/.exec(g)) ? void 0 : d[1]) ? s : "",
+            b = p.find(".inq").text().trim();
+          l.push(
+            a$(
+              {
+                id: h,
+                type: "douban",
+                mediaType: "movie",
+                title: m,
+                subtitle: `No.${t + e + 1}${_ ? ` · ${_}` : ""}`,
+              },
+              v
+                ? {
+                    posterPath: v,
+                    coverUrl: v,
+                  }
+                : {},
+              Number.isFinite(y) && y > 0
+                ? {
+                    rating: y,
+                  }
+                : {},
+              b
+                ? {
+                    description: b,
+                  }
+                : {},
+            ),
+          );
+        }),
+        rK.setJson(n, l, {
+          ttl: 1800000,
+        }),
+        l
+      );
+    })();
+  }
+  constructor() {
+    aO(
+      this,
+      "fetch",
+      new eD({
+        headers: az,
+      }),
+    );
+  }
+}
+function aT(e, t, n, i, r, a, o) {
+  try {
+    var l = e[a](o),
+      s = l.value;
+  } catch (e) {
+    n(e);
+    return;
+  }
+  l.done ? t(s) : Promise.resolve(s).then(i, r);
+}
+function aI(e) {
+  return function () {
+    var t = this,
+      n = arguments;
+    return new Promise(function (i, r) {
+      var a = e.apply(t, n);
+      function o(e) {
+        aT(a, i, r, o, l, "next", e);
+      }
+      function l(e) {
+        aT(a, i, r, o, l, "throw", e);
+      }
+      o(void 0);
+    });
+  };
+}
+let aA = aS.map((e) => ({
+    title: e.title,
+    value: `${e.type}:${e.tag}`,
+  })),
+  aN = rg({
     title: iq().optional().default(""),
     img: iq().optional().default(""),
     imageCover: iq().optional().default(""),
@@ -10737,7 +10737,7 @@ oX.map((e) => ({
     version: "0.0.1",
     site: "https://github.com/baranwang/rex-widget/tree/main/apps/hot-charts",
     iconurl: "https://fastly.jsdelivr.net/gh/baranwang/rex-widget@main/apps/hot-charts/assets/icon.png",
-    requiredVersion: "0.0.1",
+    requiredVersion: "0.0.6",
     i18n: {
       "zh-Hant": {
         热门榜单: "熱門榜單",
@@ -10827,7 +10827,7 @@ oX.map((e) => ({
             title: "榜单",
             type: "enumeration",
             value: "movie:热门",
-            enumOptions: ad,
+            enumOptions: aA,
           },
           {
             name: "page",
@@ -10952,7 +10952,7 @@ oX.map((e) => ({
             title: "榜单",
             type: "enumeration",
             value: "bangumi|rank:3",
-            enumOptions: o6(aw, aS),
+            enumOptions: o6(ac, ah),
           },
           {
             name: "page",
@@ -10973,10 +10973,10 @@ oX.map((e) => ({
           chart: e.chart,
           page: n,
         }),
-        ac(function* () {
+        aI(function* () {
           var e, n;
-          let i = ((e = t.chart), null != (n = ao.get(String(null != e ? e : "").trim())) ? n : aa[0]);
-          return new as().fetchTagChart(i.type, i.tag, t.page);
+          let i = ((e = t.chart), null != (n = ax.get(String(null != e ? e : "").trim())) ? n : aS[0]);
+          return new aj().fetchTagChart(i.type, i.tag, t.page);
         })()
       );
     })()),
@@ -10987,8 +10987,8 @@ oX.map((e) => ({
         (t = {
           page: r8(e.page),
         }),
-        ac(function* () {
-          return new as().fetchTop250(t.page);
+        aI(function* () {
+          return new aj().fetchTop250(t.page);
         })()
       );
     })()),
@@ -11142,8 +11142,8 @@ oX.map((e) => ({
         }),
         ((n = function* () {
           var e;
-          let n = az(t.channel),
-            r = new aI();
+          let n = af(t.channel),
+            r = new a_();
           return r9(yield r.fetchChart(n.key, null != (e = t.chart) ? e : "", t.page), i);
         }),
         function () {
@@ -11152,10 +11152,10 @@ oX.map((e) => ({
           return new Promise(function (i, r) {
             var a = n.apply(e, t);
             function o(e) {
-              aA(a, i, r, o, l, "next", e);
+              ab(a, i, r, o, l, "next", e);
             }
             function l(e) {
-              aA(a, i, r, o, l, "throw", e);
+              ab(a, i, r, o, l, "throw", e);
             }
             o(void 0);
           });

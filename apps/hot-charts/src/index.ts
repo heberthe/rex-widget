@@ -45,7 +45,7 @@ const widgetVersion = (() => {
 /**
  * 将「频道 × 榜单」两张表拍平成单个静态榜单参数的选项。
  * value 约定为 `<channelKey>|<chartValue>`（chartValue 内部只含 `:`，不含 `|`），
- * 不依赖 0.0.6+ 的 dynamicOptions，兼容 requiredVersion 0.0.1。
+ * 使用 flattened chart options 模式（兼容 requiredVersion 0.0.6）。
  */
 function flattenChartOptions<T extends string>(
   channels: readonly { key: T; title: string }[],
@@ -137,7 +137,7 @@ WidgetMetadata = {
   version: widgetVersion,
   site: "https://github.com/baranwang/rex-widget/tree/main/apps/hot-charts",
   iconurl: "https://fastly.jsdelivr.net/gh/baranwang/rex-widget@main/apps/hot-charts/assets/icon.png",
-  requiredVersion: "0.0.1",
+  requiredVersion: "0.0.6",
   i18n,
   globalParams: [
     {
@@ -363,7 +363,7 @@ if (import.meta.rstest) {
 
   test("registers widget metadata and entrypoints", () => {
     expect(WidgetMetadata.id).toBe("baranwang.charts.hot");
-    expect(WidgetMetadata.requiredVersion).toBe("0.0.1");
+    expect(WidgetMetadata.requiredVersion).toBe("0.0.6");
     expect(typeof loadDoubanCharts).toBe("function");
     expect(typeof loadDoubanTop250).toBe("function");
     expect(typeof loadTencentCharts).toBe("function");
