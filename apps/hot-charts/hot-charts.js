@@ -10737,7 +10737,7 @@ oX.map((e) => ({
     version: "0.0.1",
     site: "https://github.com/baranwang/rex-widget/tree/main/apps/hot-charts",
     iconurl: "https://fastly.jsdelivr.net/gh/baranwang/rex-widget@main/apps/hot-charts/assets/icon.png",
-    requiredVersion: "0.0.6",
+    requiredVersion: "0.0.1",
     i18n: {
       "zh-Hant": {
         热门榜单: "熱門榜單",

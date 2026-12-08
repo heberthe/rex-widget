@@ -5,12 +5,11 @@
     "id": "a1b2c3d4-5678-4abc-9def-012345678901",
     "items": [
       {
-        "widgetURL": "https://raw.githubusercontent.com/heberthe/rex-widget/feature/hot-charts/apps/hot-charts/hot-charts.js",
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@feature/hot-charts/apps/hot-charts/hot-charts.js",
         "functionId": "loadDoubanCharts",
         "style": "posterWall",
         "params": [
-          { "key": "chart", "value": "movie:热门" },
-          { "key": "page", "value": "1" }
+          { "key": "chart", "value": "movie:热门" }
         ],
         "iconUrl": "",
         "widgetBundleId": "baranwang.charts.hot",
@@ -30,12 +29,10 @@
     "id": "c3d4e5f6-7890-4abc-9def-234567890123",
     "items": [
       {
-        "widgetURL": "https://raw.githubusercontent.com/heberthe/rex-widget/feature/hot-charts/apps/hot-charts/hot-charts.js",
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@feature/hot-charts/apps/hot-charts/hot-charts.js",
         "functionId": "loadDoubanTop250",
         "style": "posterWall",
-        "params": [
-          { "key": "page", "value": "1" }
-        ],
+        "params": [],
         "iconUrl": "",
         "widgetBundleId": "baranwang.charts.hot",
         "count": 20,
@@ -54,12 +51,11 @@
     "id": "e5f6a7b8-9012-4abc-9def-456789012345",
     "items": [
       {
-        "widgetURL": "https://raw.githubusercontent.com/heberthe/rex-widget/feature/hot-charts/apps/hot-charts/hot-charts.js",
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@feature/hot-charts/apps/hot-charts/hot-charts.js",
         "functionId": "loadTencentCharts",
         "style": "posterWall",
         "params": [
-          { "key": "chart", "value": "tv|hot_rank:HotPlay" },
-          { "key": "page", "value": "1" }
+          { "key": "chart", "value": "tv|hot_rank:HotPlay" }
         ],
         "iconUrl": "",
         "widgetBundleId": "baranwang.charts.hot",
@@ -79,12 +75,11 @@
     "id": "a7b8c9d0-1234-4abc-9def-678901234567",
     "items": [
       {
-        "widgetURL": "https://raw.githubusercontent.com/heberthe/rex-widget/feature/hot-charts/apps/hot-charts/hot-charts.js",
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@feature/hot-charts/apps/hot-charts/hot-charts.js",
         "functionId": "loadIqiyiCharts",
         "style": "posterWall",
         "params": [
-          { "key": "chart", value": "tv|0" },
-          { "key": "page", value": "1" }
+          { "key": "chart", "value": "tv|0" }
         ],
         "iconUrl": "",
         "widgetBundleId": "baranwang.charts.hot",
@@ -104,12 +99,11 @@
     "id": "c9d0e1f2-3456-4abc-9def-890123456789",
     "items": [
       {
-        "widgetURL": "https://raw.githubusercontent.com/heberthe/rex-widget/feature/hot-charts/apps/hot-charts/hot-charts.js",
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@feature/hot-charts/apps/hot-charts/hot-charts.js",
         "functionId": "loadYoukuCharts",
         "style": "posterWall",
         "params": [
-          { "key": "chart", value": "tv|6906" },
-          { "key": "page", value": "1" }
+          { "key": "chart", "value": "tv|6906" }
         ],
         "iconUrl": "",
         "widgetBundleId": "baranwang.charts.hot",
@@ -129,12 +123,11 @@
     "id": "e1f2a3b4-5678-4abc-9def-012345678901",
     "items": [
       {
-        "widgetURL": "https://raw.githubusercontent.com/heberthe/rex-widget/feature/hot-charts/apps/hot-charts/hot-charts.js",
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@feature/hot-charts/apps/hot-charts/hot-charts.js",
         "functionId": "loadMgtvCharts",
         "style": "posterWall",
         "params": [
-          { "key": "chart", value": "tv|pianku:c2:a1:a1:a1" },
-          { "key": "page", value": "1" }
+          { "key": "chart", "value": "tv|pianku:c2:a1:a1:a1" }
         ],
         "iconUrl": "",
         "widgetBundleId": "baranwang.charts.hot",
@@ -154,12 +147,11 @@
     "id": "a3b4c5d6-7890-4abc-9def-234567890123",
     "items": [
       {
-        "widgetURL": "https://raw.githubusercontent.com/heberthe/rex-widget/feature/hot-charts/apps/hot-charts/hot-charts.js",
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@feature/hot-charts/apps/hot-charts/hot-charts.js",
         "functionId": "loadBilibiliCharts",
         "style": "posterWall",
         "params": [
-          { "key": "chart", value": "bangumi|rank:3" },
-          { "key": "page", value": "1" }
+          { "key": "chart", "value": "bangumi|rank:3" }
         ],
         "iconUrl": "",
         "widgetBundleId": "baranwang.charts.hot",
