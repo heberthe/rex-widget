@@ -1,8 +1,7 @@
 // 必须最先导入：Rex 运行时没有 Text Encoding API，protobuf 加载时就要用。
 import "./libs/text-encoding";
 import "./libs/fetch";
-import { loadStoredFallbackDetail, resolveChartItems } from "./core/resolver";
-import type { RawChartItem } from "./core/types";
+import { loadStoredFallbackDetail } from "./core/resolver";
 import { parseGlobalConfig, parsePage } from "./libs/config";
 import { BILIBILI_CHANNELS, BILIBILI_CHARTS_BY_CHANNEL, fetchBilibiliChartVideoItems } from "./platforms/bilibili";
 import {
@@ -361,7 +360,6 @@ loadBilibiliCharts = async (params) => {
 };
 
 loadCarouselVideos = async (params) => {
-  const config = parseGlobalConfig(params as unknown as Record<string, unknown>);
   const client = new DoubanChartClient();
 
   // Fetch "热门" (hot) and "最新" (latest) movie charts
@@ -372,7 +370,7 @@ loadCarouselVideos = async (params) => {
 
   // Combine and deduplicate by title
   const seen = new Set<string>();
-  const uniqueItems: (typeof hotItems)[] = [];
+  const uniqueItems: VideoItem[] = [];
   for (const item of [...hotItems, ...latestItems]) {
     const key = item.title.trim();
     if (!seen.has(key)) {
@@ -381,22 +379,8 @@ loadCarouselVideos = async (params) => {
     }
   }
 
-  // Convert to RawChartItem for TMDB resolution
-  const rawChartItems: RawChartItem[] = uniqueItems.map((item) => ({
-    platform: "douban",
-    nativeId: item.id,
-    title: item.title,
-    subtitle: item.subtitle,
-    mediaType: "movie",
-    posterUrl: item.posterPath ?? item.coverUrl,
-    rating: item.rating,
-  }));
-
-  // Resolve through TMDB
-  const resolved = await resolveChartItems(rawChartItems, config);
-
-  // Sort by combined Douban + TMDB rating, return top 20
-  return resolved.sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0)).slice(0, 20);
+  // Sort by Douban rating, return top 20
+  return uniqueItems.sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0)).slice(0, 20);
 };
 
 loadDetail = async (link) => {
