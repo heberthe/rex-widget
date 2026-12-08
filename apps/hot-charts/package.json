@@ -1,0 +1,42 @@
+{
+  "name": "@rexnow/hot-charts",
+  "version": "0.0.1",
+  "type": "module",
+  "main": "./dist/hot-charts.js",
+  "exports": {
+    ".": "./dist/hot-charts.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "NODE_ENV=production rslib build",
+    "dev": "NODE_ENV=development rslib build --watch",
+    "test": "rstest"
+  },
+  "dependencies": {
+    "@rexnow/libs-fetch": "workspace:^",
+    "@rexnow/libs-storage": "workspace:^",
+    "@rexnow/libs-utils": "workspace:^",
+    "es-toolkit": "^1.53.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@rexnow/libs": "^3.2.1",
+    "@rexnow/rslib-plugin": "^3.2.1",
+    "@rslib/core": "^1.0.7",
+    "@rstest/core": "^0.12.6",
+    "@types/node": "^26.6.6",
+    "typescript": "^7.0.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/baranwang/rex-widget.git",
+    "directory": "apps/hot-charts"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "license": "MIT"
+}
