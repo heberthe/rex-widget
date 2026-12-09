@@ -357,12 +357,14 @@ loadDoubanCharts = async (params) => {
 loadTrending = async (params) => {
   const config = parseGlobalConfig(params as unknown as Record<string, unknown>);
   const timeWindow = params?.time_window === "day" ? "day" : "week";
+  // 国产热门限定今年首播/上映，避免 discover 混入往年的老内容
+  const dateFrom = `${new Date().getFullYear()}-01-01`;
 
   // 国际（TMDB 趋势）与国内（TMDB discover 国产热门）并行抓取，任一失败不阻塞另一方
   const [tmdbItems, chinaMovies, chinaTvs] = await Promise.all([
     fetchTrendingVideoItems(timeWindow, config.language).catch(() => [] as VideoItem[]),
-    fetchDiscoverChinaVideoItems("movie", config.language).catch(() => [] as VideoItem[]),
-    fetchDiscoverChinaVideoItems("tv", config.language).catch(() => [] as VideoItem[]),
+    fetchDiscoverChinaVideoItems("movie", config.language, { dateFrom }).catch(() => [] as VideoItem[]),
+    fetchDiscoverChinaVideoItems("tv", config.language, { dateFrom }).catch(() => [] as VideoItem[]),
   ]);
 
   // 去重（discover 结果可能与趋势重叠），先国际后国内
@@ -376,11 +378,11 @@ loadTrending = async (params) => {
   const international = tmdbItems.map(dedup).filter((item): item is VideoItem => item !== null);
   const domestic = [...chinaMovies, ...chinaTvs].map(dedup).filter((item): item is VideoItem => item !== null);
 
-  // 国际/国内逐条交错混合
+  // 国际/国内逐条交错混合，最多 20 条
   const output: VideoItem[] = [];
   let i = 0;
   let j = 0;
-  while (output.length < 40 && (i < international.length || j < domestic.length)) {
+  while (output.length < 20 && (i < international.length || j < domestic.length)) {
     if (i < international.length) output.push(international[i++]);
     if (j < domestic.length) output.push(domestic[j++]);
   }

@@ -12,7 +12,7 @@ function g(e) {
   });
   return (v[e](n, n.exports, g), n.exports);
 }
-function b(e, t, n) {
+function _(e, t, n) {
   return (
     t in e
       ? Object.defineProperty(e, t, {
@@ -59,7 +59,7 @@ function b(e, t, n) {
       };
     },
   });
-let _ = globalThis;
+let b = globalThis;
 function k(e) {
   if (!e || "object" != typeof e) return !1;
   let t = Object.getPrototypeOf(e);
@@ -100,8 +100,8 @@ function z(e, t = "|") {
 function P(e, t) {
   return "bigint" == typeof t ? t.toString() : t;
 }
-"function" != typeof _.TextEncoder &&
-  (_.TextEncoder = class {
+"function" != typeof b.TextEncoder &&
+  (b.TextEncoder = class {
     encode(e = "") {
       let t = [];
       for (let n = 0; n < e.length; n += 1) {
@@ -133,11 +133,11 @@ function P(e, t) {
       );
     }
     constructor() {
-      b(this, "encoding", "utf-8");
+      _(this, "encoding", "utf-8");
     }
   }),
-  "function" != typeof _.TextDecoder &&
-    (_.TextDecoder = class {
+  "function" != typeof b.TextDecoder &&
+    (b.TextDecoder = class {
       decode(e) {
         if (!e) return "";
         let t = ArrayBuffer.isView(e) ? new Uint8Array(e.buffer, e.byteOffset, e.byteLength) : new Uint8Array(e),
@@ -177,9 +177,9 @@ function P(e, t) {
       }
       constructor(e = "utf-8", t = {}) {
         if (
-          (b(this, "encoding", "utf-8"),
-          b(this, "fatal", void 0),
-          b(this, "ignoreBOM", void 0),
+          (_(this, "encoding", "utf-8"),
+          _(this, "fatal", void 0),
+          _(this, "ignoreBOM", void 0),
           !/^utf-?8$/i.test(e.trim()))
         )
           throw RangeError(`Unsupported encoding: ${e}`);
@@ -631,10 +631,10 @@ class ey extends Error {
 }
 (h = globalThis).__zod_globalConfig ?? (h.__zod_globalConfig = {});
 let eg = globalThis.__zod_globalConfig;
-function eb(e) {
+function e_(e) {
   return (e && Object.assign(eg, e), eg);
 }
-let e_ = {
+let eb = {
     get: function () {
       let e = this._zod;
       return (e.message ?? (e.message = JSON.stringify(e.def, P, 2)), e.message);
@@ -655,7 +655,7 @@ let e_ = {
       (ek.value = t),
       Object.defineProperty(e, "issues", ek),
       (ek.value = void 0),
-      Object.defineProperty(e, "message", e_);
+      Object.defineProperty(e, "message", eb);
     let n = Object.getPrototypeOf(e);
     ew.has(n) ||
       (ew.add(n),
@@ -1512,10 +1512,10 @@ let tt = /^[\s\S]{0,}$/,
             });
       });
   }),
-  tb = em("$ZodCheckLowerCase", (e, t) => {
+  t_ = em("$ZodCheckLowerCase", (e, t) => {
     t.pattern ?? (t.pattern = ta), ty.init(e, t);
   }),
-  t_ = em("$ZodCheckUpperCase", (e, t) => {
+  tb = em("$ZodCheckUpperCase", (e, t) => {
     t.pattern ?? (t.pattern = to), ty.init(e, t);
   }),
   tk = em("$ZodCheckIncludes", (e, t) => {
@@ -1704,7 +1704,7 @@ let tP = {
   tx = (e, t) =>
     e.issues.length
       ? {
-          issues: e.issues.map((e) => en(e, t, eb())),
+          issues: e.issues.map((e) => en(e, t, e_())),
         }
       : {
           value: e.value,
@@ -2464,7 +2464,7 @@ function nf(e, t, n, r) {
         code: "invalid_union",
         input: t.value,
         inst: n,
-        errors: e.map((e) => e.issues.map((e) => en(e, r, eb()))),
+        errors: e.map((e) => e.issues.map((e) => en(e, r, e_()))),
       }),
       t);
 }
@@ -2659,7 +2659,7 @@ let ny = em("$ZodRecord", (e, t) => {
                 r.issues.push({
                   code: "invalid_key",
                   origin: "record",
-                  issues: l.issues.map((e) => en(e, i, eb())),
+                  issues: l.issues.map((e) => en(e, i, e_())),
                   input: n,
                   path: [n],
                   inst: e,
@@ -2729,7 +2729,7 @@ let ny = em("$ZodRecord", (e, t) => {
                   : r.issues.push({
                       code: "invalid_key",
                       origin: "record",
-                      issues: n.issues.map((e) => en(e, i, eb())),
+                      issues: n.issues.map((e) => en(e, i, e_())),
                       input: u,
                       path: [u],
                       inst: e,
@@ -2789,7 +2789,7 @@ let ny = em("$ZodRecord", (e, t) => {
         );
       });
   }),
-  nb = em("$ZodTransform", (e, t) => {
+  n_ = em("$ZodTransform", (e, t) => {
     tS.init(e, t),
       (e._zod.optin = "optional"),
       eg.memoizer?.guard(e),
@@ -2801,7 +2801,7 @@ let ny = em("$ZodRecord", (e, t) => {
         return ((n.value = i), n);
       });
   });
-function n_(e, t) {
+function nb(e, t) {
   return ((e.value = t.issues.length ? void 0 : t.value), e);
 }
 let nk = em("$ZodOptional", (e, t) => {
@@ -2826,7 +2826,7 @@ let nk = em("$ZodOptional", (e, t) => {
             },
             n,
           );
-          return r instanceof Promise ? r.then((t) => n_(e, t)) : n_(e, r);
+          return r instanceof Promise ? r.then((t) => nb(e, t)) : nb(e, r);
         }
         return t.innerType._zod.run(e, n);
       });
@@ -2901,7 +2901,7 @@ function nj(e, t, n, r) {
           ...t,
           value: e.value,
           error: {
-            issues: t.issues.map((e) => en(e, r, eb())),
+            issues: t.issues.map((e) => en(e, r, e_())),
           },
           input: e.value,
         }))
@@ -3647,7 +3647,7 @@ let ry = (e) => {
         );
       if (l instanceof Promise) throw new ev();
       if (l.issues.length) {
-        let n = new (a?.Err ?? e)(l.issues.map((e) => en(e, o, eb())));
+        let n = new (a?.Err ?? e)(l.issues.map((e) => en(e, o, e_())));
         throw (D(n, a?.callee ?? t), n);
       }
       return l.value;
@@ -3672,14 +3672,14 @@ let ry = (e) => {
           o,
         );
       if ((l instanceof Promise && (l = await l), l.issues.length)) {
-        let n = new (a?.Err ?? e)(l.issues.map((e) => en(e, o, eb())));
+        let n = new (a?.Err ?? e)(l.issues.map((e) => en(e, o, e_())));
         throw (D(n, a?.callee ?? t), n);
       }
       return l.value;
     };
     return t;
   },
-  rb = (e) => (t, n, r) => {
+  r_ = (e) => (t, n, r) => {
     let i = r
         ? {
             ...r,
@@ -3697,18 +3697,18 @@ let ry = (e) => {
       );
     if (a instanceof Promise) throw new ev();
     return a.issues.length
-      ? r_(e, a.issues, i)
+      ? rb(e, a.issues, i)
       : {
           success: !0,
           data: a.value,
         };
   };
-function r_(e, t, n) {
+function rb(e, t, n) {
   let r;
   return {
     success: !1,
     get error() {
-      return (r || ((r = new e(t.map((e) => en(e, n, eb())))), (t = void 0), (n = void 0)), r);
+      return (r || ((r = new e(t.map((e) => en(e, n, e_())))), (t = void 0), (n = void 0)), r);
     },
     set error(e) {
       (r = e), (t = void 0), (n = void 0);
@@ -3734,7 +3734,7 @@ let rk = (e) => async (t, n, r) => {
     return (
       a instanceof Promise && (a = await a),
       a.issues.length
-        ? r_(e, a.issues, i)
+        ? rb(e, a.issues, i)
         : {
             success: !0,
             data: a.value,
@@ -3889,7 +3889,7 @@ let rP = em(
   ),
   rS = ry(rP),
   rx = rg(rP),
-  rj = rb(rP),
+  rj = r_(rP),
   rT = rk(rP),
   rI =
     ((n = ry(rP)),
@@ -3931,9 +3931,9 @@ let rP = em(
       : {
           direction: "backward",
         };
-    return rb(rP)(e, t, r);
+    return r_(rP)(e, t, r);
   },
-  rD = (e, t, n) => rb(rP)(e, t, n),
+  rD = (e, t, n) => r_(rP)(e, t, n),
   rZ = async (e, t, n) => {
     let r = n
       ? {
@@ -3948,7 +3948,7 @@ let rP = em(
   rM = async (e, t, n) => rk(rP)(e, t, n);
 function rF() {
   eg.memoizer ||
-    eb({
+    e_({
       memoizer: eB,
     });
 }
@@ -3956,7 +3956,7 @@ let rR = em(
     "ZodType",
     (e, t) => (
       eg.localeError ||
-        eb({
+        e_({
           localeError: (() => {
             let e = {
                 string: {
@@ -4548,7 +4548,7 @@ let rR = em(
         },
         lowercase(e) {
           return this.check(
-            new tb({
+            new t_({
               check: "string_format",
               format: "lowercase",
               ...K(e),
@@ -4557,7 +4557,7 @@ let rR = em(
         },
         uppercase(e) {
           return this.check(
-            new t_({
+            new tb({
               check: "string_format",
               format: "uppercase",
               ...K(e),
@@ -5409,7 +5409,7 @@ function ig(e, t) {
     ...K(t),
   });
 }
-function ib(e, t) {
+function i_(e, t) {
   return new iy({
     type: "object",
     shape: e,
@@ -5417,7 +5417,7 @@ function ib(e, t) {
     ...K(t),
   });
 }
-let i_ = em("ZodUnion", (e, t) => {
+let ib = em("ZodUnion", (e, t) => {
   nh.init(e, t),
     rR.init(e, t),
     (e._zod.processJSONSchema = (t, n, r) => {
@@ -5434,7 +5434,7 @@ let i_ = em("ZodUnion", (e, t) => {
     (e.options = t.options);
 });
 function ik(e, t) {
-  return new i_({
+  return new ib({
     type: "union",
     options: e,
     ...K(t),
@@ -5634,7 +5634,7 @@ function iP(e, t) {
 }
 let iS = em("ZodTransform", (e, t) => {
     rF(),
-      nb.init(e, t),
+      n_.init(e, t),
       rR.init(e, t),
       (e._zod.processJSONSchema = (t, n, r) => {
         nG(e, t, n, r, "Transforms cannot be represented in JSON Schema");
@@ -5977,7 +5977,7 @@ function iG(e) {
   }
   return e;
 }
-eb({
+e_({
   localeError:
     ((c = {
       string: {
@@ -6216,31 +6216,32 @@ function i4(e, t) {
 }
 function i5(e, t) {
   return iH(function* (e, t, n = {}) {
-    var r, i, a, o, l, s, u;
-    let c = null != (r = n.sortBy) ? r : "popularity.desc",
-      d = null != (i = n.minVoteCount) ? i : 0,
-      p = `charts:tmdb:discover:cn:${e}:${c}:${d}:${t}`,
-      f = yield iK.getJson(p);
-    if (f) return f;
-    let h = {
+    var r, i, a, o, l, s, u, c;
+    let d = null != (r = n.sortBy) ? r : "popularity.desc",
+      p = null != (i = n.minVoteCount) ? i : 0,
+      f = (null == (a = n.dateFrom) ? void 0 : a.trim()) || "",
+      h = `charts:tmdb:discover:cn:${e}:${d}:${p}:${f}:${t}`,
+      m = yield iK.getJson(h);
+    if (m) return m;
+    let v = {
       language: t,
       with_origin_country: "CN",
-      sort_by: c,
+      sort_by: d,
       page: 1,
     };
-    d > 0 && (h["vote_count.gte"] = d);
-    let m = yield Widget.tmdb.get(`discover/${e}`, {
-        params: h,
+    p > 0 && (v["vote_count.gte"] = p), f && (v["movie" === e ? "primary_release_date.gte" : "first_air_date.gte"] = f);
+    let y = yield Widget.tmdb.get(`discover/${e}`, {
+        params: v,
       }),
-      v = i3.safeParse(m);
-    if (!v.success) return [];
-    let y = [];
-    for (let t of v.data.results) {
-      let n = null == (l = null != (a = t.title) ? a : t.name) ? void 0 : l.trim();
+      g = i3.safeParse(y);
+    if (!g.success) return [];
+    let _ = [];
+    for (let t of g.data.results) {
+      let n = null == (s = null != (o = t.title) ? o : t.name) ? void 0 : s.trim();
       if (!n || !(t.poster_path || t.backdrop_path)) continue;
       let r = ae(t.vote_average),
-        i = null == (s = null != (o = t.release_date) ? o : t.first_air_date) ? void 0 : s.trim();
-      y.push(
+        i = null == (u = null != (l = t.release_date) ? l : t.first_air_date) ? void 0 : u.trim();
+      _.push(
         iG(
           {
             id: t.id,
@@ -6268,7 +6269,7 @@ function i5(e, t) {
                 rating: r,
               }
             : {},
-          (null == (u = t.overview) ? void 0 : u.trim())
+          (null == (c = t.overview) ? void 0 : c.trim())
             ? {
                 description: t.overview.trim(),
               }
@@ -6277,10 +6278,10 @@ function i5(e, t) {
       );
     }
     return (
-      iK.setJson(p, y, {
+      iK.setJson(h, _, {
         ttl: 86400000,
       }),
-      y
+      _
     );
   }).apply(this, arguments);
 }
@@ -6720,7 +6721,7 @@ function as(e) {
   let t = Number(null != e ? e : 1);
   return !Number.isSafeInteger(t) || t < 1 ? 1 : t;
 }
-let au = ib({
+let au = i_({
     season_id: ik([io(), rL()]).transform((e) => String(e)),
     title: rL().optional().default(""),
     cover: rL().optional().default(""),
@@ -6729,26 +6730,26 @@ let au = ib({
     badge: rL().optional().default(""),
     rating: rL().optional().default(""),
     rank: io().optional(),
-    icon_font: ib({
+    icon_font: i_({
       text: rL().optional(),
     }).optional(),
-    stat: ib({
+    stat: i_({
       view: io().optional(),
       follow: io().optional(),
     }).optional(),
-    new_ep: ib({
+    new_ep: i_({
       cover: rL().optional(),
       index_show: rL().optional(),
     }).optional(),
   }),
-  ac = ib({
+  ac = i_({
     code: io().optional(),
     message: rL().optional(),
-    data: ib({
+    data: i_({
       list: iv(au).optional().default([]),
     }).optional(),
   }),
-  ad = ib({
+  ad = i_({
     season_id: ik([io(), rL()]).transform((e) => String(e)),
     title: rL().optional().default(""),
     subTitle: rL().optional().default(""),
@@ -6759,14 +6760,14 @@ let au = ib({
     score: ik([rL(), io()])
       .optional()
       .transform((e) => (null == e ? "" : String(e))),
-    first_ep: ib({
+    first_ep: i_({
       cover: rL().optional(),
     }).optional(),
   }),
-  ap = ib({
+  ap = i_({
     code: io().optional(),
     message: rL().optional(),
-    data: ib({
+    data: i_({
       has_next: io().optional(),
       num: io().optional(),
       size: io().optional(),
@@ -6855,7 +6856,7 @@ let ag = {
     "User-Agent":
       "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
   },
-  ab = [
+  a_ = [
     {
       key: "bangumi",
       title: "番剧",
@@ -6894,12 +6895,12 @@ let ag = {
       mediaType: "tv",
     },
   ],
-  a_ = ab[0],
-  ak = new Map(ab.map((e) => [e.key, e]));
+  ab = a_[0],
+  ak = new Map(a_.map((e) => [e.key, e]));
 function aw(e) {
   var t;
   let n = String(null != e ? e : "").trim();
-  return null != (t = ak.get(n)) ? t : a_;
+  return null != (t = ak.get(n)) ? t : ab;
 }
 let aO = {
   bangumi: [
@@ -7437,7 +7438,7 @@ function aN(e) {
   }
   return e;
 }
-ab.map((e) => ({
+a_.map((e) => ({
   title: e.title,
   value: e.key,
 }));
@@ -7655,8 +7656,8 @@ class aM {
           let v = null != (a = null == (c = p.find("img").attr("src")) ? void 0 : c.trim()) ? a : "",
             y = Number(p.find(".rating_num").text().trim()),
             g = p.find(".bd p").first().text(),
-            b = null != (s = null == (d = /(\d{4})/.exec(g)) ? void 0 : d[1]) ? s : "",
-            _ = p.find(".inq").text().trim();
+            _ = null != (s = null == (d = /(\d{4})/.exec(g)) ? void 0 : d[1]) ? s : "",
+            b = p.find(".inq").text().trim();
           l.push(
             aN(
               {
@@ -7664,7 +7665,7 @@ class aM {
                 type: "douban",
                 mediaType: "movie",
                 title: m,
-                subtitle: `No.${t + e + 1}${b ? ` · ${b}` : ""}`,
+                subtitle: `No.${t + e + 1}${_ ? ` · ${_}` : ""}`,
               },
               v
                 ? {
@@ -7677,9 +7678,9 @@ class aM {
                     rating: y,
                   }
                 : {},
-              _
+              b
                 ? {
-                    description: _,
+                    description: b,
                   }
                 : {},
             ),
@@ -8528,7 +8529,7 @@ aX.map((e) => ({
   title: e.title,
   value: e.key,
 }));
-let a5 = ib({
+let a5 = i_({
     clipId: ik([rL(), io()]).transform((e) => String(e)),
     title: rL().optional().default(""),
     subtitle: rL().optional().default(""),
@@ -8541,20 +8542,20 @@ let a5 = ib({
       .optional()
       .transform((e) => (null == e ? "" : String(e))),
     kind: iv(rL()).optional().default([]),
-    rightCorner: ib({
+    rightCorner: i_({
       text: rL().optional(),
     }).optional(),
   }),
-  a9 = ib({
+  a9 = i_({
     code: io().optional(),
     msg: rL().optional(),
-    data: ib({
+    data: i_({
       hasMore: ic().optional(),
       totalHits: io().optional(),
       hitDocs: iv(a5).optional().default([]),
     }).optional(),
   }),
-  a6 = ib({
+  a6 = i_({
     jumpId: ik([rL(), io()])
       .optional()
       .transform((e) => (null == e ? "" : String(e))),
@@ -8567,17 +8568,17 @@ let a5 = ib({
     imageNew: rL().optional().default(""),
     videoUrl: rL().optional().default(""),
   }),
-  a8 = ib({
-    data: ib({
+  a8 = i_({
+    data: i_({
       title: rL().optional(),
       items: iv(a6).optional().default([]),
     }).optional(),
   }),
-  a7 = ib({
+  a7 = i_({
     moduleTitle: rL().optional().default(""),
     DSLList: iv(a8).optional().default([]),
   }),
-  oe = ib({
+  oe = i_({
     code: io().optional(),
     msg: rL().optional(),
     data: iv(a7).optional().default([]),
@@ -9259,7 +9260,7 @@ let oy = ig({
     rank_page_size: rL().optional(),
     is_recommend_type: rL().optional(),
   }).passthrough(),
-  ob = ig({
+  o_ = ig({
     cid: rL().optional(),
     item_id: rL().optional(),
     title: rL().optional(),
@@ -9279,7 +9280,7 @@ let oy = ig({
     main_genre: rL().optional(),
     topic_label: rL().optional(),
   }).passthrough(),
-  o_ = ig({
+  ob = ig({
     id: rL().optional(),
     type: rL().optional(),
     params: i$(rL(), rL()).optional().default({}),
@@ -9291,7 +9292,7 @@ let oy = ig({
           ig({
             params: ip().transform((e) => {
               var t;
-              return null != (t = ob.safeParse(e).data) ? t : null;
+              return null != (t = o_.safeParse(e).data) ? t : null;
             }),
           }).transform((e) => e.params),
         )
@@ -9304,7 +9305,7 @@ let oy = ig({
   ok = ig({
     ret: io().optional(),
     data: ig({
-      CardList: iv(o_).optional().default([]),
+      CardList: iv(ob).optional().default([]),
     }).optional(),
   }).transform((e) => {
     var t, n, r;
@@ -9331,7 +9332,7 @@ let oy = ig({
   ow = ig({
     ret: io().optional(),
     data: ig({
-      card: o_.optional(),
+      card: ob.optional(),
     }).optional(),
   }).transform((e) => {
     var t, n, r, i, a, o, l, s;
@@ -10137,13 +10138,13 @@ function oq(e) {
   for (let n = 0; n < 4; n += 1) t += ((e >>> (8 * n)) & 0xff).toString(16).padStart(2, "0");
   return t;
 }
-let oW = ib({
+let oW = i_({
     uiType: io().optional(),
-    text: ib({
+    text: i_({
       title: rL().optional(),
     }).optional(),
   }),
-  oV = ib({
+  oV = i_({
     title: rL().optional().default(""),
     subtitle: rL().optional().default(""),
     desc: rL().optional().default(""),
@@ -10151,25 +10152,25 @@ let oW = ib({
     img: rL().optional().default(""),
     hImg: rL().optional().default(""),
     tags: iv(oW).optional().default([]),
-    trackShow: ib({
+    trackShow: i_({
       id: rL().optional(),
     }).optional(),
-    action: ib({
+    action: i_({
       type: rL().optional(),
       value: rL().optional(),
     }).optional(),
-    topLeftMark: ib({
-      text: ib({
+    topLeftMark: i_({
+      text: i_({
         title: rL().optional(),
       }).optional(),
     }).optional(),
   }),
-  oH = ib({
+  oH = i_({
     id: ik([io(), rL()]).optional(),
     level: io().optional(),
     data: oV.optional(),
   }),
-  oG = ib({
+  oG = i_({
     subIndex: io().optional(),
     level: io().optional(),
     index: io().optional(),
@@ -10181,25 +10182,25 @@ let oW = ib({
     spmC: rL().optional(),
     pageName: rL().optional(),
   }),
-  oX = ib({
+  oX = i_({
     more: ic().optional(),
     typeName: rL().optional(),
-    data: ib({
+    data: i_({
       session: oG.optional(),
     }).optional(),
     nodes: iv(oH).optional().default([]),
   }),
-  oY = ib({
+  oY = i_({
     more: ic().optional(),
-    data: ib({
+    data: i_({
       session: oG.optional(),
     }).optional(),
     nodes: iv(ip()).optional().default([]),
   }),
-  oQ = ib({
+  oQ = i_({
     ret: iv(rL()).optional().default([]),
-    data: ib({
-      2019041100: ib({
+    data: i_({
+      2019041100: i_({
         data: oY.optional(),
       }).optional(),
     }).optional(),
@@ -10738,11 +10739,11 @@ class li {
           }
           return null;
         })(yield this.executeGateway(y), n),
-        b = null != (r = null == g ? void 0 : g.nodes) ? r : [],
-        _ = `charts:youku:session:${f}:${n + 1}`;
-      (null == g ? void 0 : g.more) === !1 || 0 === b.length
+        _ = null != (r = null == g ? void 0 : g.nodes) ? r : [],
+        b = `charts:youku:session:${f}:${n + 1}`;
+      (null == g ? void 0 : g.more) === !1 || 0 === _.length
         ? yield iK.setJson(
-            _,
+            b,
             {
               ended: !0,
             },
@@ -10752,7 +10753,7 @@ class li {
           )
         : (null == g || null == (a = g.data) ? void 0 : a.session) &&
           (yield iK.setJson(
-            _,
+            b,
             {
               ended: !1,
               session: g.data.session,
@@ -10763,7 +10764,7 @@ class li {
           ));
       let k = n > 1 ? (null != (i = null == u ? void 0 : u.subIndex) ? i : (n - 1) * 20) : 0,
         w = [];
-      for (let e = 0; e < b.length; e += 1) {
+      for (let e = 0; e < _.length; e += 1) {
         let t = (function (e, t, n) {
           var r, i, a, o;
           let l = e.data;
@@ -10878,7 +10879,7 @@ class li {
                 }
               : {},
           );
-        })(b[e], k + e + 1, p);
+        })(_[e], k + e + 1, p);
         t && w.push(t);
       }
       return (
@@ -11264,7 +11265,7 @@ o8.map((e) => ({
             title: "榜单",
             type: "enumeration",
             value: "bangumi|rank:3",
-            enumOptions: lc(ab, aO),
+            enumOptions: lc(a_, aO),
           },
           {
             name: "page",
@@ -11315,7 +11316,8 @@ o8.map((e) => ({
       var t;
       let n = al(e),
         r = (null == e ? void 0 : e.time_window) === "day" ? "day" : "week",
-        [i, a, o] = yield Promise.all([
+        i = `${new Date().getFullYear()}-01-01`,
+        [a, o, l] = yield Promise.all([
           ((t = n.language),
           iH(function* () {
             let e = `charts:tmdb:trending:${r}:${t}`,
@@ -11378,22 +11380,26 @@ o8.map((e) => ({
               o
             );
           })()).catch(() => []),
-          i5("movie", n.language).catch(() => []),
-          i5("tv", n.language).catch(() => []),
+          i5("movie", n.language, {
+            dateFrom: i,
+          }).catch(() => []),
+          i5("tv", n.language, {
+            dateFrom: i,
+          }).catch(() => []),
         ]),
-        l = new Set(),
-        s = (e) => {
+        s = new Set(),
+        u = (e) => {
           let t = "tmdb" === e.type ? `tmdb:${e.mediaType}:${e.id}` : `${e.type}:${e.id}`;
-          return l.has(t) ? null : (l.add(t), e);
+          return s.has(t) ? null : (s.add(t), e);
         },
-        u = i.map(s).filter((e) => null !== e),
-        c = [...a, ...o].map(s).filter((e) => null !== e),
-        d = [],
-        p = 0,
-        f = 0;
-      for (; d.length < 40 && (p < u.length || f < c.length); )
-        p < u.length && d.push(u[p++]), f < c.length && d.push(c[f++]);
-      return d.map((e) => {
+        c = a.map(u).filter((e) => null !== e),
+        d = [...o, ...l].map(u).filter((e) => null !== e),
+        p = [],
+        f = 0,
+        h = 0;
+      for (; p.length < 20 && (f < c.length || h < d.length); )
+        f < c.length && p.push(c[f++]), h < d.length && p.push(d[h++]);
+      return p.map((e) => {
         var t;
         return lu(ls({}, e), {
           backdropPath: null != (t = e.backdropPath) ? t : e.posterPath,

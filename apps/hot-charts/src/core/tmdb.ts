@@ -112,11 +112,12 @@ export async function fetchTopRatedVideoItems(mediaType: "movie" | "tv", languag
 export async function fetchDiscoverChinaVideoItems(
   mediaType: "movie" | "tv",
   language: string,
-  opts: { sortBy?: string; minVoteCount?: number } = {},
+  opts: { sortBy?: string; minVoteCount?: number; dateFrom?: string } = {},
 ): Promise<VideoItem[]> {
   const sortBy = opts.sortBy ?? "popularity.desc";
   const minVoteCount = opts.minVoteCount ?? 0;
-  const cacheKey = `charts:tmdb:discover:cn:${mediaType}:${sortBy}:${minVoteCount}:${language}`;
+  const dateFrom = opts.dateFrom?.trim() || "";
+  const cacheKey = `charts:tmdb:discover:cn:${mediaType}:${sortBy}:${minVoteCount}:${dateFrom}:${language}`;
   const cached = await storage.getJson<VideoItem[]>(cacheKey);
   if (cached) return cached;
 
@@ -127,6 +128,9 @@ export async function fetchDiscoverChinaVideoItems(
     page: 1,
   };
   if (minVoteCount > 0) params["vote_count.gte"] = minVoteCount;
+  if (dateFrom) {
+    params[mediaType === "movie" ? "primary_release_date.gte" : "first_air_date.gte"] = dateFrom;
+  }
 
   const raw = await Widget.tmdb.get(`discover/${mediaType}`, { params });
   const parsed = tmdbTopRatedResponseSchema.safeParse(raw);

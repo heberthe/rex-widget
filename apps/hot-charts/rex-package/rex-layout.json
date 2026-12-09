@@ -16,14 +16,14 @@
         "params": [
           {
             "key": "time_window",
-            "value": "day"
+            "value": "week"
           }
         ],
         "subtitle": "",
         "name": "",
         "count": 20,
         "widgetBundleId": "baranwang.charts.hot",
-        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@e75ba8ec2629cb6ed4b25311b651dd6dd72fae1d/apps/hot-charts/hot-charts.js?v=0.0.6",
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@e75ba8ec2629cb6ed4b25311b651dd6dd72fae1d/apps/hot-charts/hot-charts.js?v=0.0.7",
         "iconUrl": "",
         "widgetId": "baranwang.charts.hot"
       }
@@ -82,7 +82,7 @@
         "name": "",
         "count": 20,
         "widgetBundleId": "baranwang.charts.hot",
-        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@e75ba8ec2629cb6ed4b25311b651dd6dd72fae1d/apps/hot-charts/hot-charts.js?v=0.0.6",
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@e75ba8ec2629cb6ed4b25311b651dd6dd72fae1d/apps/hot-charts/hot-charts.js?v=0.0.7",
         "iconUrl": "",
         "widgetId": "baranwang.charts.hot"
       }
@@ -112,7 +112,7 @@
         "name": "",
         "count": 20,
         "widgetBundleId": "baranwang.charts.hot",
-        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@e75ba8ec2629cb6ed4b25311b651dd6dd72fae1d/apps/hot-charts/hot-charts.js?v=0.0.6",
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@e75ba8ec2629cb6ed4b25311b651dd6dd72fae1d/apps/hot-charts/hot-charts.js?v=0.0.7",
         "iconUrl": "",
         "widgetId": "baranwang.charts.hot"
       }
@@ -142,7 +142,7 @@
         "name": "",
         "count": 20,
         "widgetBundleId": "baranwang.charts.hot",
-        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@e75ba8ec2629cb6ed4b25311b651dd6dd72fae1d/apps/hot-charts/hot-charts.js?v=0.0.6",
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@e75ba8ec2629cb6ed4b25311b651dd6dd72fae1d/apps/hot-charts/hot-charts.js?v=0.0.7",
         "iconUrl": "",
         "widgetId": "baranwang.charts.hot"
       }
@@ -172,7 +172,7 @@
         "name": "",
         "count": 20,
         "widgetBundleId": "baranwang.charts.hot",
-        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@e75ba8ec2629cb6ed4b25311b651dd6dd72fae1d/apps/hot-charts/hot-charts.js?v=0.0.6",
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@e75ba8ec2629cb6ed4b25311b651dd6dd72fae1d/apps/hot-charts/hot-charts.js?v=0.0.7",
         "iconUrl": "",
         "widgetId": "baranwang.charts.hot"
       },
@@ -195,7 +195,7 @@
         "name": "",
         "count": 20,
         "widgetBundleId": "baranwang.charts.hot",
-        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@e75ba8ec2629cb6ed4b25311b651dd6dd72fae1d/apps/hot-charts/hot-charts.js?v=0.0.6",
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@e75ba8ec2629cb6ed4b25311b651dd6dd72fae1d/apps/hot-charts/hot-charts.js?v=0.0.7",
         "iconUrl": "",
         "widgetId": "baranwang.charts.hot"
       },
@@ -218,7 +218,7 @@
         "name": "",
         "count": 20,
         "widgetBundleId": "baranwang.charts.hot",
-        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@e75ba8ec2629cb6ed4b25311b651dd6dd72fae1d/apps/hot-charts/hot-charts.js?v=0.0.6",
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@e75ba8ec2629cb6ed4b25311b651dd6dd72fae1d/apps/hot-charts/hot-charts.js?v=0.0.7",
         "iconUrl": "",
         "widgetId": "baranwang.charts.hot"
       }
@@ -248,7 +248,7 @@
         "name": "",
         "count": 20,
         "widgetBundleId": "baranwang.charts.hot",
-        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@e75ba8ec2629cb6ed4b25311b651dd6dd72fae1d/apps/hot-charts/hot-charts.js?v=0.0.6",
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@e75ba8ec2629cb6ed4b25311b651dd6dd72fae1d/apps/hot-charts/hot-charts.js?v=0.0.7",
         "iconUrl": "",
         "widgetId": "baranwang.charts.hot"
       },
@@ -271,7 +271,7 @@
         "name": "",
         "count": 20,
         "widgetBundleId": "baranwang.charts.hot",
-        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@e75ba8ec2629cb6ed4b25311b651dd6dd72fae1d/apps/hot-charts/hot-charts.js?v=0.0.6",
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@e75ba8ec2629cb6ed4b25311b651dd6dd72fae1d/apps/hot-charts/hot-charts.js?v=0.0.7",
         "iconUrl": "",
         "widgetId": "baranwang.charts.hot"
       }
@@ -284,10 +284,10 @@
     "items": [
       {
         "id": "home-variety-douban",
-        "style": "fullWidthPoster",
+        "style": "list",
         "gridSize": [
-          -1,
-          2.3
+          4,
+          4
         ],
         "title": "热门综艺",
         "functionId": "loadDoubanCharts",
@@ -301,16 +301,16 @@
         "name": "",
         "count": 20,
         "widgetBundleId": "baranwang.charts.hot",
-        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@e75ba8ec2629cb6ed4b25311b651dd6dd72fae1d/apps/hot-charts/hot-charts.js?v=0.0.6",
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@e75ba8ec2629cb6ed4b25311b651dd6dd72fae1d/apps/hot-charts/hot-charts.js?v=0.0.7",
         "iconUrl": "",
         "widgetId": "baranwang.charts.hot"
       },
       {
         "id": "home-variety-mgtv",
-        "style": "fullWidthPoster",
+        "style": "list",
         "gridSize": [
-          -1,
-          2.3
+          4,
+          4
         ],
         "title": "芒果综艺",
         "functionId": "loadMgtvCharts",
@@ -324,7 +324,7 @@
         "name": "",
         "count": 20,
         "widgetBundleId": "baranwang.charts.hot",
-        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@e75ba8ec2629cb6ed4b25311b651dd6dd72fae1d/apps/hot-charts/hot-charts.js?v=0.0.6",
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@e75ba8ec2629cb6ed4b25311b651dd6dd72fae1d/apps/hot-charts/hot-charts.js?v=0.0.7",
         "iconUrl": "",
         "widgetId": "baranwang.charts.hot"
       }
@@ -354,7 +354,7 @@
         "name": "",
         "count": 20,
         "widgetBundleId": "baranwang.charts.hot",
-        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@e75ba8ec2629cb6ed4b25311b651dd6dd72fae1d/apps/hot-charts/hot-charts.js?v=0.0.6",
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@e75ba8ec2629cb6ed4b25311b651dd6dd72fae1d/apps/hot-charts/hot-charts.js?v=0.0.7",
         "iconUrl": "",
         "widgetId": "baranwang.charts.hot"
       },
@@ -377,7 +377,7 @@
         "name": "",
         "count": 20,
         "widgetBundleId": "baranwang.charts.hot",
-        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@e75ba8ec2629cb6ed4b25311b651dd6dd72fae1d/apps/hot-charts/hot-charts.js?v=0.0.6",
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@e75ba8ec2629cb6ed4b25311b651dd6dd72fae1d/apps/hot-charts/hot-charts.js?v=0.0.7",
         "iconUrl": "",
         "widgetId": "baranwang.charts.hot"
       },
@@ -400,7 +400,7 @@
         "name": "",
         "count": 20,
         "widgetBundleId": "baranwang.charts.hot",
-        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@e75ba8ec2629cb6ed4b25311b651dd6dd72fae1d/apps/hot-charts/hot-charts.js?v=0.0.6",
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@e75ba8ec2629cb6ed4b25311b651dd6dd72fae1d/apps/hot-charts/hot-charts.js?v=0.0.7",
         "iconUrl": "",
         "widgetId": "baranwang.charts.hot"
       },
@@ -423,7 +423,7 @@
         "name": "",
         "count": 20,
         "widgetBundleId": "baranwang.charts.hot",
-        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@e75ba8ec2629cb6ed4b25311b651dd6dd72fae1d/apps/hot-charts/hot-charts.js?v=0.0.6",
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@e75ba8ec2629cb6ed4b25311b651dd6dd72fae1d/apps/hot-charts/hot-charts.js?v=0.0.7",
         "iconUrl": "",
         "widgetId": "baranwang.charts.hot"
       }
@@ -453,7 +453,7 @@
         "name": "",
         "count": 20,
         "widgetBundleId": "baranwang.charts.hot",
-        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@e75ba8ec2629cb6ed4b25311b651dd6dd72fae1d/apps/hot-charts/hot-charts.js?v=0.0.6",
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@e75ba8ec2629cb6ed4b25311b651dd6dd72fae1d/apps/hot-charts/hot-charts.js?v=0.0.7",
         "iconUrl": "",
         "widgetId": "baranwang.charts.hot"
       },
@@ -476,7 +476,7 @@
         "name": "",
         "count": 20,
         "widgetBundleId": "baranwang.charts.hot",
-        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@e75ba8ec2629cb6ed4b25311b651dd6dd72fae1d/apps/hot-charts/hot-charts.js?v=0.0.6",
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@e75ba8ec2629cb6ed4b25311b651dd6dd72fae1d/apps/hot-charts/hot-charts.js?v=0.0.7",
         "iconUrl": "",
         "widgetId": "baranwang.charts.hot"
       },
@@ -499,7 +499,7 @@
         "name": "",
         "count": 20,
         "widgetBundleId": "baranwang.charts.hot",
-        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@e75ba8ec2629cb6ed4b25311b651dd6dd72fae1d/apps/hot-charts/hot-charts.js?v=0.0.6",
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@e75ba8ec2629cb6ed4b25311b651dd6dd72fae1d/apps/hot-charts/hot-charts.js?v=0.0.7",
         "iconUrl": "",
         "widgetId": "baranwang.charts.hot"
       },
@@ -522,7 +522,7 @@
         "name": "",
         "count": 20,
         "widgetBundleId": "baranwang.charts.hot",
-        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@e75ba8ec2629cb6ed4b25311b651dd6dd72fae1d/apps/hot-charts/hot-charts.js?v=0.0.6",
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@e75ba8ec2629cb6ed4b25311b651dd6dd72fae1d/apps/hot-charts/hot-charts.js?v=0.0.7",
         "iconUrl": "",
         "widgetId": "baranwang.charts.hot"
       },
@@ -545,7 +545,7 @@
         "name": "",
         "count": 20,
         "widgetBundleId": "baranwang.charts.hot",
-        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@e75ba8ec2629cb6ed4b25311b651dd6dd72fae1d/apps/hot-charts/hot-charts.js?v=0.0.6",
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@e75ba8ec2629cb6ed4b25311b651dd6dd72fae1d/apps/hot-charts/hot-charts.js?v=0.0.7",
         "iconUrl": "",
         "widgetId": "baranwang.charts.hot"
       }
@@ -558,10 +558,10 @@
     "items": [
       {
         "id": "home-genre-huayu",
-        "style": "stack",
+        "style": "fullWidthPoster",
         "gridSize": [
-          2,
-          1
+          -1,
+          2.3
         ],
         "title": "华语电影",
         "functionId": "loadDoubanCharts",
@@ -575,16 +575,16 @@
         "name": "",
         "count": 20,
         "widgetBundleId": "baranwang.charts.hot",
-        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@e75ba8ec2629cb6ed4b25311b651dd6dd72fae1d/apps/hot-charts/hot-charts.js?v=0.0.6",
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@e75ba8ec2629cb6ed4b25311b651dd6dd72fae1d/apps/hot-charts/hot-charts.js?v=0.0.7",
         "iconUrl": "",
         "widgetId": "baranwang.charts.hot"
       },
       {
         "id": "home-genre-oumei",
-        "style": "stack",
+        "style": "fullWidthPoster",
         "gridSize": [
-          2,
-          1
+          -1,
+          2.3
         ],
         "title": "欧美电影",
         "functionId": "loadDoubanCharts",
@@ -598,16 +598,16 @@
         "name": "",
         "count": 20,
         "widgetBundleId": "baranwang.charts.hot",
-        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@e75ba8ec2629cb6ed4b25311b651dd6dd72fae1d/apps/hot-charts/hot-charts.js?v=0.0.6",
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@e75ba8ec2629cb6ed4b25311b651dd6dd72fae1d/apps/hot-charts/hot-charts.js?v=0.0.7",
         "iconUrl": "",
         "widgetId": "baranwang.charts.hot"
       },
       {
         "id": "home-genre-riben",
-        "style": "stack",
+        "style": "fullWidthPoster",
         "gridSize": [
-          2,
-          1
+          -1,
+          2.3
         ],
         "title": "日本电影",
         "functionId": "loadDoubanCharts",
@@ -621,16 +621,16 @@
         "name": "",
         "count": 20,
         "widgetBundleId": "baranwang.charts.hot",
-        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@e75ba8ec2629cb6ed4b25311b651dd6dd72fae1d/apps/hot-charts/hot-charts.js?v=0.0.6",
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@e75ba8ec2629cb6ed4b25311b651dd6dd72fae1d/apps/hot-charts/hot-charts.js?v=0.0.7",
         "iconUrl": "",
         "widgetId": "baranwang.charts.hot"
       },
       {
         "id": "home-genre-meiju",
-        "style": "stack",
+        "style": "fullWidthPoster",
         "gridSize": [
-          2,
-          1
+          -1,
+          2.3
         ],
         "title": "美剧",
         "functionId": "loadDoubanCharts",
@@ -644,16 +644,16 @@
         "name": "",
         "count": 20,
         "widgetBundleId": "baranwang.charts.hot",
-        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@e75ba8ec2629cb6ed4b25311b651dd6dd72fae1d/apps/hot-charts/hot-charts.js?v=0.0.6",
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@e75ba8ec2629cb6ed4b25311b651dd6dd72fae1d/apps/hot-charts/hot-charts.js?v=0.0.7",
         "iconUrl": "",
         "widgetId": "baranwang.charts.hot"
       },
       {
         "id": "home-genre-riju",
-        "style": "stack",
+        "style": "fullWidthPoster",
         "gridSize": [
-          2,
-          1
+          -1,
+          2.3
         ],
         "title": "日剧",
         "functionId": "loadDoubanCharts",
@@ -667,16 +667,16 @@
         "name": "",
         "count": 20,
         "widgetBundleId": "baranwang.charts.hot",
-        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@e75ba8ec2629cb6ed4b25311b651dd6dd72fae1d/apps/hot-charts/hot-charts.js?v=0.0.6",
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@e75ba8ec2629cb6ed4b25311b651dd6dd72fae1d/apps/hot-charts/hot-charts.js?v=0.0.7",
         "iconUrl": "",
         "widgetId": "baranwang.charts.hot"
       },
       {
         "id": "home-genre-hanju",
-        "style": "stack",
+        "style": "fullWidthPoster",
         "gridSize": [
-          2,
-          1
+          -1,
+          2.3
         ],
         "title": "韩剧",
         "functionId": "loadDoubanCharts",
@@ -690,16 +690,16 @@
         "name": "",
         "count": 20,
         "widgetBundleId": "baranwang.charts.hot",
-        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@e75ba8ec2629cb6ed4b25311b651dd6dd72fae1d/apps/hot-charts/hot-charts.js?v=0.0.6",
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@e75ba8ec2629cb6ed4b25311b651dd6dd72fae1d/apps/hot-charts/hot-charts.js?v=0.0.7",
         "iconUrl": "",
         "widgetId": "baranwang.charts.hot"
       },
       {
         "id": "home-genre-jilupian",
-        "style": "stack",
+        "style": "fullWidthPoster",
         "gridSize": [
-          2,
-          1
+          -1,
+          2.3
         ],
         "title": "纪录片",
         "functionId": "loadDoubanCharts",
@@ -713,7 +713,7 @@
         "name": "",
         "count": 20,
         "widgetBundleId": "baranwang.charts.hot",
-        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@e75ba8ec2629cb6ed4b25311b651dd6dd72fae1d/apps/hot-charts/hot-charts.js?v=0.0.6",
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@e75ba8ec2629cb6ed4b25311b651dd6dd72fae1d/apps/hot-charts/hot-charts.js?v=0.0.7",
         "iconUrl": "",
         "widgetId": "baranwang.charts.hot"
       }
@@ -739,7 +739,7 @@
         "count": 20,
         "widgetBundleId": "baranwang.charts.hot",
         "widgetId": "baranwang.charts.hot",
-        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@e75ba8ec2629cb6ed4b25311b651dd6dd72fae1d/apps/hot-charts/hot-charts.js?v=0.0.6",
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@e75ba8ec2629cb6ed4b25311b651dd6dd72fae1d/apps/hot-charts/hot-charts.js?v=0.0.7",
         "iconUrl": ""
       },
       {
@@ -756,7 +756,7 @@
         "name": "",
         "count": 20,
         "widgetBundleId": "baranwang.charts.hot",
-        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@e75ba8ec2629cb6ed4b25311b651dd6dd72fae1d/apps/hot-charts/hot-charts.js?v=0.0.6",
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@e75ba8ec2629cb6ed4b25311b651dd6dd72fae1d/apps/hot-charts/hot-charts.js?v=0.0.7",
         "iconUrl": "",
         "widgetId": "baranwang.charts.hot"
       },
@@ -779,7 +779,7 @@
         "name": "",
         "count": 20,
         "widgetBundleId": "baranwang.charts.hot",
-        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@e75ba8ec2629cb6ed4b25311b651dd6dd72fae1d/apps/hot-charts/hot-charts.js?v=0.0.6",
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@e75ba8ec2629cb6ed4b25311b651dd6dd72fae1d/apps/hot-charts/hot-charts.js?v=0.0.7",
         "iconUrl": "",
         "widgetId": "baranwang.charts.hot"
       }
