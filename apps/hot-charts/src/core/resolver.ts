@@ -43,7 +43,7 @@ function toTmdbVideoItem(item: RawChartItem, meta: TmdbMediaMeta): VideoItem {
   };
 }
 
-function toFallbackVideoItem(item: RawChartItem): VideoItem {
+export function toFallbackVideoItem(item: RawChartItem): VideoItem {
   const link = `${item.platform}:${item.nativeId}`;
   const videoItem: VideoItem = {
     id: link,

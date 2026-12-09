@@ -56,6 +56,58 @@ const tmdbTrendingResponseSchema = z.object({
   results: z.array(tmdbTrendingResultSchema).default([]),
 });
 
+const tmdbTopRatedResultSchema = z.object({
+  id: z.number(),
+  title: z.string().optional(),
+  name: z.string().optional(),
+  poster_path: z.string().nullish(),
+  backdrop_path: z.string().nullish(),
+  release_date: z.string().nullish(),
+  first_air_date: z.string().nullish(),
+  vote_average: z.number().nullish(),
+  overview: z.string().nullish(),
+});
+
+const tmdbTopRatedResponseSchema = z.object({
+  results: z.array(tmdbTopRatedResultSchema).default([]),
+});
+
+/** 抓取 TMDB top_rated（movie/tv 高分榜），直接产出可展示的 TMDB VideoItem。 */
+export async function fetchTopRatedVideoItems(mediaType: "movie" | "tv", language: string): Promise<VideoItem[]> {
+  const cacheKey = `charts:tmdb:toprated:${mediaType}:${language}`;
+  const cached = await storage.getJson<VideoItem[]>(cacheKey);
+  if (cached) return cached;
+
+  const raw = await Widget.tmdb.get(`${mediaType}/top_rated`, {
+    params: { language },
+  });
+  const parsed = tmdbTopRatedResponseSchema.safeParse(raw);
+  if (!parsed.success) return [];
+
+  const items: VideoItem[] = [];
+  for (const result of parsed.data.results) {
+    const title = (result.title ?? result.name)?.trim();
+    if (!title || !(result.poster_path || result.backdrop_path)) continue;
+    const rating = formatRating(result.vote_average);
+    const releaseDate = (result.release_date ?? result.first_air_date)?.trim();
+
+    items.push({
+      id: result.id,
+      type: "tmdb",
+      mediaType,
+      title,
+      ...(result.poster_path ? { posterPath: result.poster_path } : {}),
+      ...(result.backdrop_path ? { backdropPath: result.backdrop_path } : {}),
+      ...(releaseDate ? { releaseDate } : {}),
+      ...(rating !== undefined ? { rating } : {}),
+      ...(result.overview?.trim() ? { description: result.overview.trim() } : {}),
+    });
+  }
+
+  storage.setJson(cacheKey, items, { ttl: TTL_1_DAY });
+  return items;
+}
+
 /** 抓取 TMDB 趋势榜（trending/all/day|week），直接产出可展示的 TMDB VideoItem。 */
 export async function fetchTrendingVideoItems(timeWindow: "day" | "week", language: string): Promise<VideoItem[]> {
   const cacheKey = `charts:tmdb:trending:${timeWindow}:${language}`;

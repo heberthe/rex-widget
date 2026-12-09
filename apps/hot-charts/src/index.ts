@@ -1,8 +1,8 @@
 // 必须最先导入：Rex 运行时没有 Text Encoding API，protobuf 加载时就要用。
 import "./libs/text-encoding";
 import "./libs/fetch";
-import { loadStoredFallbackDetail, resolveChartItems } from "./core/resolver";
-import { fetchTrendingVideoItems } from "./core/tmdb";
+import { loadStoredFallbackDetail, resolveChartItems, toFallbackVideoItem } from "./core/resolver";
+import { fetchTopRatedVideoItems, fetchTrendingVideoItems } from "./core/tmdb";
 import type { RawChartItem } from "./core/types";
 import { parseGlobalConfig, parsePage } from "./libs/config";
 import { BILIBILI_CHANNELS, BILIBILI_CHARTS_BY_CHANNEL, fetchBilibiliChartVideoItems } from "./platforms/bilibili";
@@ -28,6 +28,7 @@ if (import.meta.rstest) {
     "loadMgtvCharts",
     "loadBilibiliCharts",
     "loadTrending",
+    "loadTopRated",
     "loadCarouselVideos",
     "loadDetail",
   ]) {
@@ -189,6 +190,14 @@ WidgetMetadata = {
           ],
         },
       ],
+    },
+    {
+      id: "top-rated",
+      title: "综合高分",
+      subtitle: "TMDB 高分与豆瓣高分、Top250 综合",
+      functionName: "loadTopRated",
+      cacheDuration: 1800,
+      params: [],
     },
     {
       id: "douban",
@@ -357,18 +366,22 @@ loadTrending = async (params) => {
     client.fetchTagChart("tv", "热门", 1).catch(() => [] as VideoItem[]),
   ]);
 
-  // 豆瓣条目经 TMDB 解析：命中的获得完整元数据，未命中的保留豆瓣海报卡片
-  const doubanRawItems: RawChartItem[] = [...doubanMovies, ...doubanTvs].map((item) => ({
-    platform: "douban",
-    nativeId: item.id,
-    title: item.title,
-    subtitle: item.subtitle,
-    description: item.description,
-    mediaType: item.mediaType === "movie" ? "movie" : "tv",
-    rating: item.rating,
-    posterUrl: item.posterPath ?? item.coverUrl,
-  }));
-  const doubanResolved = await resolveChartItems(doubanRawItems, { ...config, skipUnmatched: false });
+  // 豆瓣条目直接转为 url 卡片（保留豆瓣海报与详情链接），不做逐条 TMDB 搜索，
+  // 避免整页 40 条搜索导致轮播/趋势在客户端超时。
+  const domestic = [...doubanMovies, ...doubanTvs]
+    .map((item) =>
+      toFallbackVideoItem({
+        platform: "douban",
+        nativeId: item.id,
+        title: item.title,
+        subtitle: item.subtitle,
+        description: item.description,
+        mediaType: item.mediaType === "movie" ? "movie" : "tv",
+        rating: item.rating,
+        posterUrl: item.posterPath ?? item.coverUrl,
+      }),
+    )
+    .filter((item) => item.posterPath);
 
   // 去重（TMDB 命中可能与 TMDB 趋势重叠），先国际后国内
   const seen = new Set<string>();
@@ -379,18 +392,81 @@ loadTrending = async (params) => {
     return item;
   };
   const international = tmdbItems.map(dedup).filter((item): item is VideoItem => item !== null);
-  const domestic = doubanResolved.map(dedup).filter((item): item is VideoItem => item !== null);
+  const domesticUnique = domestic.map(dedup).filter((item): item is VideoItem => item !== null);
 
   // 国际/国内逐条交错混合
   const output: VideoItem[] = [];
   let i = 0;
   let j = 0;
-  while (output.length < 40 && (i < international.length || j < domestic.length)) {
+  while (output.length < 40 && (i < international.length || j < domesticUnique.length)) {
     if (i < international.length) output.push(international[i++]);
-    if (j < domestic.length) output.push(domestic[j++]);
+    if (j < domesticUnique.length) output.push(domesticUnique[j++]);
   }
 
   // banner/fullWidthBackdrop 需要横图，缺 backdrop 的条目用海报兜底
+  return output.map((item) => ({
+    ...item,
+    backdropPath: item.backdropPath ?? item.posterPath,
+  }));
+};
+
+/** 豆瓣 VideoItem 直接转为保留豆瓣海报的 url 卡片（不做 TMDB 搜索）。 */
+function toDoubanUrlCard(item: VideoItem, mediaType: "movie" | "tv"): VideoItem {
+  return toFallbackVideoItem({
+    platform: "douban",
+    nativeId: item.id,
+    title: item.title,
+    subtitle: item.subtitle,
+    description: item.description,
+    mediaType,
+    rating: item.rating,
+    posterUrl: item.posterPath ?? item.coverUrl,
+  });
+}
+
+loadTopRated = async (params) => {
+  const config = parseGlobalConfig(params as unknown as Record<string, unknown>);
+  const client = new DoubanChartClient();
+
+  // 国际：TMDB 高分电影/剧集；国内：豆瓣高分 + Top250，任一失败不阻塞另一方
+  const [tmdbMovies, tmdbTvs, doubanHigh, doubanTop] = await Promise.all([
+    fetchTopRatedVideoItems("movie", config.language).catch(() => [] as VideoItem[]),
+    fetchTopRatedVideoItems("tv", config.language).catch(() => [] as VideoItem[]),
+    client.fetchTagChart("movie", "豆瓣高分", 1).catch(() => [] as VideoItem[]),
+    client.fetchTop250(1).catch(() => [] as VideoItem[]),
+  ]);
+
+  // 国内池：豆瓣高分电影 + Top250 前 10（经典向）
+  const domestic = [...doubanHigh, ...doubanTop.slice(0, 10)]
+    .map((item) => toDoubanUrlCard(item, "movie"))
+    .filter((item) => item.posterPath);
+
+  // 国际池：高分电影/剧集交替排列
+  const international: VideoItem[] = [];
+  for (let k = 0; k < Math.max(tmdbMovies.length, tmdbTvs.length); k++) {
+    if (k < tmdbMovies.length) international.push(tmdbMovies[k]);
+    if (k < tmdbTvs.length) international.push(tmdbTvs[k]);
+  }
+
+  const seen = new Set<string>();
+  const dedup = (item: VideoItem): VideoItem | null => {
+    const key = item.type === "tmdb" ? `tmdb:${item.mediaType}:${item.id}` : `${item.type}:${item.id}`;
+    if (seen.has(key)) return null;
+    seen.add(key);
+    return item;
+  };
+  const intlUnique = international.map(dedup).filter((item): item is VideoItem => item !== null);
+  const domUnique = domestic.map(dedup).filter((item): item is VideoItem => item !== null);
+
+  // 国际/国内逐条交错混合
+  const output: VideoItem[] = [];
+  let i = 0;
+  let j = 0;
+  while (output.length < 40 && (i < intlUnique.length || j < domUnique.length)) {
+    if (i < intlUnique.length) output.push(intlUnique[i++]);
+    if (j < domUnique.length) output.push(domUnique[j++]);
+  }
+
   return output.map((item) => ({
     ...item,
     backdropPath: item.backdropPath ?? item.posterPath,
@@ -500,6 +576,7 @@ if (import.meta.rstest) {
     expect(typeof loadMgtvCharts).toBe("function");
     expect(typeof loadBilibiliCharts).toBe("function");
     expect(typeof loadTrending).toBe("function");
+    expect(typeof loadTopRated).toBe("function");
     expect(typeof loadCarouselVideos).toBe("function");
     expect(typeof loadDetail).toBe("function");
   });

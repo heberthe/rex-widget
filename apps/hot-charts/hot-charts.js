@@ -1253,9 +1253,9 @@ let eL = new WeakMap(),
     /^(([0-9a-fA-F]{1,4}:){7}[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,7}:|([0-9a-fA-F]{1,4}:){1,6}:[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,5}(:[0-9a-fA-F]{1,4}){1,2}|([0-9a-fA-F]{1,4}:){1,4}(:[0-9a-fA-F]{1,4}){1,3}|([0-9a-fA-F]{1,4}:){1,3}(:[0-9a-fA-F]{1,4}){1,4}|([0-9a-fA-F]{1,4}:){1,2}(:[0-9a-fA-F]{1,4}){1,5}|[0-9a-fA-F]{1,4}:((:[0-9a-fA-F]{1,4}){1,6})|:((:[0-9a-fA-F]{1,4}){1,7}|:))\/(12[0-8]|1[01][0-9]|[1-9]?[0-9])$/,
   e9 = /^https?$/,
   e6 = /^\+[1-9]\d{6,14}$/,
-  e7 =
+  e8 =
     "(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))",
-  e8 = RegExp(`^${e7}$`);
+  e7 = RegExp(`^${e8}$`);
 function te(e) {
   let t = "(?:[01]\\d|2[0-3]):[0-5]\\d";
   return "number" == typeof e.precision
@@ -1925,11 +1925,11 @@ let tM = em("$ZodURL", (e, t) => {
             precision: t.precision,
           })}`
         : r),
-      (t.pattern = RegExp(`^${e7}T(?:${i})$`))),
+      (t.pattern = RegExp(`^${e8}T(?:${i})$`))),
       tI.init(e, t);
   }),
   tW = em("$ZodISODate", (e, t) => {
-    t.pattern ?? (t.pattern = e8), tI.init(e, t);
+    t.pattern ?? (t.pattern = e7), tI.init(e, t);
   }),
   tH = em("$ZodISOTime", (e, t) => {
     t.pattern ?? (t.pattern = RegExp(`^${te(t)}$`)), tI.init(e, t);
@@ -2028,7 +2028,7 @@ let t3 = /^[0-9a-zA-Z+/]*={0,2}$/,
   t6 = em("$ZodE164", (e, t) => {
     t.pattern ?? (t.pattern = e6), tI.init(e, t);
   }),
-  t7 = em("$ZodJWT", (e, t) => {
+  t8 = em("$ZodJWT", (e, t) => {
     tI.init(e, t),
       (e._zod.check = (n) => {
         !(function (e, t = null) {
@@ -2053,7 +2053,7 @@ let t3 = /^[0-9a-zA-Z+/]*={0,2}$/,
           });
       });
   }),
-  t8 = em("$ZodNumber", (e, t) => {
+  t7 = em("$ZodNumber", (e, t) => {
     tS.init(e, t),
       (e._zod.pattern = tr),
       (e._zod.parse = (n, r) => {
@@ -2081,7 +2081,7 @@ let t3 = /^[0-9a-zA-Z+/]*={0,2}$/,
       });
   }),
   ne = em("$ZodNumberFormat", (e, t) => {
-    tf.init(e, t), t8.init(e, t);
+    tf.init(e, t), t7.init(e, t);
   }),
   nt = em("$ZodBoolean", (e, t) => {
     tS.init(e, t),
@@ -3532,10 +3532,10 @@ let n5 =
   n6 = (e, t, n) => {
     (void 0 === e[t] || n < e[t]) && (e[t] = n);
   },
-  n7 = (e, t) => {
+  n8 = (e, t) => {
     n9(e, "minimum", t), n6(e, "maximum", t);
   },
-  n8 = (e, t) => {
+  n7 = (e, t) => {
     e.multipleOf ?? (e.multipleOf = []), e.multipleOf.includes(t) || e.multipleOf.push(t);
   },
   re = (e, t) => {
@@ -3557,15 +3557,15 @@ let n5 =
   ro = {
     greater_than: (e, t) => n9(e, t.inclusive ? "minimum" : "exclusiveMinimum", t.value),
     less_than: (e, t) => n6(e, t.inclusive ? "maximum" : "exclusiveMaximum", t.value),
-    multiple_of: (e, t) => n8(e, t.value),
+    multiple_of: (e, t) => n7(e, t.value),
     number_format: ra(B),
     bigint_format: ra(W),
     min_length: rr,
     max_length: ri,
-    length_equals: (e, t) => n7(e, t.length),
+    length_equals: (e, t) => n8(e, t.length),
     min_size: rr,
     max_size: ri,
-    size_equals: (e, t) => n7(e, t.size),
+    size_equals: (e, t) => n8(e, t.size),
     string_format: (e, t) => {
       rn(e, t.format),
         t.pattern && re(e, t.pattern),
@@ -3584,7 +3584,7 @@ function rl(e) {
   void 0 !== r.exclusiveMinimum && n9(t, "exclusiveMinimum", r.exclusiveMinimum),
   void 0 !== r.maximum && n6(t, "maximum", r.maximum),
   void 0 !== r.exclusiveMaximum && n6(t, "exclusiveMaximum", r.exclusiveMaximum),
-  void 0 !== r.multipleOf && n8(t, r.multipleOf),
+  void 0 !== r.multipleOf && n7(t, r.multipleOf),
   void 0 !== r.format && (t.format ?? (t.format = r.format), r.format.includes("int") && (t.isInt = !0)),
   r.mime && rt(t, r.mime),
   r.patterns ?? []))
@@ -4815,7 +4815,7 @@ let rF = em(
       },
       cidrv4(e) {
         return this.check(
-          new r7({
+          new r8({
             type: "string",
             format: "cidrv4",
             check: "string_format",
@@ -4826,7 +4826,7 @@ let rF = em(
       },
       cidrv6(e) {
         return this.check(
-          new r8({
+          new r7({
             type: "string",
             format: "cidrv6",
             check: "string_format",
@@ -4954,10 +4954,10 @@ let rK = em("ZodStringFormat", (e, t) => {
   r6 = em("ZodIPv6", (e, t) => {
     tQ.init(e, t), rK.init(e, t);
   }),
-  r7 = em("ZodCIDRv4", (e, t) => {
+  r8 = em("ZodCIDRv4", (e, t) => {
     t0.init(e, t), rK.init(e, t);
   }),
-  r8 = em("ZodCIDRv6", (e, t) => {
+  r7 = em("ZodCIDRv6", (e, t) => {
     t1.init(e, t), rK.init(e, t);
   }),
   ie = em("ZodBase64", (e, t) => {
@@ -4970,12 +4970,12 @@ let rK = em("ZodStringFormat", (e, t) => {
     t6.init(e, t), rK.init(e, t);
   }),
   ii = em("ZodJWT", (e, t) => {
-    t7.init(e, t), rK.init(e, t);
+    t8.init(e, t), rK.init(e, t);
   }),
   ia = em(
     "ZodNumber",
     (e, t) => {
-      t8.init(e, t),
+      t7.init(e, t),
         rF.init(e, t),
         (e._zod.processJSONSchema = (t, n, r) =>
           ((e, t, n, r) => {
@@ -5952,6 +5952,31 @@ function iV(e) {
     });
   };
 }
+function iG(e) {
+  for (var t = 1; t < arguments.length; t++) {
+    var n = null != arguments[t] ? arguments[t] : {},
+      r = Object.keys(n);
+    "function" == typeof Object.getOwnPropertySymbols &&
+      (r = r.concat(
+        Object.getOwnPropertySymbols(n).filter(function (e) {
+          return Object.getOwnPropertyDescriptor(n, e).enumerable;
+        }),
+      )),
+      r.forEach(function (t) {
+        var r;
+        (r = n[t]),
+          t in e
+            ? Object.defineProperty(e, t, {
+                value: r,
+                enumerable: !0,
+                configurable: !0,
+                writable: !0,
+              })
+            : (e[t] = r);
+      });
+  }
+  return e;
+}
 eb({
   localeError:
     ((c = {
@@ -6060,7 +6085,7 @@ eb({
       }
     }),
 });
-let iG = new iq("TMDB");
+let iX = new iq("TMDB");
 ig({
   id: io(),
   title: rL().optional(),
@@ -6078,7 +6103,7 @@ ig({
     }),
   ).optional(),
 });
-let iX = ig({
+let iY = ig({
     id: io(),
     title: rL().optional(),
     name: rL().optional(),
@@ -6094,10 +6119,10 @@ let iX = ig({
     overview: rL().nullish(),
     popularity: io().nullish(),
   }),
-  iY = ig({
-    results: iv(iX).default([]),
-  }),
   iQ = ig({
+    results: iv(iY).default([]),
+  }),
+  i0 = ig({
     id: io(),
     media_type: iP(["movie", "tv"]),
     title: rL().optional(),
@@ -6109,11 +6134,88 @@ let iX = ig({
     vote_average: io().nullish(),
     overview: rL().nullish(),
   }),
-  i0 = ig({
-    results: iv(iQ).default([]),
+  i1 = ig({
+    results: iv(i0).default([]),
   }),
-  i1 = /[\u3400-\u9fff]/,
-  i2 = {
+  i2 = ig({
+    id: io(),
+    title: rL().optional(),
+    name: rL().optional(),
+    poster_path: rL().nullish(),
+    backdrop_path: rL().nullish(),
+    release_date: rL().nullish(),
+    first_air_date: rL().nullish(),
+    vote_average: io().nullish(),
+    overview: rL().nullish(),
+  }),
+  i3 = ig({
+    results: iv(i2).default([]),
+  });
+function i4(e, t) {
+  return iV(function* () {
+    let n = `charts:tmdb:toprated:${e}:${t}`,
+      r = yield iK.getJson(n);
+    if (r) return r;
+    let i = yield Widget.tmdb.get(`${e}/top_rated`, {
+        params: {
+          language: t,
+        },
+      }),
+      a = i3.safeParse(i);
+    if (!a.success) return [];
+    let o = [];
+    for (let t of a.data.results) {
+      var l, s, u, c, d;
+      let n = null == (u = null != (l = t.title) ? l : t.name) ? void 0 : u.trim();
+      if (!n || !(t.poster_path || t.backdrop_path)) continue;
+      let r = i7(t.vote_average),
+        i = null == (c = null != (s = t.release_date) ? s : t.first_air_date) ? void 0 : c.trim();
+      o.push(
+        iG(
+          {
+            id: t.id,
+            type: "tmdb",
+            mediaType: e,
+            title: n,
+          },
+          t.poster_path
+            ? {
+                posterPath: t.poster_path,
+              }
+            : {},
+          t.backdrop_path
+            ? {
+                backdropPath: t.backdrop_path,
+              }
+            : {},
+          i
+            ? {
+                releaseDate: i,
+              }
+            : {},
+          void 0 !== r
+            ? {
+                rating: r,
+              }
+            : {},
+          (null == (d = t.overview) ? void 0 : d.trim())
+            ? {
+                description: t.overview.trim(),
+              }
+            : {},
+        ),
+      );
+    }
+    return (
+      iK.setJson(n, o, {
+        ttl: 86400000,
+      }),
+      o
+    );
+  })();
+}
+let i5 = /[\u3400-\u9fff]/,
+  i9 = {
     一: 1,
     二: 2,
     两: 2,
@@ -6126,23 +6228,23 @@ let iX = ig({
     九: 9,
     十: 10,
   };
-function i3(e) {
+function i6(e) {
   return e
     .trim()
     .toLocaleLowerCase()
     .replace(/[\s·•・:：!！?？,，.。、'"“”‘’\-—–_~～()（）[\]【】《》「」『』]/g, "");
 }
-function i4(e) {
+function i8(e) {
   if (!e) return null;
   let t = /^(\d{4})/.exec(e.trim());
   if (!t) return null;
   let n = Number(t[1]);
   return Number.isSafeInteger(n) ? n : null;
 }
-function i5(e) {
+function i7(e) {
   if ("number" == typeof e && Number.isFinite(e) && !(e <= 0)) return Number(e.toFixed(1));
 }
-function i9(e, t, n, r, i, a, o) {
+function ae(e, t, n, r, i, a, o) {
   try {
     var l = e[a](o),
       s = l.value;
@@ -6152,23 +6254,23 @@ function i9(e, t, n, r, i, a, o) {
   }
   l.done ? t(s) : Promise.resolve(s).then(r, i);
 }
-function i6(e) {
+function at(e) {
   return function () {
     var t = this,
       n = arguments;
     return new Promise(function (r, i) {
       var a = e.apply(t, n);
       function o(e) {
-        i9(a, r, i, o, l, "next", e);
+        ae(a, r, i, o, l, "next", e);
       }
       function l(e) {
-        i9(a, r, i, o, l, "throw", e);
+        ae(a, r, i, o, l, "throw", e);
       }
       o(void 0);
     });
   };
 }
-function i7(e) {
+function an(e) {
   for (var t = 1; t < arguments.length; t++) {
     var n = null != arguments[t] ? arguments[t] : {},
       r = Object.keys(n);
@@ -6193,218 +6295,274 @@ function i7(e) {
   }
   return e;
 }
-let i8 = "charts:detail:";
-function ae(e, t) {
-  return i6(function* () {
+let ar = "charts:detail:";
+function ai(e) {
+  var t, n;
+  let r = `${e.platform}:${e.nativeId}`,
+    i = an(
+      {
+        id: r,
+        type: "url",
+        link: r,
+        mediaType: null != (t = e.mediaType) ? t : "tv",
+        title: e.title,
+      },
+      e.subtitle
+        ? {
+            subtitle: e.subtitle,
+          }
+        : {},
+      e.posterUrl
+        ? {
+            posterPath: e.posterUrl,
+          }
+        : {},
+      e.backdropUrl
+        ? {
+            backdropPath: e.backdropUrl,
+          }
+        : {},
+      e.posterUrl || e.backdropUrl
+        ? {
+            coverUrl: null != (n = e.posterUrl) ? n : e.backdropUrl,
+          }
+        : {},
+      e.releaseDate
+        ? {
+            releaseDate: e.releaseDate,
+          }
+        : {},
+      void 0 !== e.rating
+        ? {
+            rating: e.rating,
+          }
+        : {},
+      e.description
+        ? {
+            description: e.description,
+          }
+        : {},
+      e.genreTitle
+        ? {
+            genreTitle: e.genreTitle,
+          }
+        : {},
+    );
+  return (
+    iK.setJson(`${ar}${r}`, i, {
+      ttl: 7200000,
+    }),
+    i
+  );
+}
+function aa(e, t) {
+  return at(function* () {
     var n, r;
     let i = e.filter((e) => e.nativeId.trim() && e.title.trim());
     if (!i.length) return [];
     let a = yield ((n = (e) =>
-        i6(function* () {
-          var n, r, i, a, o, l, s, u, c, d;
-          let p,
-            f,
-            h = yield ((n = t.language),
-            iV(function* () {
-              let t = `charts:tmdb:search:${e.platform}:${e.nativeId}:${n}`,
-                r = yield iK.getJson(t);
-              if (r) return r.found ? r.match : null;
-              let i = (function (e) {
-                let t = [],
-                  n = new Set(),
-                  r = (e, r, i) => {
-                    let a = e.trim(),
-                      o = i3(a);
-                    !a ||
-                      !o ||
-                      n.has(o) ||
-                      (n.add(o),
-                      t.push({
-                        query: a,
-                        strippedSeason: r,
-                        inferredSeason: i,
-                      }));
-                  },
-                  i = e
-                    .replace(
-                      /\s*[[【(（][^\]】)）]*(?:版|语|配音|独播|限免|会员|纯享|加更|精编|4k|hd|抢先|未删减|彩蛋|特辑)[^\]】)）]*[\]】)）]/gi,
-                      "",
-                    )
-                    .replace(/\s*(?:首播|独播|普通话版|国语版|粤语版|完整版|未删减版)$/gi, "")
-                    .trim(),
-                  a = /(?:年番|特别篇|番外篇|剧场版|\bSP\b|\bOVA\b|[·•・:：]\s*[^·•・:：]+篇$)/i.test(i),
-                  o = /第\s*([0-9一二三四五六七八九十百零两]+)\s*[季部辑]/i.exec(i),
-                  l = o
-                    ? (function (e) {
-                        let t = e.trim();
-                        if (/^\d+$/.test(t)) {
-                          let e = Number(t);
-                          return Number.isSafeInteger(e) && e >= 1 && e <= 99 ? e : null;
-                        }
-                        return t in i2
-                          ? i2[t]
-                          : 2 === t.length && "十" === t[0] && t[1] in i2
-                            ? 10 + i2[t[1]]
-                            : 2 === t.length && "十" === t[1] && t[0] in i2
-                              ? 10 * i2[t[0]]
-                              : 3 === t.length && "十" === t[1] && t[0] in i2 && t[2] in i2
-                                ? 10 * i2[t[0]] + i2[t[2]]
-                                : null;
-                      })(o[1])
-                    : null;
-                r(i, !1, a ? null : null != l ? l : 1);
-                let s = i
-                  .replace(/\s*第\s*[0-9一二三四五六七八九十百零两]+\s*[季部辑期话回篇].*$/i, "")
-                  .replace(/\s*(?:年番|特别篇|番外篇|剧场版|SP|OVA)(?:\s*[0-9一二三四五六七八九十]+)?$/i, "")
-                  .trim();
-                r(s, !0, a ? null : l);
-                let u = s.replace(/[·•・:：]\s*[^·•・:：]+篇$/, "").trim();
-                r(u, !0, null);
-                let c = /^(.{2,}?[\u3400-\u9fff])\s*([1-9][0-9]?)$/.exec(u);
-                if (c) {
-                  let e = Number(c[2]);
-                  r(c[1], !0, !a && Number.isSafeInteger(e) && e >= 1 ? e : null);
-                }
-                return t;
-              })(e.title);
-              if (!i.length) return null;
-              let a =
-                  "movie" === e.mediaType
-                    ? ["movie"]
-                    : "tv" === e.mediaType
-                      ? e.allowMovieFallback
-                        ? ["tv", "movie"]
-                        : ["tv"]
-                      : ["tv", "movie"],
-                o = i4(e.releaseDate),
-                l = i1.test(e.title),
-                s = null,
-                u = !1;
-              for (let e of a) {
-                for (let t of i) {
-                  let r = i3(t.query);
-                  try {
-                    let i = yield Widget.tmdb.get(`search/${e}`, {
-                        params: {
-                          query: t.query,
-                          language: n,
-                          include_adult: "false",
-                        },
-                      }),
-                      a = iY.safeParse(i);
-                    if (!a.success) continue;
-                    let u = [];
-                    for (let n of a.data.results) {
-                      let i = (function (e, t, n, r, i, a) {
-                        var o, l, s, u, c, d, p, f, h;
-                        if (
-                          !Number.isSafeInteger(e.id) ||
-                          e.id <= 0 ||
-                          ![e.title, e.name, e.original_title, e.original_name]
-                            .filter((e) => "string" == typeof e && e.trim().length > 0)
-                            .map(i3)
-                            .includes(t)
-                        )
-                          return null;
-                        let m = i4(null != (o = e.release_date) ? o : e.first_air_date),
-                          v = i ? 80 : 100,
-                          y = !1;
-                        if (null !== r && null !== m) {
-                          let e = Math.abs(m - r);
-                          if ((0 === e && (y = !0), "movie" === n)) {
-                            if (0 === e) v += 25;
-                            else if (1 === e) v += 12;
-                            else if (e > 2 && !i) return null;
-                          } else if (i) {
-                            if (m > r + 1) return null;
-                            0 === e && (v += 10);
-                          } else 0 === e ? (v += 20) : 1 === e && (v += 10);
-                        }
-                        return (
-                          a &&
-                            ("zh" === e.original_language ||
-                              "cn" === e.original_language ||
-                              (null == (l = e.origin_country)
-                                ? void 0
-                                : l.some((e) => "CN" === e || "TW" === e || "HK" === e))) &&
-                            (v += 15),
-                          e.poster_path && (v += 5),
-                          "number" == typeof e.popularity &&
-                            e.popularity > 0 &&
-                            (v += Math.min(10, 3 * Math.log10(e.popularity + 1))),
-                          {
-                            candidate: e,
-                            meta: {
-                              id: e.id,
-                              mediaType: n,
-                              title: (null == (p = null != (s = e.title) ? s : e.name) ? void 0 : p.trim()) || void 0,
-                              posterPath: null != (u = e.poster_path) ? u : void 0,
-                              backdropPath: null != (c = e.backdrop_path) ? c : void 0,
-                              releaseDate:
-                                (null == (f = null != (d = e.release_date) ? d : e.first_air_date)
-                                  ? void 0
-                                  : f.trim()) || void 0,
-                              rating: i5(e.vote_average),
-                              description: (null == (h = e.overview) ? void 0 : h.trim()) || void 0,
-                            },
-                            score: v,
-                            exactYearMatch: y,
-                          }
-                        );
-                      })(n, r, e, o, t.strippedSeason, l);
-                      i && u.push(i);
-                    }
-                    if (u.length) {
-                      u.sort((e, t) => t.score - e.score);
-                      let n = u[0],
-                        r = u.filter((e) => e.exactYearMatch),
-                        i = 1 === u.length || (n.exactYearMatch && 1 === r.length),
-                        a = "tv" === e ? t.inferredSeason : null;
-                      (!s || n.score > s.score) &&
-                        (s = {
-                          score: n.score,
-                          match: {
-                            meta: n.meta,
-                            highConfidence: i,
-                            inferredSeason: a,
-                          },
-                        });
-                    }
-                    if (s && !t.strippedSeason) break;
-                  } catch (e) {
-                    (u = !0), iG.warn("TMDB search failed", t.query, e instanceof Error ? e.message : e);
-                  }
-                }
-                if (s) break;
+        at(function* () {
+          var n, r, i, a, o, l, s, u;
+          let c = yield ((n = t.language),
+          iV(function* () {
+            let t = `charts:tmdb:search:${e.platform}:${e.nativeId}:${n}`,
+              r = yield iK.getJson(t);
+            if (r) return r.found ? r.match : null;
+            let i = (function (e) {
+              let t = [],
+                n = new Set(),
+                r = (e, r, i) => {
+                  let a = e.trim(),
+                    o = i6(a);
+                  !a ||
+                    !o ||
+                    n.has(o) ||
+                    (n.add(o),
+                    t.push({
+                      query: a,
+                      strippedSeason: r,
+                      inferredSeason: i,
+                    }));
+                },
+                i = e
+                  .replace(
+                    /\s*[[【(（][^\]】)）]*(?:版|语|配音|独播|限免|会员|纯享|加更|精编|4k|hd|抢先|未删减|彩蛋|特辑)[^\]】)）]*[\]】)）]/gi,
+                    "",
+                  )
+                  .replace(/\s*(?:首播|独播|普通话版|国语版|粤语版|完整版|未删减版)$/gi, "")
+                  .trim(),
+                a = /(?:年番|特别篇|番外篇|剧场版|\bSP\b|\bOVA\b|[·•・:：]\s*[^·•・:：]+篇$)/i.test(i),
+                o = /第\s*([0-9一二三四五六七八九十百零两]+)\s*[季部辑]/i.exec(i),
+                l = o
+                  ? (function (e) {
+                      let t = e.trim();
+                      if (/^\d+$/.test(t)) {
+                        let e = Number(t);
+                        return Number.isSafeInteger(e) && e >= 1 && e <= 99 ? e : null;
+                      }
+                      return t in i9
+                        ? i9[t]
+                        : 2 === t.length && "十" === t[0] && t[1] in i9
+                          ? 10 + i9[t[1]]
+                          : 2 === t.length && "十" === t[1] && t[0] in i9
+                            ? 10 * i9[t[0]]
+                            : 3 === t.length && "十" === t[1] && t[0] in i9 && t[2] in i9
+                              ? 10 * i9[t[0]] + i9[t[2]]
+                              : null;
+                    })(o[1])
+                  : null;
+              r(i, !1, a ? null : null != l ? l : 1);
+              let s = i
+                .replace(/\s*第\s*[0-9一二三四五六七八九十百零两]+\s*[季部辑期话回篇].*$/i, "")
+                .replace(/\s*(?:年番|特别篇|番外篇|剧场版|SP|OVA)(?:\s*[0-9一二三四五六七八九十]+)?$/i, "")
+                .trim();
+              r(s, !0, a ? null : l);
+              let u = s.replace(/[·•・:：]\s*[^·•・:：]+篇$/, "").trim();
+              r(u, !0, null);
+              let c = /^(.{2,}?[\u3400-\u9fff])\s*([1-9][0-9]?)$/.exec(u);
+              if (c) {
+                let e = Number(c[2]);
+                r(c[1], !0, !a && Number.isSafeInteger(e) && e >= 1 ? e : null);
               }
-              return s
-                ? (iK.setJson(
+              return t;
+            })(e.title);
+            if (!i.length) return null;
+            let a =
+                "movie" === e.mediaType
+                  ? ["movie"]
+                  : "tv" === e.mediaType
+                    ? e.allowMovieFallback
+                      ? ["tv", "movie"]
+                      : ["tv"]
+                    : ["tv", "movie"],
+              o = i8(e.releaseDate),
+              l = i5.test(e.title),
+              s = null,
+              u = !1;
+            for (let e of a) {
+              for (let t of i) {
+                let r = i6(t.query);
+                try {
+                  let i = yield Widget.tmdb.get(`search/${e}`, {
+                      params: {
+                        query: t.query,
+                        language: n,
+                        include_adult: "false",
+                      },
+                    }),
+                    a = iQ.safeParse(i);
+                  if (!a.success) continue;
+                  let u = [];
+                  for (let n of a.data.results) {
+                    let i = (function (e, t, n, r, i, a) {
+                      var o, l, s, u, c, d, p, f, h;
+                      if (
+                        !Number.isSafeInteger(e.id) ||
+                        e.id <= 0 ||
+                        ![e.title, e.name, e.original_title, e.original_name]
+                          .filter((e) => "string" == typeof e && e.trim().length > 0)
+                          .map(i6)
+                          .includes(t)
+                      )
+                        return null;
+                      let m = i8(null != (o = e.release_date) ? o : e.first_air_date),
+                        v = i ? 80 : 100,
+                        y = !1;
+                      if (null !== r && null !== m) {
+                        let e = Math.abs(m - r);
+                        if ((0 === e && (y = !0), "movie" === n)) {
+                          if (0 === e) v += 25;
+                          else if (1 === e) v += 12;
+                          else if (e > 2 && !i) return null;
+                        } else if (i) {
+                          if (m > r + 1) return null;
+                          0 === e && (v += 10);
+                        } else 0 === e ? (v += 20) : 1 === e && (v += 10);
+                      }
+                      return (
+                        a &&
+                          ("zh" === e.original_language ||
+                            "cn" === e.original_language ||
+                            (null == (l = e.origin_country)
+                              ? void 0
+                              : l.some((e) => "CN" === e || "TW" === e || "HK" === e))) &&
+                          (v += 15),
+                        e.poster_path && (v += 5),
+                        "number" == typeof e.popularity &&
+                          e.popularity > 0 &&
+                          (v += Math.min(10, 3 * Math.log10(e.popularity + 1))),
+                        {
+                          candidate: e,
+                          meta: {
+                            id: e.id,
+                            mediaType: n,
+                            title: (null == (p = null != (s = e.title) ? s : e.name) ? void 0 : p.trim()) || void 0,
+                            posterPath: null != (u = e.poster_path) ? u : void 0,
+                            backdropPath: null != (c = e.backdrop_path) ? c : void 0,
+                            releaseDate:
+                              (null == (f = null != (d = e.release_date) ? d : e.first_air_date) ? void 0 : f.trim()) ||
+                              void 0,
+                            rating: i7(e.vote_average),
+                            description: (null == (h = e.overview) ? void 0 : h.trim()) || void 0,
+                          },
+                          score: v,
+                          exactYearMatch: y,
+                        }
+                      );
+                    })(n, r, e, o, t.strippedSeason, l);
+                    i && u.push(i);
+                  }
+                  if (u.length) {
+                    u.sort((e, t) => t.score - e.score);
+                    let n = u[0],
+                      r = u.filter((e) => e.exactYearMatch),
+                      i = 1 === u.length || (n.exactYearMatch && 1 === r.length),
+                      a = "tv" === e ? t.inferredSeason : null;
+                    (!s || n.score > s.score) &&
+                      (s = {
+                        score: n.score,
+                        match: {
+                          meta: n.meta,
+                          highConfidence: i,
+                          inferredSeason: a,
+                        },
+                      });
+                  }
+                  if (s && !t.strippedSeason) break;
+                } catch (e) {
+                  (u = !0), iX.warn("TMDB search failed", t.query, e instanceof Error ? e.message : e);
+                }
+              }
+              if (s) break;
+            }
+            return s
+              ? (iK.setJson(
+                  t,
+                  {
+                    found: !0,
+                    match: s.match,
+                  },
+                  {
+                    ttl: 86400000,
+                  },
+                ),
+                s.match)
+              : (u ||
+                  iK.setJson(
                     t,
                     {
-                      found: !0,
-                      match: s.match,
+                      found: !1,
                     },
                     {
-                      ttl: 86400000,
+                      ttl: 7200000,
                     },
                   ),
-                  s.match)
-                : (u ||
-                    iK.setJson(
-                      t,
-                      {
-                        found: !1,
-                      },
-                      {
-                        ttl: 7200000,
-                      },
-                    ),
-                  null);
-            })());
-          return h && h.meta.posterPath
-            ? i7(
+                null);
+          })());
+          return c && c.meta.posterPath
+            ? an(
                 {
-                  id: (r = h.meta).id,
+                  id: (r = c.meta).id,
                   type: "tmdb",
                   mediaType: r.mediaType,
                   title: null != (i = r.title) ? i : e.title,
@@ -6451,61 +6609,9 @@ function ae(e, t) {
               )
             : t.skipUnmatched
               ? null
-              : ((f = i7(
-                  {
-                    id: (p = `${e.platform}:${e.nativeId}`),
-                    type: "url",
-                    link: p,
-                    mediaType: null != (c = e.mediaType) ? c : "tv",
-                    title: e.title,
-                  },
-                  e.subtitle
-                    ? {
-                        subtitle: e.subtitle,
-                      }
-                    : {},
-                  e.posterUrl
-                    ? {
-                        posterPath: e.posterUrl,
-                      }
-                    : {},
-                  e.backdropUrl
-                    ? {
-                        backdropPath: e.backdropUrl,
-                      }
-                    : {},
-                  e.posterUrl || e.backdropUrl
-                    ? {
-                        coverUrl: null != (d = e.posterUrl) ? d : e.backdropUrl,
-                      }
-                    : {},
-                  e.releaseDate
-                    ? {
-                        releaseDate: e.releaseDate,
-                      }
-                    : {},
-                  void 0 !== e.rating
-                    ? {
-                        rating: e.rating,
-                      }
-                    : {},
-                  e.description
-                    ? {
-                        description: e.description,
-                      }
-                    : {},
-                  e.genreTitle
-                    ? {
-                        genreTitle: e.genreTitle,
-                      }
-                    : {},
-                )),
-                iK.setJson(`${i8}${p}`, f, {
-                  ttl: 7200000,
-                }),
-                f);
+              : ai(e);
         })()),
-      i6(function* () {
+      at(function* () {
         let e = Array(i.length),
           t = 0,
           r = Array.from(
@@ -6513,7 +6619,7 @@ function ae(e, t) {
               length: Math.min(6, i.length),
             },
             () =>
-              i6(function* () {
+              at(function* () {
                 for (; t < i.length; ) {
                   let r = t;
                   (t += 1), (e[r] = yield n(i[r]));
@@ -6532,7 +6638,7 @@ function ae(e, t) {
     return l;
   })();
 }
-let at = ig({
+let ao = ig({
   language: rL().trim().catch("zh-CN"),
   "global.tmdb.skipUnmatched": iP(["true", "false"])
     .catch("true")
@@ -6541,14 +6647,14 @@ let at = ig({
   language: e.language || "zh-CN",
   skipUnmatched: e["global.tmdb.skipUnmatched"],
 }));
-function an(e) {
-  return at.parse(e);
+function al(e) {
+  return ao.parse(e);
 }
-function ar(e) {
+function as(e) {
   let t = Number(null != e ? e : 1);
   return !Number.isSafeInteger(t) || t < 1 ? 1 : t;
 }
-let ai = ib({
+let au = ib({
     season_id: ik([io(), rL()]).transform((e) => String(e)),
     title: rL().optional().default(""),
     cover: rL().optional().default(""),
@@ -6569,14 +6675,14 @@ let ai = ib({
       index_show: rL().optional(),
     }).optional(),
   }),
-  aa = ib({
+  ac = ib({
     code: io().optional(),
     message: rL().optional(),
     data: ib({
-      list: iv(ai).optional().default([]),
+      list: iv(au).optional().default([]),
     }).optional(),
   }),
-  ao = ib({
+  ad = ib({
     season_id: ik([io(), rL()]).transform((e) => String(e)),
     title: rL().optional().default(""),
     subTitle: rL().optional().default(""),
@@ -6591,7 +6697,7 @@ let ai = ib({
       cover: rL().optional(),
     }).optional(),
   }),
-  al = ib({
+  ap = ib({
     code: io().optional(),
     message: rL().optional(),
     data: ib({
@@ -6599,10 +6705,10 @@ let ai = ib({
       num: io().optional(),
       size: io().optional(),
       total: io().optional(),
-      list: iv(ao).optional().default([]),
+      list: iv(ad).optional().default([]),
     }).optional(),
   });
-function as(e, t, n, r, i, a, o) {
+function af(e, t, n, r, i, a, o) {
   try {
     var l = e[a](o),
       s = l.value;
@@ -6612,23 +6718,23 @@ function as(e, t, n, r, i, a, o) {
   }
   l.done ? t(s) : Promise.resolve(s).then(r, i);
 }
-function au(e) {
+function ah(e) {
   return function () {
     var t = this,
       n = arguments;
     return new Promise(function (r, i) {
       var a = e.apply(t, n);
       function o(e) {
-        as(a, r, i, o, l, "next", e);
+        af(a, r, i, o, l, "next", e);
       }
       function l(e) {
-        as(a, r, i, o, l, "throw", e);
+        af(a, r, i, o, l, "throw", e);
       }
       o(void 0);
     });
   };
 }
-function ac(e, t, n) {
+function am(e, t, n) {
   return (
     t in e
       ? Object.defineProperty(e, t, {
@@ -6641,7 +6747,7 @@ function ac(e, t, n) {
     e
   );
 }
-function ad(e) {
+function av(e) {
   for (var t = 1; t < arguments.length; t++) {
     var n = null != arguments[t] ? arguments[t] : {},
       r = Object.keys(n);
@@ -6652,12 +6758,12 @@ function ad(e) {
         }),
       )),
       r.forEach(function (t) {
-        ac(e, t, n[t]);
+        am(e, t, n[t]);
       });
   }
   return e;
 }
-function ap(e, t) {
+function ay(e, t) {
   return (
     (t = null != t ? t : {}),
     Object.getOwnPropertyDescriptors
@@ -6675,7 +6781,7 @@ function ap(e, t) {
     e
   );
 }
-let af = {
+let ag = {
     Accept: "application/json, text/plain, */*",
     "Accept-Language": "zh-CN,zh;q=0.9",
     Origin: "https://www.bilibili.com",
@@ -6683,7 +6789,7 @@ let af = {
     "User-Agent":
       "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
   },
-  ah = [
+  ab = [
     {
       key: "bangumi",
       title: "番剧",
@@ -6722,14 +6828,14 @@ let af = {
       mediaType: "tv",
     },
   ],
-  am = ah[0],
-  av = new Map(ah.map((e) => [e.key, e]));
-function ay(e) {
+  a_ = ab[0],
+  ak = new Map(ab.map((e) => [e.key, e]));
+function aw(e) {
   var t;
   let n = String(null != e ? e : "").trim();
-  return null != (t = av.get(n)) ? t : am;
+  return null != (t = ak.get(n)) ? t : a_;
 }
-let ag = {
+let aO = {
   bangumi: [
     {
       title: "热播榜（3日）",
@@ -6927,30 +7033,30 @@ let ag = {
     },
   ],
 };
-function ab(e) {
+function a$(e) {
   let t = null == e ? void 0 : e.trim();
   if (t) return t.startsWith("//") ? `https:${t}` : t.startsWith("http://") ? `https://${t.slice(7)}` : t;
 }
-function a_(e) {
+function az(e) {
   let t = /^(\d+(?:\.\d+)?)/.exec(String(null != e ? e : "").trim());
   if (!t) return;
   let n = Number(t[1]);
   return Number.isFinite(n) && n > 0 ? n : void 0;
 }
-function ak(e) {
+function aP(e) {
   let t = String(null != e ? e : "").trim(),
     n = /^(\d{4}-\d{2}-\d{2})/.exec(t);
   if (n) return n[1];
   let r = /^(\d{4})年(\d{1,2})月(\d{1,2})日/.exec(t);
   if (r) return `${r[1]}-${r[2].padStart(2, "0")}-${r[3].padStart(2, "0")}`;
 }
-function aw(e) {
+function aS(e) {
   let t = e.trim();
   return t ? (/^ss\d+$/i.test(t) ? t.toLowerCase() : `ss${t}`) : "";
 }
-class aO {
+class ax {
   fetchPgcRank(e, t, n) {
-    return au(function* () {
+    return ah(function* () {
       var r, i, a;
       let o =
           null !=
@@ -6961,7 +7067,7 @@ class aO {
                   day: t,
                   season_type: e.seasonType,
                 },
-                schema: aa,
+                schema: ac,
                 successStatus: [200],
                 cache: {
                   cacheKey: `charts:bilibili:rank:${e.seasonType}:${t}`,
@@ -6979,11 +7085,11 @@ class aO {
       for (let t = 0; t < s.length; t += 1) {
         let n = (function (e, t, n) {
           var r, i, a, o, l;
-          let s = aw(e.season_id),
+          let s = aS(e.season_id),
             u = e.title.trim();
           if (!s || !u) return null;
-          let c = ak((null == (i = e.new_ep) || null == (r = i.index_show) ? void 0 : r.trim()) || ""),
-            d = a_(e.rating),
+          let c = aP((null == (i = e.new_ep) || null == (r = i.index_show) ? void 0 : r.trim()) || ""),
+            d = az(e.rating),
             p =
               [
                 void 0 !== d ? `${d}分` : void 0,
@@ -7004,13 +7110,13 @@ class aO {
               ]
                 .filter(Boolean)
                 .join(" · ") || void 0,
-            f = ab(e.cover),
-            h = ab(e.ss_horizontal_cover || (null == (l = e.new_ep) ? void 0 : l.cover));
-          return ad(
-            ap(
-              ad(
-                ap(
-                  ad(
+            f = a$(e.cover),
+            h = a$(e.ss_horizontal_cover || (null == (l = e.new_ep) ? void 0 : l.cover));
+          return av(
+            ay(
+              av(
+                ay(
+                  av(
                     {
                       platform: "bilibili",
                       nativeId: s,
@@ -7064,7 +7170,7 @@ class aO {
     }).call(this);
   }
   fetchPgcIndex(e, t, n) {
-    return au(function* () {
+    return ah(function* () {
       var r, i, a;
       let o =
           null !=
@@ -7089,7 +7195,7 @@ class aO {
                   year: "-1",
                   style_id: "-1",
                 },
-                schema: al,
+                schema: ap,
                 successStatus: [200],
                 cache: {
                   cacheKey: `charts:bilibili:index:${e.seasonType}:${t}:${n}`,
@@ -7105,21 +7211,21 @@ class aO {
         let r = (n - 1) * 20 + t + 1,
           i = (function (e, t, n) {
             var r;
-            let i = aw(e.season_id),
+            let i = aS(e.season_id),
               a = e.title.trim();
             if (!i || !a) return null;
-            let o = ak(e.index_show.trim()),
-              l = a_(e.score),
+            let o = aP(e.index_show.trim()),
+              l = az(e.score),
               s = e.subTitle.trim() || void 0,
               u = e.order.trim() || void 0,
               c = s || u || (void 0 !== l ? `${l}分` : void 0) || void 0,
-              d = ab(e.cover),
-              p = ab(null == (r = e.first_ep) ? void 0 : r.cover);
-            return ad(
-              ap(
-                ad(
-                  ap(
-                    ad(
+              d = a$(e.cover),
+              p = a$(null == (r = e.first_ep) ? void 0 : r.cover);
+            return av(
+              ay(
+                av(
+                  ay(
+                    av(
                       {
                         platform: "bilibili",
                         nativeId: i,
@@ -7178,29 +7284,29 @@ class aO {
     }).call(this);
   }
   fetchChart(e, t, n) {
-    return au(function* () {
+    return ah(function* () {
       var r, i;
       let a,
         o,
-        l = ay(e),
+        l = aw(e),
         [s, u] = ((r = l.key),
-        (a = ag[r]),
+        (a = aO[r]),
         (o = String(null != t ? t : "").trim()),
         null != (i = a.find((e) => e.value === o)) ? i : a[0]).value.split(":");
       return "index" === s ? this.fetchPgcIndex(l, u || "2", n) : this.fetchPgcRank(l, u || "3", n);
     }).call(this);
   }
   constructor() {
-    ac(
+    am(
       this,
       "fetch",
       new eD({
-        headers: af,
+        headers: ag,
       }),
     );
   }
 }
-function a$(e, t, n, r, i, a, o) {
+function aj(e, t, n, r, i, a, o) {
   try {
     var l = e[a](o),
       s = l.value;
@@ -7210,7 +7316,7 @@ function a$(e, t, n, r, i, a, o) {
   }
   l.done ? t(s) : Promise.resolve(s).then(r, i);
 }
-function az(e, t, n, r, i, a, o) {
+function aT(e, t, n, r, i, a, o) {
   try {
     var l = e[a](o),
       s = l.value;
@@ -7220,23 +7326,23 @@ function az(e, t, n, r, i, a, o) {
   }
   l.done ? t(s) : Promise.resolve(s).then(r, i);
 }
-function aP(e) {
+function aI(e) {
   return function () {
     var t = this,
       n = arguments;
     return new Promise(function (r, i) {
       var a = e.apply(t, n);
       function o(e) {
-        az(a, r, i, o, l, "next", e);
+        aT(a, r, i, o, l, "next", e);
       }
       function l(e) {
-        az(a, r, i, o, l, "throw", e);
+        aT(a, r, i, o, l, "throw", e);
       }
       o(void 0);
     });
   };
 }
-function aS(e, t, n) {
+function aA(e, t, n) {
   return (
     t in e
       ? Object.defineProperty(e, t, {
@@ -7249,7 +7355,7 @@ function aS(e, t, n) {
     e
   );
 }
-function ax(e) {
+function aN(e) {
   for (var t = 1; t < arguments.length; t++) {
     var n = null != arguments[t] ? arguments[t] : {},
       r = Object.keys(n);
@@ -7260,23 +7366,23 @@ function ax(e) {
         }),
       )),
       r.forEach(function (t) {
-        aS(e, t, n[t]);
+        aA(e, t, n[t]);
       });
   }
   return e;
 }
-ah.map((e) => ({
+ab.map((e) => ({
   title: e.title,
   value: e.key,
 }));
-let aj = {
+let aE = {
     Accept: "application/json, text/plain, */*",
     "Accept-Language": "zh-CN,zh;q=0.9",
     Referer: "https://movie.douban.com/",
     "User-Agent":
       "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
   },
-  aT = [
+  aC = [
     {
       type: "movie",
       tag: "热门",
@@ -7373,8 +7479,8 @@ let aj = {
       title: "纪录片",
     },
   ],
-  aI = new Map(aT.map((e) => [`${e.type}:${e.tag}`, e])),
-  aA = ig({
+  aD = new Map(aC.map((e) => [`${e.type}:${e.tag}`, e])),
+  aZ = ig({
     subjects: iv(
       ig({
         id: rL(),
@@ -7386,9 +7492,9 @@ let aj = {
       }),
     ).default([]),
   });
-class aN {
+class aM {
   fetchTagChart(e, t, n) {
-    return aP(function* () {
+    return aI(function* () {
       var r, i;
       return (
         null !=
@@ -7406,7 +7512,7 @@ class aN {
               },
             },
             {
-              schema: aA,
+              schema: aZ,
               successStatus: [200],
               cache: {
                 cacheKey: `charts:douban:tag:${e}:${t}:${n}`,
@@ -7426,7 +7532,7 @@ class aN {
             if (!r || !i) return null;
             let a = Number(e.rate),
               o = e.episodes_info.trim();
-            return ax(
+            return aN(
               {
                 id: r,
                 type: "douban",
@@ -7460,14 +7566,14 @@ class aN {
     }).call(this);
   }
   fetchTop250(e) {
-    return aP(function* () {
+    return aI(function* () {
       if (e < 1 || e > 10) return [];
       let t = (e - 1) * 25,
         n = `charts:douban:top250:${e}`,
         r = yield iK.getJson(n);
       if (r) return r;
       let i = yield Widget.http.get(`https://movie.douban.com/top250?start=${t}`, {
-          headers: aj,
+          headers: aE,
         }),
         a = "string" == typeof i.data ? i.data : "",
         o = Widget.html.load(a),
@@ -7486,7 +7592,7 @@ class aN {
             b = null != (s = null == (d = /(\d{4})/.exec(g)) ? void 0 : d[1]) ? s : "",
             _ = p.find(".inq").text().trim();
           l.push(
-            ax(
+            aN(
               {
                 id: h,
                 type: "douban",
@@ -7521,16 +7627,16 @@ class aN {
     })();
   }
   constructor() {
-    aS(
+    aA(
       this,
       "fetch",
       new eD({
-        headers: aj,
+        headers: aE,
       }),
     );
   }
 }
-function aE(e, t, n, r, i, a, o) {
+function aU(e, t, n, r, i, a, o) {
   try {
     var l = e[a](o),
       s = l.value;
@@ -7540,23 +7646,23 @@ function aE(e, t, n, r, i, a, o) {
   }
   l.done ? t(s) : Promise.resolve(s).then(r, i);
 }
-function aC(e) {
+function aF(e) {
   return function () {
     var t = this,
       n = arguments;
     return new Promise(function (r, i) {
       var a = e.apply(t, n);
       function o(e) {
-        aE(a, r, i, o, l, "next", e);
+        aU(a, r, i, o, l, "next", e);
       }
       function l(e) {
-        aE(a, r, i, o, l, "throw", e);
+        aU(a, r, i, o, l, "throw", e);
       }
       o(void 0);
     });
   };
 }
-function aD(e) {
+function aR(e) {
   for (var t = 1; t < arguments.length; t++) {
     var n = null != arguments[t] ? arguments[t] : {},
       r = Object.keys(n);
@@ -7581,7 +7687,7 @@ function aD(e) {
   }
   return e;
 }
-function aZ(e, t) {
+function aJ(e, t) {
   return (
     (t = null != t ? t : {}),
     Object.getOwnPropertyDescriptors
@@ -7599,11 +7705,11 @@ function aZ(e, t) {
     e
   );
 }
-let aM = aT.map((e) => ({
+let aL = aC.map((e) => ({
     title: e.title,
     value: `${e.type}:${e.tag}`,
   })),
-  aU = ig({
+  aK = ig({
     title: rL().optional().default(""),
     img: rL().optional().default(""),
     imageCover: rL().optional().default(""),
@@ -7618,14 +7724,14 @@ let aM = aT.map((e) => ({
     order: iW().optional(),
     channelId: iW().optional(),
   }),
-  aF = ig({
+  aq = ig({
     code: iB().optional(),
     data: ig({
       items: iv(
         ig({
           name: rL().optional(),
           subCardTitle: rL().optional(),
-          contents: iv(aU).optional().default([]),
+          contents: iv(aK).optional().default([]),
         }),
       )
         .optional()
@@ -7637,7 +7743,7 @@ let aM = aT.map((e) => ({
       ? t
       : [];
   });
-function aR(e, t, n, r, i, a, o) {
+function aB(e, t, n, r, i, a, o) {
   try {
     var l = e[a](o),
       s = l.value;
@@ -7647,7 +7753,7 @@ function aR(e, t, n, r, i, a, o) {
   }
   l.done ? t(s) : Promise.resolve(s).then(r, i);
 }
-function aJ(e, t, n) {
+function aW(e, t, n) {
   return (
     t in e
       ? Object.defineProperty(e, t, {
@@ -7660,7 +7766,7 @@ function aJ(e, t, n) {
     e
   );
 }
-function aL(e) {
+function aH(e) {
   for (var t = 1; t < arguments.length; t++) {
     var n = null != arguments[t] ? arguments[t] : {},
       r = Object.keys(n);
@@ -7671,13 +7777,13 @@ function aL(e) {
         }),
       )),
       r.forEach(function (t) {
-        aJ(e, t, n[t]);
+        aW(e, t, n[t]);
       });
   }
   return e;
 }
-let aK = "17.121.27187",
-  aq = {
+let aV = "17.121.27187",
+  aG = {
     Accept: "application/json, text/plain, */*",
     "Accept-Language": "zh-CN,zh;q=0.9",
     Origin: "https://www.iqiyi.com",
@@ -7685,7 +7791,7 @@ let aK = "17.121.27187",
     "User-Agent":
       "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
   },
-  aB = [
+  aX = [
     {
       key: "all",
       title: "全站",
@@ -7729,14 +7835,14 @@ let aK = "17.121.27187",
       mediaType: "tv",
     },
   ],
-  aW = aB[1],
-  aH = new Map(aB.map((e) => [e.key, e]));
-function aV(e) {
+  aY = aX[1],
+  aQ = new Map(aX.map((e) => [e.key, e]));
+function a0(e) {
   var t;
   let n = String(null != e ? e : "").trim();
-  return null != (t = aH.get(n)) ? t : aW;
+  return null != (t = aQ.get(n)) ? t : aY;
 }
-let aG = {
+let a1 = {
   all: [
     {
       title: "热播榜",
@@ -8132,27 +8238,27 @@ let aG = {
     },
   ],
 };
-function aX(e) {
+function a2(e) {
   let t = null == e ? void 0 : e.trim();
   if (t) return t.startsWith("//") ? `https:${t}` : t.startsWith("http://") ? `https://${t.slice(7)}` : t;
 }
-class aY {
+class a3 {
   fetchChart(e, t, n) {
     var r;
     return ((r = function* () {
       var r, i, a;
       let o,
         l,
-        s = aV(e),
+        s = a0(e),
         u = ((i = s.key),
-        (o = aG[i]),
+        (o = a1[i]),
         (l = String(null != t ? t : "").trim()),
         null != (a = o.find((e) => e.value === l)) ? a : o[0]).value,
         c =
           null !=
           (r = (yield this.fetch.get("https://mesh.if.iqiyi.com/portal/pcw/rankList/comSecRankList", {
             params: {
-              v: aK,
+              v: aV,
               refresh: "0",
               server: "false",
               page_st: u,
@@ -8161,12 +8267,12 @@ class aY {
               channelId: s.channelId,
               date: "",
               pg_num: String(n),
-              version: aK,
+              version: aV,
             },
             headers: {
               Referer: `https://www.iqiyi.com/ranks1/${s.channelId}/${u}`,
             },
-            schema: aF,
+            schema: aq,
             successStatus: [200],
             cache: {
               cacheKey: `charts:iqiyi:rank:${s.channelId}:${u}:${n}`,
@@ -8228,7 +8334,7 @@ class aY {
                         .slice(0, 3)
                         .join(" / ")
                     : void 0;
-                return aL(
+                return aH(
                   {},
                   t
                     ? {
@@ -8244,10 +8350,10 @@ class aY {
               })(e.tags),
               h = (e.promptDesc || e.badgeIndex || e.recIndex).trim() || void 0,
               m = e.desc.trim() || void 0,
-              v = aX(e.img),
-              y = aX(e.imageCover);
-            return aL(
-              ((a = aL(
+              v = a2(e.img),
+              y = a2(e.imageCover);
+            return aH(
+              ((a = aH(
                 {
                   platform: "iqiyi",
                   nativeId: l,
@@ -8323,26 +8429,26 @@ class aY {
       return new Promise(function (n, i) {
         var a = r.apply(e, t);
         function o(e) {
-          aR(a, n, i, o, l, "next", e);
+          aB(a, n, i, o, l, "next", e);
         }
         function l(e) {
-          aR(a, n, i, o, l, "throw", e);
+          aB(a, n, i, o, l, "throw", e);
         }
         o(void 0);
       });
     }).call(this);
   }
   constructor() {
-    aJ(
+    aW(
       this,
       "fetch",
       new eD({
-        headers: aq,
+        headers: aG,
       }),
     );
   }
 }
-function aQ(e, t, n, r, i, a, o) {
+function a4(e, t, n, r, i, a, o) {
   try {
     var l = e[a](o),
       s = l.value;
@@ -8352,11 +8458,11 @@ function aQ(e, t, n, r, i, a, o) {
   }
   l.done ? t(s) : Promise.resolve(s).then(r, i);
 }
-aB.map((e) => ({
+aX.map((e) => ({
   title: e.title,
   value: e.key,
 }));
-let a0 = ib({
+let a5 = ib({
     clipId: ik([rL(), io()]).transform((e) => String(e)),
     title: rL().optional().default(""),
     subtitle: rL().optional().default(""),
@@ -8373,16 +8479,16 @@ let a0 = ib({
       text: rL().optional(),
     }).optional(),
   }),
-  a1 = ib({
+  a9 = ib({
     code: io().optional(),
     msg: rL().optional(),
     data: ib({
       hasMore: ic().optional(),
       totalHits: io().optional(),
-      hitDocs: iv(a0).optional().default([]),
+      hitDocs: iv(a5).optional().default([]),
     }).optional(),
   }),
-  a2 = ib({
+  a6 = ib({
     jumpId: ik([rL(), io()])
       .optional()
       .transform((e) => (null == e ? "" : String(e))),
@@ -8395,22 +8501,22 @@ let a0 = ib({
     imageNew: rL().optional().default(""),
     videoUrl: rL().optional().default(""),
   }),
-  a3 = ib({
+  a8 = ib({
     data: ib({
       title: rL().optional(),
-      items: iv(a2).optional().default([]),
+      items: iv(a6).optional().default([]),
     }).optional(),
   }),
-  a4 = ib({
+  a7 = ib({
     moduleTitle: rL().optional().default(""),
-    DSLList: iv(a3).optional().default([]),
+    DSLList: iv(a8).optional().default([]),
   }),
-  a5 = ib({
+  oe = ib({
     code: io().optional(),
     msg: rL().optional(),
-    data: iv(a4).optional().default([]),
+    data: iv(a7).optional().default([]),
   });
-function a9(e, t, n, r, i, a, o) {
+function ot(e, t, n, r, i, a, o) {
   try {
     var l = e[a](o),
       s = l.value;
@@ -8420,23 +8526,23 @@ function a9(e, t, n, r, i, a, o) {
   }
   l.done ? t(s) : Promise.resolve(s).then(r, i);
 }
-function a6(e) {
+function on(e) {
   return function () {
     var t = this,
       n = arguments;
     return new Promise(function (r, i) {
       var a = e.apply(t, n);
       function o(e) {
-        a9(a, r, i, o, l, "next", e);
+        ot(a, r, i, o, l, "next", e);
       }
       function l(e) {
-        a9(a, r, i, o, l, "throw", e);
+        ot(a, r, i, o, l, "throw", e);
       }
       o(void 0);
     });
   };
 }
-function a7(e, t, n) {
+function or(e, t, n) {
   return (
     t in e
       ? Object.defineProperty(e, t, {
@@ -8449,7 +8555,7 @@ function a7(e, t, n) {
     e
   );
 }
-function a8(e) {
+function oi(e) {
   for (var t = 1; t < arguments.length; t++) {
     var n = null != arguments[t] ? arguments[t] : {},
       r = Object.keys(n);
@@ -8460,12 +8566,12 @@ function a8(e) {
         }),
       )),
       r.forEach(function (t) {
-        a7(e, t, n[t]);
+        or(e, t, n[t]);
       });
   }
   return e;
 }
-function oe(e, t) {
+function oa(e, t) {
   return (
     (t = null != t ? t : {}),
     Object.getOwnPropertyDescriptors
@@ -8483,7 +8589,7 @@ function oe(e, t) {
     e
   );
 }
-let ot = {
+let oo = {
     Accept: "application/json, text/plain, */*",
     "Accept-Language": "zh-CN,zh;q=0.9",
     Origin: "https://www.mgtv.com",
@@ -8491,7 +8597,7 @@ let ot = {
     "User-Agent":
       "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
   },
-  on = [
+  ol = [
     {
       key: "tv",
       title: "电视剧",
@@ -8530,14 +8636,14 @@ let ot = {
       mediaType: "tv",
     },
   ],
-  or = on[0],
-  oi = new Map(on.map((e) => [e.key, e]));
-function oa(e) {
+  os = ol[0],
+  ou = new Map(ol.map((e) => [e.key, e]));
+function oc(e) {
   var t;
   let n = String(null != e ? e : "").trim();
-  return null != (t = oi.get(n)) ? t : or;
+  return null != (t = ou.get(n)) ? t : os;
 }
-let oo = {
+let od = {
   tv: [
     {
       title: "热播榜",
@@ -8787,14 +8893,14 @@ let oo = {
     },
   ],
 };
-function ol(e) {
+function op(e) {
   let t = null == e ? void 0 : e.trim();
   if (t) return t.startsWith("//") ? `https:${t}` : t.startsWith("http://") ? `https://${t.slice(7)}` : t;
 }
-let os = /(?:花絮|特辑|专访|预告|官宣|杀青|片花|看点|抢先看)/;
-class ou {
+let of = /(?:花絮|特辑|专访|预告|官宣|杀青|片花|看点|抢先看)/;
+class oh {
   fetchDynamicShelf(e, t, n, r) {
-    return a6(function* () {
+    return on(function* () {
       var i, a, o;
       if (r > 1) return [];
       let l = (
@@ -8811,7 +8917,7 @@ class ou {
                   playList: "",
                   cxid: "8kpqp21m4cm",
                 },
-                schema: a5,
+                schema: oe,
                 successStatus: [200],
                 cache: {
                   cacheKey: `charts:mgtv:dc:${e}`,
@@ -8834,15 +8940,15 @@ class ou {
         let t = (function (e, t, n) {
           let r = e.jumpId.trim(),
             i = e.name.trim();
-          if (!/^\d+$/.test(r) || !i || os.test(i)) return null;
+          if (!/^\d+$/.test(r) || !i || of.test(i)) return null;
           let a = e.subName.trim() || void 0,
-            o = ol(e.imageV || e.imageNew),
-            l = ol(e.imageH);
-          return a8(
-            oe(
-              a8(
-                oe(
-                  a8(
+            o = op(e.imageV || e.imageNew),
+            l = op(e.imageH);
+          return oi(
+            oa(
+              oi(
+                oa(
+                  oi(
                     {
                       platform: "mgtv",
                       nativeId: r,
@@ -8886,13 +8992,13 @@ class ou {
     }).call(this);
   }
   fetchChart(e, t, n) {
-    return a6(function* () {
+    return on(function* () {
       var r, i, a, o, l;
       let s,
         u,
-        c = oa(e),
+        c = oc(e),
         d = ((o = c.key),
-        (s = oo[o]),
+        (s = od[o]),
         (u = String(null != t ? t : "").trim()),
         null != (l = s.find((e) => e.value === u)) ? l : s[0]).value.split(":");
       if ("dc" === d[0] && d[1] && d[2]) return this.fetchDynamicShelf(d[1], d.slice(2).join(":"), c, n);
@@ -8905,8 +9011,8 @@ class ou {
           (r =
             null ==
               (a = (yield this.fetch.get("https://pianku.api.mgtv.com/rider/list/pcweb/v3", {
-                params: oe(
-                  a8(
+                params: oa(
+                  oi(
                     {
                       allowedRC: "1",
                       platform: "pcweb",
@@ -8930,7 +9036,7 @@ class ou {
                     sort: p,
                   },
                 ),
-                schema: a1,
+                schema: a9,
                 successStatus: [200],
                 cache: {
                   cacheKey: `charts:mgtv:pianku:${c.channelId}:${p}:${f}:${h}:${m}:${n}`,
@@ -8973,13 +9079,13 @@ class ou {
                 s ||
                 o ||
                 void 0,
-              c = ol(e.img || e.imgV),
-              d = ol(e.imgUrlH);
-            return a8(
-              oe(
-                a8(
-                  oe(
-                    a8(
+              c = op(e.img || e.imgV),
+              d = op(e.imgUrlH);
+            return oi(
+              oa(
+                oi(
+                  oa(
+                    oi(
                       {
                         platform: "mgtv",
                         nativeId: r,
@@ -9038,16 +9144,16 @@ class ou {
     }).call(this);
   }
   constructor() {
-    a7(
+    or(
       this,
       "fetch",
       new eD({
-        headers: ot,
+        headers: oo,
       }),
     );
   }
 }
-function oc(e, t, n, r, i, a, o) {
+function om(e, t, n, r, i, a, o) {
   try {
     var l = e[a](o),
       s = l.value;
@@ -9057,7 +9163,7 @@ function oc(e, t, n, r, i, a, o) {
   }
   l.done ? t(s) : Promise.resolve(s).then(r, i);
 }
-function od(e) {
+function ov(e) {
   let t = [];
   for (let n = 0; n < e.length; n++) {
     let r = e[n];
@@ -9065,11 +9171,11 @@ function od(e) {
   }
   return t;
 }
-on.map((e) => ({
+ol.map((e) => ({
   title: e.title,
   value: e.key,
 }));
-let op = ig({
+let oy = ig({
     page_strategy_id: rL().optional().default(""),
     page_module_id: rL().optional().default(""),
     module_strategy_id: i$(rL(), ip()).optional().default({}),
@@ -9077,7 +9183,7 @@ let op = ig({
     flip_params: i$(rL(), rL()).optional().default({}),
     relace_children_key: iv(rL()).optional().default([]),
   }),
-  of = ig({
+  og = ig({
     tab_name: rL(),
     tab_type: rL(),
     tab_mvl_sub_mod_id: rL().optional(),
@@ -9087,7 +9193,7 @@ let op = ig({
     rank_page_size: rL().optional(),
     is_recommend_type: rL().optional(),
   }).passthrough(),
-  oh = ig({
+  ob = ig({
     cid: rL().optional(),
     item_id: rL().optional(),
     title: rL().optional(),
@@ -9107,11 +9213,11 @@ let op = ig({
     main_genre: rL().optional(),
     topic_label: rL().optional(),
   }).passthrough(),
-  om = ig({
+  o_ = ig({
     id: rL().optional(),
     type: rL().optional(),
     params: i$(rL(), rL()).optional().default({}),
-    flip_infos: i$(rL(), op).optional(),
+    flip_infos: i$(rL(), oy).optional(),
     children_list: i$(
       rL(),
       ig({
@@ -9119,20 +9225,20 @@ let op = ig({
           ig({
             params: ip().transform((e) => {
               var t;
-              return null != (t = oh.safeParse(e).data) ? t : null;
+              return null != (t = ob.safeParse(e).data) ? t : null;
             }),
           }).transform((e) => e.params),
         )
-          .transform((e) => od(e))
+          .transform((e) => ov(e))
           .optional()
           .default([]),
       }),
     ).optional(),
   }),
-  ov = ig({
+  ok = ig({
     ret: io().optional(),
     data: ig({
-      CardList: iv(om).optional().default([]),
+      CardList: iv(o_).optional().default([]),
     }).optional(),
   }).transform((e) => {
     var t, n, r;
@@ -9142,10 +9248,10 @@ let op = ig({
       if (!e || !t) continue;
       let n = eZ(e);
       if (!Array.isArray(n)) continue;
-      let a = od(
+      let a = ov(
         n.map((e) => {
           var t;
-          return null != (t = of.safeParse(e).data) ? t : null;
+          return null != (t = og.safeParse(e).data) ? t : null;
         }),
       );
       if (a.length)
@@ -9156,10 +9262,10 @@ let op = ig({
     }
     return null;
   }),
-  oy = ig({
+  ow = ig({
     ret: io().optional(),
     data: ig({
-      card: om.optional(),
+      card: o_.optional(),
     }).optional(),
   }).transform((e) => {
     var t, n, r, i, a, o, l, s;
@@ -9175,7 +9281,7 @@ let op = ig({
       nextFlipInfo: null == (s = e.data) || null == (l = s.card) || null == (o = l.flip_infos) ? void 0 : o.change,
     };
   }),
-  og = ig({
+  oO = ig({
     Query: rL().optional().default(""),
     ID: rL().optional().default(""),
     SecondTitle: rL().optional().default(""),
@@ -9183,7 +9289,7 @@ let op = ig({
     VideoType: iB().optional().default(""),
     HotLevel: io().optional(),
   }),
-  ob = ig({
+  o$ = ig({
     data: ig({
       ErrCode: io().optional(),
       Results: iv(
@@ -9192,7 +9298,7 @@ let op = ig({
           ChannelName: rL().optional(),
           Result: ig({
             TotalNum: io().optional(),
-            ListInfo: iv(og).optional().default([]),
+            ListInfo: iv(oO).optional().default([]),
           }).optional(),
         }),
       )
@@ -9209,7 +9315,7 @@ let op = ig({
       ? t
       : [];
   });
-function o_(e, t, n, r, i, a, o) {
+function oz(e, t, n, r, i, a, o) {
   try {
     var l = e[a](o),
       s = l.value;
@@ -9219,23 +9325,23 @@ function o_(e, t, n, r, i, a, o) {
   }
   l.done ? t(s) : Promise.resolve(s).then(r, i);
 }
-function ok(e) {
+function oP(e) {
   return function () {
     var t = this,
       n = arguments;
     return new Promise(function (r, i) {
       var a = e.apply(t, n);
       function o(e) {
-        o_(a, r, i, o, l, "next", e);
+        oz(a, r, i, o, l, "next", e);
       }
       function l(e) {
-        o_(a, r, i, o, l, "throw", e);
+        oz(a, r, i, o, l, "throw", e);
       }
       o(void 0);
     });
   };
 }
-function ow(e, t, n) {
+function oS(e, t, n) {
   return (
     t in e
       ? Object.defineProperty(e, t, {
@@ -9248,7 +9354,7 @@ function ow(e, t, n) {
     e
   );
 }
-function oO(e) {
+function ox(e) {
   for (var t = 1; t < arguments.length; t++) {
     var n = null != arguments[t] ? arguments[t] : {},
       r = Object.keys(n);
@@ -9259,12 +9365,12 @@ function oO(e) {
         }),
       )),
       r.forEach(function (t) {
-        ow(e, t, n[t]);
+        oS(e, t, n[t]);
       });
   }
   return e;
 }
-function o$(e, t) {
+function oj(e, t) {
   return (
     (t = null != t ? t : {}),
     Object.getOwnPropertyDescriptors
@@ -9282,9 +9388,9 @@ function o$(e, t) {
     e
   );
 }
-let oz =
+let oT =
     "https://pbaccess.video.qq.com/trpc.vector_layout.page_view.PageService/getCard?video_appid=3000010&vversion_platform=2",
-  oP = {
+  oI = {
     Accept: "application/json, text/plain, */*",
     "Accept-Language": "zh-CN,zh;q=0.9",
     Origin: "https://v.qq.com",
@@ -9292,8 +9398,8 @@ let oz =
     "User-Agent":
       "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
   },
-  oS = "100113",
-  ox = [
+  oA = "100113",
+  oN = [
     {
       key: "all",
       title: "全站",
@@ -9343,14 +9449,14 @@ let oz =
       mediaType: "tv",
     },
   ],
-  oj = ox[1],
-  oT = new Map(ox.map((e) => [e.key, e]));
-function oI(e) {
+  oE = oN[1],
+  oC = new Map(oN.map((e) => [e.key, e]));
+function oD(e) {
   var t;
   let n = String(null != e ? e : "").trim();
-  return null != (t = oT.get(n)) ? t : oj;
+  return null != (t = oC.get(n)) ? t : oE;
 }
-let oA = {
+let oZ = {
   all: [
     {
       title: "热搜总榜",
@@ -9510,7 +9616,7 @@ let oA = {
     },
   ],
 };
-function oN(e) {
+function oM(e) {
   switch (e) {
     case "1":
       return {
@@ -9532,16 +9638,16 @@ function oN(e) {
       return {};
   }
 }
-function oE(e) {
+function oU(e) {
   let t = null == e ? void 0 : e.trim();
   if (t) return t.startsWith("//") ? `https:${t}` : t;
 }
-function oC(e, t) {
+function oF(e, t) {
   var n, r, i, a;
   let o = (e.cid || e.item_id || "").trim(),
     l = (e.mz_title || e.title || e.priority_title || "").trim();
   if (!o || !l) return null;
-  let s = oN(e.type || e.media_firstid),
+  let s = oM(e.type || e.media_firstid),
     u = null != (n = t.mediaType) ? n : s.mediaType,
     c = null != (r = t.allowMovieFallback) ? r : s.allowMovieFallback,
     d = e.rank_num ? Number(e.rank_num) : 0 / 0,
@@ -9557,7 +9663,7 @@ function oC(e, t) {
             .slice(0, 3)
             .join(" / ")
         : void 0);
-  return oO(
+  return ox(
     {
       platform: "tencent",
       nativeId: o,
@@ -9588,14 +9694,14 @@ function oC(e, t) {
           rank: d,
         }
       : {},
-    oE(e.image_url_vertical)
+    oU(e.image_url_vertical)
       ? {
-          posterUrl: oE(e.image_url_vertical),
+          posterUrl: oU(e.image_url_vertical),
         }
       : {},
-    oE(e.ready_image_url || e.image_url)
+    oU(e.ready_image_url || e.image_url)
       ? {
-          backdropUrl: oE(e.ready_image_url || e.image_url),
+          backdropUrl: oU(e.ready_image_url || e.image_url),
         }
       : {},
     (null == (a = e.publish_date) ? void 0 : a.trim())
@@ -9610,16 +9716,16 @@ function oC(e, t) {
       : {},
   );
 }
-function oD(e) {
-  return o$(oO({}, e), {
-    module_strategy_id: oO({}, e.module_strategy_id),
-    flip_params: oO({}, e.flip_params),
+function oR(e) {
+  return oj(ox({}, e), {
+    module_strategy_id: ox({}, e.module_strategy_id),
+    flip_params: ox({}, e.flip_params),
     relace_children_key: [...e.relace_children_key],
   });
 }
-class oZ {
+class oJ {
   getShelfMeta(e) {
-    return ok(function* () {
+    return oP(function* () {
       let t = `charts:tencent:shelf:${e}`,
         n = yield iK.getJson(t);
       if (n) return n;
@@ -9654,7 +9760,7 @@ class oZ {
           headers: {
             "Content-Type": "application/json",
           },
-          schema: ov,
+          schema: ok,
           successStatus: [200],
         },
       );
@@ -9668,7 +9774,7 @@ class oZ {
     }).call(this);
   }
   fetchHotSearch(e, t, n) {
-    return ok(function* () {
+    return oP(function* () {
       var r;
       let i = t - 1,
         a =
@@ -9685,7 +9791,7 @@ class oZ {
               headers: {
                 Referer: `https://v.qq.com${n.refererPath}`,
               },
-              schema: ob,
+              schema: o$,
               successStatus: [200],
               cache: {
                 cacheKey: `charts:tencent:hotsearch:${e}:${t}`,
@@ -9702,14 +9808,14 @@ class oZ {
           let a = e.ID.trim(),
             o = e.Query.trim();
           if (!a || !o) return null;
-          let l = oN(e.VideoType),
+          let l = oM(e.VideoType),
             s = null != (r = n.mediaType) ? r : l.mediaType,
             u = null != (i = n.allowMovieFallback) ? i : l.allowMovieFallback,
             c = e.SecondTitle.trim() || void 0,
-            d = oE(e.HzImgURL);
-          return oO(
-            o$(
-              oO(
+            d = oU(e.HzImgURL);
+          return ox(
+            oj(
+              ox(
                 {
                   platform: "tencent",
                   nativeId: a,
@@ -9748,7 +9854,7 @@ class oZ {
     }).call(this);
   }
   fetchHotRank(e, t, n, r) {
-    return ok(function* () {
+    return oP(function* () {
       var i, a, o, l;
       let s = e.pageId;
       if (!s) throw Error(`频道 ${e.title} 不支持 hot_rank 榜单`);
@@ -9757,17 +9863,17 @@ class oZ {
           null != (i = u.tabs.find((e) => "hot_rank" === e.tab_type && e.rank_name === t))
             ? i
             : u.tabs.find((e) => "hot_rank" === e.tab_type);
-      if ((c || s === oS || (c = (u = yield this.getShelfMeta(oS)).tabs.find((e) => "hot_rank" === e.tab_type)), !c))
+      if ((c || s === oA || (c = (u = yield this.getShelfMeta(oA)).tabs.find((e) => "hot_rank" === e.tab_type)), !c))
         throw Error(`未找到腾讯视频 ${e.title} 的榜单模板`);
       let d = r - 1,
-        p = oD(u.flipInfo);
+        p = oR(u.flipInfo);
       (p.flip_params.source_key = s),
         (p.flip_params.page_num = String(d)),
         d > 0 && ((p.sub_module_id = ""), (p.flip_params.flip_context = `page_num=${d}&offset=${12 * d}`));
-      let f = o$(
-          oO(
-            o$(
-              oO(
+      let f = oj(
+          ox(
+            oj(
+              ox(
                 {
                   rank_channel_id: s,
                   rank_name: t,
@@ -9804,7 +9910,7 @@ class oZ {
           (a =
             null ==
             (o = (yield this.fetch.post(
-              oz,
+              oT,
               {
                 page_params: f,
                 page_context:
@@ -9820,7 +9926,7 @@ class oZ {
                   "Content-Type": "application/json",
                   Referer: `https://v.qq.com${e.refererPath}`,
                 },
-                schema: oy,
+                schema: ow,
                 successStatus: [200],
                 cache: {
                   cacheKey: `charts:tencent:hot_rank:${s}:${t}:${r}`,
@@ -9834,11 +9940,11 @@ class oZ {
             : [];
       return !h.length || (r > 1 && (null == (l = h[0]) ? void 0 : l.rank_num) === "1")
         ? []
-        : h.map((t) => oC(t, e)).filter((e) => null !== e);
+        : h.map((t) => oF(t, e)).filter((e) => null !== e);
     }).call(this);
   }
   fetchShelfTab(e, t, n, r) {
-    return ok(function* () {
+    return oP(function* () {
       var i, a;
       let o = e.pageId;
       if (!o) return [];
@@ -9848,10 +9954,10 @@ class oZ {
       let u = "coming_soon" === s.tab_type;
       if (!u && r > 1) return [];
       let c = r - 1,
-        d = oD(l.flipInfo);
+        d = oR(l.flipInfo);
       (d.flip_params.page_num = String(c)),
         u && c > 0 && ((d.sub_module_id = ""), (d.flip_params.flip_context = `offset=${36 * c}`));
-      let p = o$(oO({}, Object.fromEntries(Object.entries(s).filter((e) => "string" == typeof e[1]))), {
+      let p = oj(ox({}, Object.fromEntries(Object.entries(s).filter((e) => "string" == typeof e[1]))), {
         page_id: "scms_shake",
         page_type: "scms_shake",
         source_key: "",
@@ -9864,7 +9970,7 @@ class oZ {
         (i =
           null ==
           (a = (yield this.fetch.post(
-            oz,
+            oT,
             {
               page_params: p,
               page_context:
@@ -9880,7 +9986,7 @@ class oZ {
                 "Content-Type": "application/json",
                 Referer: `https://v.qq.com${e.refererPath}`,
               },
-              schema: oy,
+              schema: ow,
               successStatus: [200],
               cache: {
                 cacheKey: `charts:tencent:tab:${o}:${n}:${r}`,
@@ -9893,19 +9999,19 @@ class oZ {
           ? i
           : []
       )
-        .map((t) => oC(t, e))
+        .map((t) => oF(t, e))
         .filter((e) => null !== e);
     }).call(this);
   }
   fetchChart(e, t, n) {
-    return ok(function* () {
+    return oP(function* () {
       var r, i;
       let a,
         o,
-        l = oI(e),
+        l = oD(e),
         s =
           ((r = l.key),
-          (a = oA[r]),
+          (a = oZ[r]),
           (o = String(null != t ? t : "").trim()),
           null != (i = a.find((e) => e.value === o)) ? i : a[0]),
         [u, ...c] = s.value.split(":"),
@@ -9925,17 +10031,17 @@ class oZ {
     }).call(this);
   }
   constructor() {
-    ow(this, "logger", new iq("腾讯视频")),
-      ow(
+    oS(this, "logger", new iq("腾讯视频")),
+      oS(
         this,
         "fetch",
         new eD({
-          headers: oP,
+          headers: oI,
         }),
       );
   }
 }
-function oM(e, t, n, r, i, a, o) {
+function oL(e, t, n, r, i, a, o) {
   try {
     var l = e[a](o),
       s = l.value;
@@ -9945,40 +10051,40 @@ function oM(e, t, n, r, i, a, o) {
   }
   l.done ? t(s) : Promise.resolve(s).then(r, i);
 }
-ox.map((e) => ({
+oN.map((e) => ({
   title: e.title,
   value: e.key,
 }));
-let oU = [
+let oK = [
     7, 12, 17, 22, 7, 12, 17, 22, 7, 12, 17, 22, 7, 12, 17, 22, 5, 9, 14, 20, 5, 9, 14, 20, 5, 9, 14, 20, 5, 9, 14, 20,
     4, 11, 16, 23, 4, 11, 16, 23, 4, 11, 16, 23, 4, 11, 16, 23, 6, 10, 15, 21, 6, 10, 15, 21, 6, 10, 15, 21, 6, 10, 15,
     21,
   ],
-  oF = Array.from(
+  oq = Array.from(
     {
       length: 64,
     },
     (e, t) => Math.floor(0x100000000 * Math.abs(Math.sin(t + 1))) >>> 0,
   );
-function oR(e) {
+function oB(e) {
   let t = "";
   for (let n = 0; n < 4; n += 1) t += ((e >>> (8 * n)) & 0xff).toString(16).padStart(2, "0");
   return t;
 }
-let oJ = ib({
+let oW = ib({
     uiType: io().optional(),
     text: ib({
       title: rL().optional(),
     }).optional(),
   }),
-  oL = ib({
+  oH = ib({
     title: rL().optional().default(""),
     subtitle: rL().optional().default(""),
     desc: rL().optional().default(""),
     summary: rL().optional().default(""),
     img: rL().optional().default(""),
     hImg: rL().optional().default(""),
-    tags: iv(oJ).optional().default([]),
+    tags: iv(oW).optional().default([]),
     trackShow: ib({
       id: rL().optional(),
     }).optional(),
@@ -9992,12 +10098,12 @@ let oJ = ib({
       }).optional(),
     }).optional(),
   }),
-  oK = ib({
+  oV = ib({
     id: ik([io(), rL()]).optional(),
     level: io().optional(),
-    data: oL.optional(),
+    data: oH.optional(),
   }),
-  oq = ib({
+  oG = ib({
     subIndex: io().optional(),
     level: io().optional(),
     index: io().optional(),
@@ -10009,30 +10115,30 @@ let oJ = ib({
     spmC: rL().optional(),
     pageName: rL().optional(),
   }),
-  oB = ib({
+  oX = ib({
     more: ic().optional(),
     typeName: rL().optional(),
     data: ib({
-      session: oq.optional(),
+      session: oG.optional(),
     }).optional(),
-    nodes: iv(oK).optional().default([]),
+    nodes: iv(oV).optional().default([]),
   }),
-  oW = ib({
+  oY = ib({
     more: ic().optional(),
     data: ib({
-      session: oq.optional(),
+      session: oG.optional(),
     }).optional(),
     nodes: iv(ip()).optional().default([]),
   }),
-  oH = ib({
+  oQ = ib({
     ret: iv(rL()).optional().default([]),
     data: ib({
       2019041100: ib({
-        data: oW.optional(),
+        data: oY.optional(),
       }).optional(),
     }).optional(),
   });
-function oV(e, t, n, r, i, a, o) {
+function o0(e, t, n, r, i, a, o) {
   try {
     var l = e[a](o),
       s = l.value;
@@ -10042,23 +10148,23 @@ function oV(e, t, n, r, i, a, o) {
   }
   l.done ? t(s) : Promise.resolve(s).then(r, i);
 }
-function oG(e) {
+function o1(e) {
   return function () {
     var t = this,
       n = arguments;
     return new Promise(function (r, i) {
       var a = e.apply(t, n);
       function o(e) {
-        oV(a, r, i, o, l, "next", e);
+        o0(a, r, i, o, l, "next", e);
       }
       function l(e) {
-        oV(a, r, i, o, l, "throw", e);
+        o0(a, r, i, o, l, "throw", e);
       }
       o(void 0);
     });
   };
 }
-function oX(e, t, n) {
+function o2(e, t, n) {
   return (
     t in e
       ? Object.defineProperty(e, t, {
@@ -10071,7 +10177,7 @@ function oX(e, t, n) {
     e
   );
 }
-function oY(e) {
+function o3(e) {
   for (var t = 1; t < arguments.length; t++) {
     var n = null != arguments[t] ? arguments[t] : {},
       r = Object.keys(n);
@@ -10082,14 +10188,14 @@ function oY(e) {
         }),
       )),
       r.forEach(function (t) {
-        oX(e, t, n[t]);
+        o2(e, t, n[t]);
       });
   }
   return e;
 }
-let oQ = "24679788",
-  o0 = "charts:youku:mtop-cookie:v1",
-  o1 = {
+let o4 = "24679788",
+  o5 = "charts:youku:mtop-cookie:v1",
+  o9 = {
     Accept: "application/json",
     "Accept-Language": "zh-CN,zh;q=0.9",
     Origin: "https://www.youku.com",
@@ -10097,15 +10203,15 @@ let oQ = "24679788",
     "User-Agent":
       "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
   },
-  o2 = JSON.stringify({
+  o6 = JSON.stringify({
     device: "pcweb",
     os: "pcweb",
     ver: "1.0.0.0",
     guid: "1590141704165YXe",
     appPackageKey: "com.youku.pcweb",
-    appkey: oQ,
+    appkey: o4,
   }),
-  o3 = [
+  o8 = [
     {
       key: "all",
       title: "全站",
@@ -10142,14 +10248,14 @@ let oQ = "24679788",
       mediaType: "tv",
     },
   ],
-  o4 = o3[1],
-  o5 = new Map(o3.map((e) => [e.key, e]));
-function o9(e) {
+  o7 = o8[1],
+  le = new Map(o8.map((e) => [e.key, e]));
+function lt(e) {
   var t;
   let n = String(null != e ? e : "").trim();
-  return null != (t = o5.get(n)) ? t : o4;
+  return null != (t = le.get(n)) ? t : o7;
 }
-let o6 = {
+let ln = {
   all: [
     {
       title: "热度榜",
@@ -10321,18 +10427,18 @@ let o6 = {
     },
   ],
 };
-function o7(e) {
+function lr(e) {
   let t = null == e ? void 0 : e.trim();
   if (t) return t.startsWith("//") ? `https:${t}` : t.startsWith("http://") ? `https://${t.slice(7)}` : t;
 }
-class o8 {
+class li {
   loadCachedCookie() {
-    return oG(function* () {
+    return o1(function* () {
       if (this.fetch.getCookie("_m_h5_tk")) return;
-      let e = yield iK.getJson(o0);
+      let e = yield iK.getJson(o5);
       (null == e ? void 0 : e._m_h5_tk) &&
         this.fetch.setCookie(
-          oY(
+          o3(
             {
               _m_h5_tk: e._m_h5_tk,
             },
@@ -10346,7 +10452,7 @@ class o8 {
     }).call(this);
   }
   persistCurrentCookie(e) {
-    return oG(function* () {
+    return o1(function* () {
       let t = (function (e) {
         if (!e) return null;
         let t = e["set-cookie"] || e["Set-Cookie"] || "";
@@ -10354,7 +10460,7 @@ class o8 {
         let n = /(?:^|[,\s;])_m_h5_tk=([^;\s,]+)/.exec(t);
         if (!(null == n ? void 0 : n[1])) return null;
         let r = /(?:^|[,\s;])_m_h5_tk_enc=([^;\s,]+)/.exec(t);
-        return oY(
+        return o3(
           {
             _m_h5_tk: n[1],
           },
@@ -10367,7 +10473,7 @@ class o8 {
       })(e);
       t &&
         this.fetch.setCookie(
-          oY(
+          o3(
             {
               _m_h5_tk: t._m_h5_tk,
             },
@@ -10383,8 +10489,8 @@ class o8 {
       let r = this.fetch.getCookie("_m_h5_tk_enc");
       return (
         yield iK.setJson(
-          o0,
-          oY(
+          o5,
+          o3(
             {
               _m_h5_tk: n,
             },
@@ -10403,11 +10509,11 @@ class o8 {
     }).call(this);
   }
   executeGateway(e) {
-    return oG(function* () {
+    return o1(function* () {
       var t;
       yield this.loadCachedCookie();
       let n = () =>
-          oG(function* () {
+          o1(function* () {
             var t, n, r, i, a;
             let o = String(Date.now()),
               l =
@@ -10444,19 +10550,19 @@ class o8 {
                           : e < 48
                             ? ((a = n ^ r ^ i), (o = (3 * e + 5) % 16))
                             : ((a = r ^ (n | ~i)), (o = (7 * e) % 16));
-                      let l = (t + a + oF[e] + c[o]) >>> 0,
-                        s = oU[e],
+                      let l = (t + a + oq[e] + c[o]) >>> 0,
+                        s = oK[e],
                         u = ((l << s) | (l >>> (32 - s))) >>> 0;
                       (t = i), (i = r), (r = n), (n = (n + u) >>> 0);
                     }
                     (o = (o + t) >>> 0), (l = (l + n) >>> 0), (s = (s + r) >>> 0), (u = (u + i) >>> 0);
                   }
-                  return `${oR(o)}${oR(l)}${oR(s)}${oR(u)}`;
-                })(`${a}&${o}&${oQ}&${e}`)),
+                  return `${oB(o)}${oB(l)}${oB(s)}${oB(u)}`;
+                })(`${a}&${o}&${o4}&${e}`)),
               s = yield this.fetch.get("https://acs.youku.com/h5/mtop.youku.columbus.gateway.new.execute/1.0/", {
                 params: {
                   jsv: "2.6.1",
-                  appKey: oQ,
+                  appKey: o4,
                   t: o,
                   sign: l,
                   api: "mtop.youku.columbus.gateway.new.execute",
@@ -10465,7 +10571,7 @@ class o8 {
                   type: "originaljson",
                   data: e,
                 },
-                schema: oH,
+                schema: oQ,
                 successStatus: [200],
               }),
               u = yield this.persistCurrentCookie(s.headers);
@@ -10486,15 +10592,15 @@ class o8 {
     }).call(this);
   }
   fetchChart(e, t, n) {
-    return oG(function* () {
+    return o1(function* () {
       var r, i, a, o, l, s;
       let u,
         c,
         d,
-        p = o9(e),
+        p = lt(e),
         f = Number(
           ((l = p.key),
-          (c = o6[l]),
+          (c = ln[l]),
           (d = String(null != t ? t : "").trim()),
           null != (s = c.find((e) => e.value === d)) ? s : c[0]).value,
         );
@@ -10532,7 +10638,7 @@ class o8 {
         bizKey: "kuflix_node_page",
         showNodeList: 0,
         nodeKey: "BANGDAN_BILLBOARD",
-        appKey: oQ,
+        appKey: o4,
         ip: "127.0.0.1",
         bizContext: JSON.stringify({
           clarity: "4",
@@ -10543,14 +10649,14 @@ class o8 {
       let y = JSON.stringify({
           ms_codes: "2019041100",
           params: JSON.stringify(v),
-          system_info: o2,
+          system_info: o6,
         }),
         g = (function (e, t) {
           var n, r, i;
           let a = null == (i = e.data) || null == (r = i["2019041100"]) ? void 0 : r.data;
           if (!a) return null;
           if (t > 1) {
-            let e = oB.safeParse(a);
+            let e = oX.safeParse(a);
             return e.success ? e.data : null;
           }
           let o = [...(null != (n = a.nodes) ? n : [])];
@@ -10558,7 +10664,7 @@ class o8 {
             let e = o.shift();
             if (e && "object" == typeof e) {
               if ("KU_FLIX_V_GRID_BILLOARD_COMPONENT" === e.typeName) {
-                let t = oB.safeParse(e);
+                let t = oX.safeParse(e);
                 return t.success ? t.data : null;
               }
               if (Array.isArray(e.nodes)) for (let t of e.nodes) o.push(t);
@@ -10620,7 +10726,7 @@ class o8 {
                           .join(" / "))
                     : (t = e));
               }
-              return oY(
+              return o3(
                 {},
                 t
                   ? {
@@ -10643,10 +10749,10 @@ class o8 {
           !p && c && /[集期话]/.test(c) && (p = "tv");
           let f = l.desc.trim() || void 0,
             h = l.subtitle.trim() || f || d || void 0,
-            m = o7(l.img),
-            v = o7(l.hImg);
-          return oY(
-            ((a = oY(
+            m = lr(l.img),
+            v = lr(l.hImg);
+          return o3(
+            ((a = o3(
               {
                 platform: "youku",
                 nativeId: s,
@@ -10719,16 +10825,16 @@ class o8 {
     }).call(this);
   }
   constructor() {
-    oX(
+    o2(
       this,
       "fetch",
       new eD({
-        headers: o1,
+        headers: o9,
       }),
     );
   }
 }
-function le(e, t, n, r, i, a, o) {
+function la(e, t, n, r, i, a, o) {
   try {
     var l = e[a](o),
       s = l.value;
@@ -10738,7 +10844,7 @@ function le(e, t, n, r, i, a, o) {
   }
   l.done ? t(s) : Promise.resolve(s).then(r, i);
 }
-function lt(e, t, n, r, i, a, o) {
+function lo(e, t, n, r, i, a, o) {
   try {
     var l = e[a](o),
       s = l.value;
@@ -10748,23 +10854,23 @@ function lt(e, t, n, r, i, a, o) {
   }
   l.done ? t(s) : Promise.resolve(s).then(r, i);
 }
-function ln(e) {
+function ll(e) {
   return function () {
     var t = this,
       n = arguments;
     return new Promise(function (r, i) {
       var a = e.apply(t, n);
       function o(e) {
-        lt(a, r, i, o, l, "next", e);
+        lo(a, r, i, o, l, "next", e);
       }
       function l(e) {
-        lt(a, r, i, o, l, "throw", e);
+        lo(a, r, i, o, l, "throw", e);
       }
       o(void 0);
     });
   };
 }
-function lr(e) {
+function ls(e) {
   for (var t = 1; t < arguments.length; t++) {
     var n = null != arguments[t] ? arguments[t] : {},
       r = Object.keys(n);
@@ -10789,7 +10895,7 @@ function lr(e) {
   }
   return e;
 }
-function li(e, t) {
+function lu(e, t) {
   return (
     (t = null != t ? t : {}),
     Object.getOwnPropertyDescriptors
@@ -10807,7 +10913,7 @@ function li(e, t) {
     e
   );
 }
-function la(e, t) {
+function lc(e, t) {
   let n = [];
   for (let r of e)
     for (let e of t[r.key])
@@ -10817,7 +10923,7 @@ function la(e, t) {
       });
   return n;
 }
-function lo(e) {
+function ld(e) {
   let t = String(null != e ? e : "").trim(),
     n = t.indexOf("|");
   return n < 0
@@ -10827,7 +10933,7 @@ function lo(e) {
         chart: t.slice(n + 1),
       };
 }
-o3.map((e) => ({
+o8.map((e) => ({
   title: e.title,
   value: e.key,
 })),
@@ -10948,6 +11054,14 @@ o3.map((e) => ({
         ],
       },
       {
+        id: "top-rated",
+        title: "综合高分",
+        subtitle: "TMDB 高分与豆瓣高分、Top250 综合",
+        functionName: "loadTopRated",
+        cacheDuration: 1800,
+        params: [],
+      },
+      {
         id: "douban",
         title: "豆瓣榜单",
         subtitle: "热门电影/剧集、高分经典与分类题材榜",
@@ -10959,7 +11073,7 @@ o3.map((e) => ({
             title: "榜单",
             type: "enumeration",
             value: "movie:热门",
-            enumOptions: aM,
+            enumOptions: aL,
           },
           {
             name: "page",
@@ -10996,7 +11110,7 @@ o3.map((e) => ({
             title: "榜单",
             type: "enumeration",
             value: "tv|hot_rank:HotPlay",
-            enumOptions: la(ox, oA),
+            enumOptions: lc(oN, oZ),
           },
           {
             name: "page",
@@ -11018,7 +11132,7 @@ o3.map((e) => ({
             title: "榜单",
             type: "enumeration",
             value: "tv|0",
-            enumOptions: la(aB, aG),
+            enumOptions: lc(aX, a1),
           },
           {
             name: "page",
@@ -11040,7 +11154,7 @@ o3.map((e) => ({
             title: "榜单",
             type: "enumeration",
             value: "tv|6906",
-            enumOptions: la(o3, o6),
+            enumOptions: lc(o8, ln),
           },
           {
             name: "page",
@@ -11062,7 +11176,7 @@ o3.map((e) => ({
             title: "榜单",
             type: "enumeration",
             value: "tv|pianku:c2:a1:a1:a1",
-            enumOptions: la(on, oo),
+            enumOptions: lc(ol, od),
           },
           {
             name: "page",
@@ -11084,7 +11198,7 @@ o3.map((e) => ({
             title: "榜单",
             type: "enumeration",
             value: "bangumi|rank:3",
-            enumOptions: la(ah, ag),
+            enumOptions: lc(ab, aO),
           },
           {
             name: "page",
@@ -11097,19 +11211,19 @@ o3.map((e) => ({
     ],
   }),
   (loadDoubanCharts = (e) =>
-    ln(function* () {
+    ll(function* () {
       var t;
-      let n = ar(e.page);
+      let n = as(e.page);
       return (
-        (t = li(lr({}, e), {
+        (t = lu(ls({}, e), {
           page: n,
         })),
-        aC(function* () {
+        aF(function* () {
           var e, n;
-          let r = an(t),
-            i = ((e = t.chart), null != (n = aI.get(String(null != e ? e : "").trim())) ? n : aT[0]),
-            a = new aN();
-          return ae(
+          let r = al(t),
+            i = ((e = t.chart), null != (n = aD.get(String(null != e ? e : "").trim())) ? n : aC[0]),
+            a = new aM();
+          return aa(
             (yield a.fetchTagChart(i.type, i.tag, t.page)).map((e) => {
               var t;
               return {
@@ -11123,7 +11237,7 @@ o3.map((e) => ({
                 posterUrl: null != (t = e.posterPath) ? t : e.coverUrl,
               };
             }),
-            aZ(aD({}, r), {
+            aJ(aR({}, r), {
               skipUnmatched: !1,
             }),
           );
@@ -11131,11 +11245,11 @@ o3.map((e) => ({
       );
     })()),
   (loadTrending = (e) =>
-    ln(function* () {
+    ll(function* () {
       var t;
-      let n = an(e),
+      let n = al(e),
         r = (null == e ? void 0 : e.time_window) === "day" ? "day" : "week",
-        i = new aN(),
+        i = new aM(),
         [a, o, l] = yield Promise.all([
           ((t = n.language),
           iV(function* () {
@@ -11147,41 +11261,17 @@ o3.map((e) => ({
                   language: t,
                 },
               }),
-              a = i0.safeParse(i);
+              a = i1.safeParse(i);
             if (!a.success) return [];
             let o = [];
             for (let e of a.data.results) {
               var l, s, u, c, d;
               let t = null == (u = null != (l = e.title) ? l : e.name) ? void 0 : u.trim();
               if (!t || !(e.poster_path || e.backdrop_path)) continue;
-              let n = i5(e.vote_average),
+              let n = i7(e.vote_average),
                 r = null == (c = null != (s = e.release_date) ? s : e.first_air_date) ? void 0 : c.trim();
               o.push(
-                (function (e) {
-                  for (var t = 1; t < arguments.length; t++) {
-                    var n = null != arguments[t] ? arguments[t] : {},
-                      r = Object.keys(n);
-                    "function" == typeof Object.getOwnPropertySymbols &&
-                      (r = r.concat(
-                        Object.getOwnPropertySymbols(n).filter(function (e) {
-                          return Object.getOwnPropertyDescriptor(n, e).enumerable;
-                        }),
-                      )),
-                      r.forEach(function (t) {
-                        var r;
-                        (r = n[t]),
-                          t in e
-                            ? Object.defineProperty(e, t, {
-                                value: r,
-                                enumerable: !0,
-                                configurable: !0,
-                                writable: !0,
-                              })
-                            : (e[t] = r);
-                      });
-                  }
-                  return e;
-                })(
+                iG(
                   {
                     id: e.id,
                     type: "tmdb",
@@ -11226,56 +11316,98 @@ o3.map((e) => ({
           i.fetchTagChart("movie", "热门", 1).catch(() => []),
           i.fetchTagChart("tv", "热门", 1).catch(() => []),
         ]),
-        s = [...o, ...l].map((e) => {
-          var t;
-          return {
-            platform: "douban",
-            nativeId: e.id,
-            title: e.title,
-            subtitle: e.subtitle,
-            description: e.description,
-            mediaType: "movie" === e.mediaType ? "movie" : "tv",
-            rating: e.rating,
-            posterUrl: null != (t = e.posterPath) ? t : e.coverUrl,
-          };
-        }),
-        u = yield ae(
-          s,
-          li(lr({}, n), {
-            skipUnmatched: !1,
-          }),
-        ),
-        c = new Set(),
-        d = (e) => {
+        s = [...o, ...l]
+          .map((e) => {
+            var t;
+            return ai({
+              platform: "douban",
+              nativeId: e.id,
+              title: e.title,
+              subtitle: e.subtitle,
+              description: e.description,
+              mediaType: "movie" === e.mediaType ? "movie" : "tv",
+              rating: e.rating,
+              posterUrl: null != (t = e.posterPath) ? t : e.coverUrl,
+            });
+          })
+          .filter((e) => e.posterPath),
+        u = new Set(),
+        c = (e) => {
           let t = "tmdb" === e.type ? `tmdb:${e.mediaType}:${e.id}` : `${e.type}:${e.id}`;
-          return c.has(t) ? null : (c.add(t), e);
+          return u.has(t) ? null : (u.add(t), e);
         },
-        p = a.map(d).filter((e) => null !== e),
-        f = u.map(d).filter((e) => null !== e),
-        h = [],
-        m = 0,
-        v = 0;
-      for (; h.length < 40 && (m < p.length || v < f.length); )
-        m < p.length && h.push(p[m++]), v < f.length && h.push(f[v++]);
-      return h.map((e) => {
+        d = a.map(c).filter((e) => null !== e),
+        p = s.map(c).filter((e) => null !== e),
+        f = [],
+        h = 0,
+        m = 0;
+      for (; f.length < 40 && (h < d.length || m < p.length); )
+        h < d.length && f.push(d[h++]), m < p.length && f.push(p[m++]);
+      return f.map((e) => {
         var t;
-        return li(lr({}, e), {
+        return lu(ls({}, e), {
+          backdropPath: null != (t = e.backdropPath) ? t : e.posterPath,
+        });
+      });
+    })()),
+  (loadTopRated = (e) =>
+    ll(function* () {
+      let t = al(e),
+        n = new aM(),
+        [r, i, a, o] = yield Promise.all([
+          i4("movie", t.language).catch(() => []),
+          i4("tv", t.language).catch(() => []),
+          n.fetchTagChart("movie", "豆瓣高分", 1).catch(() => []),
+          n.fetchTop250(1).catch(() => []),
+        ]),
+        l = [...a, ...o.slice(0, 10)]
+          .map((e) => {
+            var t;
+            return ai({
+              platform: "douban",
+              nativeId: e.id,
+              title: e.title,
+              subtitle: e.subtitle,
+              description: e.description,
+              mediaType: "movie",
+              rating: e.rating,
+              posterUrl: null != (t = e.posterPath) ? t : e.coverUrl,
+            });
+          })
+          .filter((e) => e.posterPath),
+        s = [];
+      for (let e = 0; e < Math.max(r.length, i.length); e++) e < r.length && s.push(r[e]), e < i.length && s.push(i[e]);
+      let u = new Set(),
+        c = (e) => {
+          let t = "tmdb" === e.type ? `tmdb:${e.mediaType}:${e.id}` : `${e.type}:${e.id}`;
+          return u.has(t) ? null : (u.add(t), e);
+        },
+        d = s.map(c).filter((e) => null !== e),
+        p = l.map(c).filter((e) => null !== e),
+        f = [],
+        h = 0,
+        m = 0;
+      for (; f.length < 40 && (h < d.length || m < p.length); )
+        h < d.length && f.push(d[h++]), m < p.length && f.push(p[m++]);
+      return f.map((e) => {
+        var t;
+        return lu(ls({}, e), {
           backdropPath: null != (t = e.backdropPath) ? t : e.posterPath,
         });
       });
     })()),
   (loadDoubanTop250 = (e) =>
-    ln(function* () {
+    ll(function* () {
       var t;
-      let n = ar(e.page);
+      let n = as(e.page);
       return (
-        (t = li(lr({}, e), {
+        (t = lu(ls({}, e), {
           page: n,
         })),
-        aC(function* () {
-          let e = an(t),
-            n = new aN();
-          return ae(
+        aF(function* () {
+          let e = al(t),
+            n = new aM();
+          return aa(
             (yield n.fetchTop250(t.page)).map((e) => {
               var t;
               return {
@@ -11289,7 +11421,7 @@ o3.map((e) => ({
                 posterUrl: null != (t = e.posterPath) ? t : e.coverUrl,
               };
             }),
-            aZ(aD({}, e), {
+            aJ(aR({}, e), {
               skipUnmatched: !1,
             }),
           );
@@ -11297,11 +11429,11 @@ o3.map((e) => ({
       );
     })()),
   (loadTencentCharts = (e) =>
-    ln(function* () {
+    ll(function* () {
       var t, n;
-      let r = an(e),
-        i = ar(e.page),
-        { channel: a, chart: o } = lo(e.chart);
+      let r = al(e),
+        i = as(e.page),
+        { channel: a, chart: o } = ld(e.chart);
       return (
         (t = {
           channel: a,
@@ -11310,9 +11442,9 @@ o3.map((e) => ({
         }),
         ((n = function* () {
           var e;
-          let n = oI(t.channel),
-            i = new oZ();
-          return ae(yield i.fetchChart(n.key, null != (e = t.chart) ? e : "", t.page), r);
+          let n = oD(t.channel),
+            i = new oJ();
+          return aa(yield i.fetchChart(n.key, null != (e = t.chart) ? e : "", t.page), r);
         }),
         function () {
           var e = this,
@@ -11320,10 +11452,10 @@ o3.map((e) => ({
           return new Promise(function (r, i) {
             var a = n.apply(e, t);
             function o(e) {
-              oM(a, r, i, o, l, "next", e);
+              oL(a, r, i, o, l, "next", e);
             }
             function l(e) {
-              oM(a, r, i, o, l, "throw", e);
+              oL(a, r, i, o, l, "throw", e);
             }
             o(void 0);
           });
@@ -11331,11 +11463,11 @@ o3.map((e) => ({
       );
     })()),
   (loadIqiyiCharts = (e) =>
-    ln(function* () {
+    ll(function* () {
       var t, n;
-      let r = an(e),
-        i = ar(e.page),
-        { channel: a, chart: o } = lo(e.chart);
+      let r = al(e),
+        i = as(e.page),
+        { channel: a, chart: o } = ld(e.chart);
       return (
         (t = {
           channel: a,
@@ -11344,9 +11476,9 @@ o3.map((e) => ({
         }),
         ((n = function* () {
           var e;
-          let n = aV(t.channel),
-            i = new aY();
-          return ae(yield i.fetchChart(n.key, null != (e = t.chart) ? e : "", t.page), r);
+          let n = a0(t.channel),
+            i = new a3();
+          return aa(yield i.fetchChart(n.key, null != (e = t.chart) ? e : "", t.page), r);
         }),
         function () {
           var e = this,
@@ -11354,10 +11486,10 @@ o3.map((e) => ({
           return new Promise(function (r, i) {
             var a = n.apply(e, t);
             function o(e) {
-              aQ(a, r, i, o, l, "next", e);
+              a4(a, r, i, o, l, "next", e);
             }
             function l(e) {
-              aQ(a, r, i, o, l, "throw", e);
+              a4(a, r, i, o, l, "throw", e);
             }
             o(void 0);
           });
@@ -11365,11 +11497,11 @@ o3.map((e) => ({
       );
     })()),
   (loadYoukuCharts = (e) =>
-    ln(function* () {
+    ll(function* () {
       var t, n;
-      let r = an(e),
-        i = ar(e.page),
-        { channel: a, chart: o } = lo(e.chart);
+      let r = al(e),
+        i = as(e.page),
+        { channel: a, chart: o } = ld(e.chart);
       return (
         (t = {
           channel: a,
@@ -11378,9 +11510,9 @@ o3.map((e) => ({
         }),
         ((n = function* () {
           var e;
-          let n = o9(t.channel),
-            i = new o8();
-          return ae(yield i.fetchChart(n.key, null != (e = t.chart) ? e : "", t.page), r);
+          let n = lt(t.channel),
+            i = new li();
+          return aa(yield i.fetchChart(n.key, null != (e = t.chart) ? e : "", t.page), r);
         }),
         function () {
           var e = this,
@@ -11388,10 +11520,10 @@ o3.map((e) => ({
           return new Promise(function (r, i) {
             var a = n.apply(e, t);
             function o(e) {
-              le(a, r, i, o, l, "next", e);
+              la(a, r, i, o, l, "next", e);
             }
             function l(e) {
-              le(a, r, i, o, l, "throw", e);
+              la(a, r, i, o, l, "throw", e);
             }
             o(void 0);
           });
@@ -11399,11 +11531,11 @@ o3.map((e) => ({
       );
     })()),
   (loadMgtvCharts = (e) =>
-    ln(function* () {
+    ll(function* () {
       var t, n;
-      let r = an(e),
-        i = ar(e.page),
-        { channel: a, chart: o } = lo(e.chart);
+      let r = al(e),
+        i = as(e.page),
+        { channel: a, chart: o } = ld(e.chart);
       return (
         (t = {
           channel: a,
@@ -11412,9 +11544,9 @@ o3.map((e) => ({
         }),
         ((n = function* () {
           var e;
-          let n = oa(t.channel),
-            i = new ou();
-          return ae(yield i.fetchChart(n.key, null != (e = t.chart) ? e : "", t.page), r);
+          let n = oc(t.channel),
+            i = new oh();
+          return aa(yield i.fetchChart(n.key, null != (e = t.chart) ? e : "", t.page), r);
         }),
         function () {
           var e = this,
@@ -11422,10 +11554,10 @@ o3.map((e) => ({
           return new Promise(function (r, i) {
             var a = n.apply(e, t);
             function o(e) {
-              oc(a, r, i, o, l, "next", e);
+              om(a, r, i, o, l, "next", e);
             }
             function l(e) {
-              oc(a, r, i, o, l, "throw", e);
+              om(a, r, i, o, l, "throw", e);
             }
             o(void 0);
           });
@@ -11433,11 +11565,11 @@ o3.map((e) => ({
       );
     })()),
   (loadBilibiliCharts = (e) =>
-    ln(function* () {
+    ll(function* () {
       var t, n;
-      let r = an(e),
-        i = ar(e.page),
-        { channel: a, chart: o } = lo(e.chart);
+      let r = al(e),
+        i = as(e.page),
+        { channel: a, chart: o } = ld(e.chart);
       return (
         (t = {
           channel: a,
@@ -11446,9 +11578,9 @@ o3.map((e) => ({
         }),
         ((n = function* () {
           var e;
-          let n = ay(t.channel),
-            i = new aO();
-          return ae(yield i.fetchChart(n.key, null != (e = t.chart) ? e : "", t.page), r);
+          let n = aw(t.channel),
+            i = new ax();
+          return aa(yield i.fetchChart(n.key, null != (e = t.chart) ? e : "", t.page), r);
         }),
         function () {
           var e = this,
@@ -11456,10 +11588,10 @@ o3.map((e) => ({
           return new Promise(function (r, i) {
             var a = n.apply(e, t);
             function o(e) {
-              a$(a, r, i, o, l, "next", e);
+              aj(a, r, i, o, l, "next", e);
             }
             function l(e) {
-              a$(a, r, i, o, l, "throw", e);
+              aj(a, r, i, o, l, "throw", e);
             }
             o(void 0);
           });
@@ -11467,9 +11599,9 @@ o3.map((e) => ({
       );
     })()),
   (loadCarouselVideos = (e) =>
-    ln(function* () {
-      let t = an(e),
-        n = new aN(),
+    ll(function* () {
+      let t = al(e),
+        n = new aM(),
         [r, i] = yield Promise.all([n.fetchTagChart("movie", "热门", 1), n.fetchTagChart("movie", "最新", 1)]),
         a = new Set(),
         o = [];
@@ -11489,9 +11621,9 @@ o3.map((e) => ({
           posterUrl: null != (t = e.posterPath) ? t : e.coverUrl,
         };
       });
-      return (yield ae(
+      return (yield aa(
         l,
-        li(lr({}, t), {
+        lu(ls({}, t), {
           skipUnmatched: !1,
         }),
       ))
@@ -11502,18 +11634,18 @@ o3.map((e) => ({
         .slice(0, 20)
         .map((e) => {
           var t;
-          return li(lr({}, e), {
+          return lu(ls({}, e), {
             backdropPath: null != (t = e.backdropPath) ? t : e.posterPath,
           });
         });
     })()),
   (loadDetail = (e) =>
-    ln(function* () {
-      let t = yield i6(function* () {
+    ll(function* () {
+      let t = yield at(function* () {
         let t = e.trim();
         if (!/^(?:tencent|youku|iqiyi|mgtv|bilibili|douban):[a-zA-Z0-9_-]+$/.test(t))
           throw Error(`无法识别的详情链接: ${e}`);
-        return iK.getJson(`${i8}${t}`);
+        return iK.getJson(`${ar}${t}`);
       })();
       return null != t ? t : [];
     })());
