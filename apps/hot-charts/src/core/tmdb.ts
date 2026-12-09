@@ -108,6 +108,54 @@ export async function fetchTopRatedVideoItems(mediaType: "movie" | "tv", languag
   return items;
 }
 
+/** 通过 TMDB discover 拉取国产影视（with_origin_country=CN），官方首页同款数据链路。 */
+export async function fetchDiscoverChinaVideoItems(
+  mediaType: "movie" | "tv",
+  language: string,
+  opts: { sortBy?: string; minVoteCount?: number } = {},
+): Promise<VideoItem[]> {
+  const sortBy = opts.sortBy ?? "popularity.desc";
+  const minVoteCount = opts.minVoteCount ?? 0;
+  const cacheKey = `charts:tmdb:discover:cn:${mediaType}:${sortBy}:${minVoteCount}:${language}`;
+  const cached = await storage.getJson<VideoItem[]>(cacheKey);
+  if (cached) return cached;
+
+  const params: Record<string, string | number> = {
+    language,
+    with_origin_country: "CN",
+    sort_by: sortBy,
+    page: 1,
+  };
+  if (minVoteCount > 0) params["vote_count.gte"] = minVoteCount;
+
+  const raw = await Widget.tmdb.get(`discover/${mediaType}`, { params });
+  const parsed = tmdbTopRatedResponseSchema.safeParse(raw);
+  if (!parsed.success) return [];
+
+  const items: VideoItem[] = [];
+  for (const result of parsed.data.results) {
+    const title = (result.title ?? result.name)?.trim();
+    if (!title || !(result.poster_path || result.backdrop_path)) continue;
+    const rating = formatRating(result.vote_average);
+    const releaseDate = (result.release_date ?? result.first_air_date)?.trim();
+
+    items.push({
+      id: result.id,
+      type: "tmdb",
+      mediaType,
+      title,
+      ...(result.poster_path ? { posterPath: result.poster_path } : {}),
+      ...(result.backdrop_path ? { backdropPath: result.backdrop_path } : {}),
+      ...(releaseDate ? { releaseDate } : {}),
+      ...(rating !== undefined ? { rating } : {}),
+      ...(result.overview?.trim() ? { description: result.overview.trim() } : {}),
+    });
+  }
+
+  storage.setJson(cacheKey, items, { ttl: TTL_1_DAY });
+  return items;
+}
+
 /** 抓取 TMDB 趋势榜（trending/all/day|week），直接产出可展示的 TMDB VideoItem。 */
 export async function fetchTrendingVideoItems(timeWindow: "day" | "week", language: string): Promise<VideoItem[]> {
   const cacheKey = `charts:tmdb:trending:${timeWindow}:${language}`;

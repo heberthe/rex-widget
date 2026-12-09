@@ -1,8 +1,8 @@
 // 必须最先导入：Rex 运行时没有 Text Encoding API，protobuf 加载时就要用。
 import "./libs/text-encoding";
 import "./libs/fetch";
-import { loadStoredFallbackDetail, resolveChartItems, toFallbackVideoItem } from "./core/resolver";
-import { fetchTopRatedVideoItems, fetchTrendingVideoItems } from "./core/tmdb";
+import { loadStoredFallbackDetail, resolveChartItems } from "./core/resolver";
+import { fetchDiscoverChinaVideoItems, fetchTopRatedVideoItems, fetchTrendingVideoItems } from "./core/tmdb";
 import type { RawChartItem } from "./core/types";
 import { parseGlobalConfig, parsePage } from "./libs/config";
 import { BILIBILI_CHANNELS, BILIBILI_CHARTS_BY_CHANNEL, fetchBilibiliChartVideoItems } from "./platforms/bilibili";
@@ -357,33 +357,15 @@ loadDoubanCharts = async (params) => {
 loadTrending = async (params) => {
   const config = parseGlobalConfig(params as unknown as Record<string, unknown>);
   const timeWindow = params?.time_window === "day" ? "day" : "week";
-  const client = new DoubanChartClient();
 
-  // 国际（TMDB 趋势）与国内（豆瓣热门电影/剧集）并行抓取，任一失败不阻塞另一方
-  const [tmdbItems, doubanMovies, doubanTvs] = await Promise.all([
+  // 国际（TMDB 趋势）与国内（TMDB discover 国产热门）并行抓取，任一失败不阻塞另一方
+  const [tmdbItems, chinaMovies, chinaTvs] = await Promise.all([
     fetchTrendingVideoItems(timeWindow, config.language).catch(() => [] as VideoItem[]),
-    client.fetchTagChart("movie", "热门", 1).catch(() => [] as VideoItem[]),
-    client.fetchTagChart("tv", "热门", 1).catch(() => [] as VideoItem[]),
+    fetchDiscoverChinaVideoItems("movie", config.language).catch(() => [] as VideoItem[]),
+    fetchDiscoverChinaVideoItems("tv", config.language).catch(() => [] as VideoItem[]),
   ]);
 
-  // 豆瓣条目直接转为 url 卡片（保留豆瓣海报与详情链接），不做逐条 TMDB 搜索，
-  // 避免整页 40 条搜索导致轮播/趋势在客户端超时。
-  const domestic = [...doubanMovies, ...doubanTvs]
-    .map((item) =>
-      toFallbackVideoItem({
-        platform: "douban",
-        nativeId: item.id,
-        title: item.title,
-        subtitle: item.subtitle,
-        description: item.description,
-        mediaType: item.mediaType === "movie" ? "movie" : "tv",
-        rating: item.rating,
-        posterUrl: item.posterPath ?? item.coverUrl,
-      }),
-    )
-    .filter((item) => item.posterPath);
-
-  // 去重（TMDB 命中可能与 TMDB 趋势重叠），先国际后国内
+  // 去重（discover 结果可能与趋势重叠），先国际后国内
   const seen = new Set<string>();
   const dedup = (item: VideoItem): VideoItem | null => {
     const key = item.type === "tmdb" ? `tmdb:${item.mediaType}:${item.id}` : `${item.type}:${item.id}`;
@@ -392,15 +374,15 @@ loadTrending = async (params) => {
     return item;
   };
   const international = tmdbItems.map(dedup).filter((item): item is VideoItem => item !== null);
-  const domesticUnique = domestic.map(dedup).filter((item): item is VideoItem => item !== null);
+  const domestic = [...chinaMovies, ...chinaTvs].map(dedup).filter((item): item is VideoItem => item !== null);
 
   // 国际/国内逐条交错混合
   const output: VideoItem[] = [];
   let i = 0;
   let j = 0;
-  while (output.length < 40 && (i < international.length || j < domesticUnique.length)) {
+  while (output.length < 40 && (i < international.length || j < domestic.length)) {
     if (i < international.length) output.push(international[i++]);
-    if (j < domesticUnique.length) output.push(domesticUnique[j++]);
+    if (j < domestic.length) output.push(domestic[j++]);
   }
 
   // banner/fullWidthBackdrop 需要横图，缺 backdrop 的条目用海报兜底
@@ -410,43 +392,32 @@ loadTrending = async (params) => {
   }));
 };
 
-/** 豆瓣 VideoItem 直接转为保留豆瓣海报的 url 卡片（不做 TMDB 搜索）。 */
-function toDoubanUrlCard(item: VideoItem, mediaType: "movie" | "tv"): VideoItem {
-  return toFallbackVideoItem({
-    platform: "douban",
-    nativeId: item.id,
-    title: item.title,
-    subtitle: item.subtitle,
-    description: item.description,
-    mediaType,
-    rating: item.rating,
-    posterUrl: item.posterPath ?? item.coverUrl,
-  });
-}
-
 loadTopRated = async (params) => {
   const config = parseGlobalConfig(params as unknown as Record<string, unknown>);
-  const client = new DoubanChartClient();
 
-  // 国际：TMDB 高分电影/剧集；国内：豆瓣高分 + Top250，任一失败不阻塞另一方
-  const [tmdbMovies, tmdbTvs, doubanHigh, doubanTop] = await Promise.all([
+  // 国际：TMDB 高分榜；国内：TMDB discover 国产高分（带票数门槛防小众刷分）
+  const [tmdbMovies, tmdbTvs, chinaMovies, chinaTvs] = await Promise.all([
     fetchTopRatedVideoItems("movie", config.language).catch(() => [] as VideoItem[]),
     fetchTopRatedVideoItems("tv", config.language).catch(() => [] as VideoItem[]),
-    client.fetchTagChart("movie", "豆瓣高分", 1).catch(() => [] as VideoItem[]),
-    client.fetchTop250(1).catch(() => [] as VideoItem[]),
+    fetchDiscoverChinaVideoItems("movie", config.language, { sortBy: "vote_average.desc", minVoteCount: 200 }).catch(
+      () => [] as VideoItem[],
+    ),
+    fetchDiscoverChinaVideoItems("tv", config.language, { sortBy: "vote_average.desc", minVoteCount: 100 }).catch(
+      () => [] as VideoItem[],
+    ),
   ]);
 
-  // 国内池：豆瓣高分电影 + Top250 前 10（经典向）
-  const domestic = [...doubanHigh, ...doubanTop.slice(0, 10)]
-    .map((item) => toDoubanUrlCard(item, "movie"))
-    .filter((item) => item.posterPath);
-
-  // 国际池：高分电影/剧集交替排列
-  const international: VideoItem[] = [];
-  for (let k = 0; k < Math.max(tmdbMovies.length, tmdbTvs.length); k++) {
-    if (k < tmdbMovies.length) international.push(tmdbMovies[k]);
-    if (k < tmdbTvs.length) international.push(tmdbTvs[k]);
-  }
+  // 国际池：高分电影/剧集交替；国内池：国产高分电影/剧集交替
+  const interleave = (a: VideoItem[], b: VideoItem[]): VideoItem[] => {
+    const out: VideoItem[] = [];
+    for (let k = 0; k < Math.max(a.length, b.length); k++) {
+      if (k < a.length) out.push(a[k]);
+      if (k < b.length) out.push(b[k]);
+    }
+    return out;
+  };
+  const international = interleave(tmdbMovies, tmdbTvs);
+  const domestic = interleave(chinaMovies, chinaTvs);
 
   const seen = new Set<string>();
   const dedup = (item: VideoItem): VideoItem | null => {
