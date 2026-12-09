@@ -9,8 +9,8 @@ export const DOUBAN_CHART_OPTIONS: WidgetModuleParamOption[] = DOUBAN_TAG_CHARTS
 }));
 
 /**
- * 豆瓣分类标签榜：先尝试 TMDB 匹配（命中后获得完整元数据与详情页），
- * 未命中的条目强制保留为豆瓣卡片（type: url + doubanio 海报），不再被 skipUnmatched 丢弃。
+ * 豆瓣分类标签榜：走 TMDB 匹配（命中的获得完整元数据与详情页），
+ * 未命中的条目遵循全局 skipUnmatched 配置（默认丢弃，即仅展示匹配到 TMDB 的条目）。
  */
 export async function fetchDoubanTagChartVideoItems(params: { chart?: string; page: number }): Promise<VideoItem[]> {
   const config = parseGlobalConfig(params as unknown as Record<string, unknown>);
@@ -29,11 +29,11 @@ export async function fetchDoubanTagChartVideoItems(params: { chart?: string; pa
     posterUrl: item.posterPath ?? item.coverUrl,
   }));
 
-  return resolveChartItems(rawItems, { ...config, skipUnmatched: false });
+  return resolveChartItems(rawItems, config);
 }
 
 /**
- * 豆瓣 Top250：同上，TMDB 命中获得完整元数据，未命中保留豆瓣卡片与海报。
+ * 豆瓣 Top250：同上，仅展示匹配到 TMDB 的条目。
  */
 export async function fetchDoubanTop250VideoItems(params: { page: number }): Promise<VideoItem[]> {
   const config = parseGlobalConfig(params as unknown as Record<string, unknown>);
@@ -51,7 +51,7 @@ export async function fetchDoubanTop250VideoItems(params: { page: number }): Pro
     posterUrl: item.posterPath ?? item.coverUrl,
   }));
 
-  return resolveChartItems(rawItems, { ...config, skipUnmatched: false });
+  return resolveChartItems(rawItems, config);
 }
 
 export { DOUBAN_TAG_CHARTS, DoubanChartClient, resolveDoubanTagChart } from "./client";

@@ -12,7 +12,7 @@ function g(e) {
   });
   return (v[e](n, n.exports, g), n.exports);
 }
-function b(e, t, n) {
+function _(e, t, n) {
   return (
     t in e
       ? Object.defineProperty(e, t, {
@@ -59,7 +59,7 @@ function b(e, t, n) {
       };
     },
   });
-let _ = globalThis;
+let b = globalThis;
 function k(e) {
   if (!e || "object" != typeof e) return !1;
   let t = Object.getPrototypeOf(e);
@@ -100,8 +100,8 @@ function z(e, t = "|") {
 function P(e, t) {
   return "bigint" == typeof t ? t.toString() : t;
 }
-"function" != typeof _.TextEncoder &&
-  (_.TextEncoder = class {
+"function" != typeof b.TextEncoder &&
+  (b.TextEncoder = class {
     encode(e = "") {
       let t = [];
       for (let n = 0; n < e.length; n += 1) {
@@ -133,11 +133,11 @@ function P(e, t) {
       );
     }
     constructor() {
-      b(this, "encoding", "utf-8");
+      _(this, "encoding", "utf-8");
     }
   }),
-  "function" != typeof _.TextDecoder &&
-    (_.TextDecoder = class {
+  "function" != typeof b.TextDecoder &&
+    (b.TextDecoder = class {
       decode(e) {
         if (!e) return "";
         let t = ArrayBuffer.isView(e) ? new Uint8Array(e.buffer, e.byteOffset, e.byteLength) : new Uint8Array(e),
@@ -177,9 +177,9 @@ function P(e, t) {
       }
       constructor(e = "utf-8", t = {}) {
         if (
-          (b(this, "encoding", "utf-8"),
-          b(this, "fatal", void 0),
-          b(this, "ignoreBOM", void 0),
+          (_(this, "encoding", "utf-8"),
+          _(this, "fatal", void 0),
+          _(this, "ignoreBOM", void 0),
           !/^utf-?8$/i.test(e.trim()))
         )
           throw RangeError(`Unsupported encoding: ${e}`);
@@ -241,12 +241,12 @@ function E(e, t, n, r) {
         : N(e, a, r ? r(n.value, a) : n.value));
   }
 }
-function D(...e) {
+function C(...e) {
   let t = {};
   for (let n of e) Object.assign(t, Object.getOwnPropertyDescriptors(n));
   return Object.defineProperties({}, t);
 }
-let C = "captureStackTrace" in Error ? Error.captureStackTrace : (...e) => {};
+let D = "captureStackTrace" in Error ? Error.captureStackTrace : (...e) => {};
 function Z(e) {
   return "object" == typeof e && null !== e && !Array.isArray(e);
 }
@@ -356,7 +356,7 @@ function G(e, t, n, r = "partial") {
     ),
     L(
       t,
-      D(t._zod.def, {
+      C(t._zod.def, {
         shape: o,
         checks: [],
       }),
@@ -631,10 +631,10 @@ class ey extends Error {
 }
 (h = globalThis).__zod_globalConfig ?? (h.__zod_globalConfig = {});
 let eg = globalThis.__zod_globalConfig;
-function eb(e) {
+function e_(e) {
   return (e && Object.assign(eg, e), eg);
 }
-let e_ = {
+let eb = {
     get: function () {
       let e = this._zod;
       return (e.message ?? (e.message = JSON.stringify(e.def, P, 2)), e.message);
@@ -655,7 +655,7 @@ let e_ = {
       (ek.value = t),
       Object.defineProperty(e, "issues", ek),
       (ek.value = void 0),
-      Object.defineProperty(e, "message", e_);
+      Object.defineProperty(e, "message", eb);
     let n = Object.getPrototypeOf(e);
     ew.has(n) ||
       (ew.add(n),
@@ -840,7 +840,7 @@ class eE extends Error {
       });
   }
 }
-class eD extends Error {
+class eC extends Error {
   constructor(e, t, n) {
     super(`Failed to parse response with schema: ${ez(n)}`),
       ej(this, "context", void 0),
@@ -858,16 +858,16 @@ class eD extends Error {
       });
   }
 }
-class eC {
+class eD {
   static initializeAdapter(e) {
-    eC.adapter = e;
+    eD.adapter = e;
   }
   static initializeStorageAdapter(e) {
-    eC.storageAdapter = e;
+    eD.storageAdapter = e;
   }
   static getAdapter() {
-    if (!eC.adapter) throw Error("@rexnow/libs-fetch: fetch adapter has not been initialized");
-    return eC.adapter;
+    if (!eD.adapter) throw Error("@rexnow/libs-fetch: fetch adapter has not been initialized");
+    return eD.adapter;
   }
   setCookie(e) {
     this.cookie = O(this.cookie, e);
@@ -924,7 +924,7 @@ class eC {
       let l = "GET" === e,
         s = null != (i = l ? n : r) ? i : {},
         u = this.getCacheConfig(s),
-        c = null != (a = this.storageAdapter) ? a : eC.storageAdapter;
+        c = null != (a = this.storageAdapter) ? a : eD.storageAdapter;
       if ((null == u ? void 0 : u.cacheKey) && c) {
         let e = yield c.getJson(u.cacheKey);
         if (e)
@@ -943,7 +943,7 @@ class eC {
         h = eI(s, ["schema", "params"]),
         m = t;
       f && (m = `${t}?${(0, eP.A)(f)}`), console.debug("⬆️ fetch", m, null != d ? d : "", eN(h));
-      let v = null != (o = this.adapter) ? o : eC.getAdapter();
+      let v = null != (o = this.adapter) ? o : eD.getAdapter();
       return l ? v.get(m, h) : v.post(m, d, h);
     }).call(this);
   }
@@ -970,7 +970,7 @@ class eC {
           throw new eE(e.statusCode, n.successStatus, t, e);
         if (null == n ? void 0 : n.schema) {
           let r = n.schema.safeParse(e.data);
-          if (!r.success) throw new eD(t, e, r.error);
+          if (!r.success) throw new eC(t, e, r.error);
           e.data = r.data;
         }
         let a = e.headers["set-cookie"] || e.headers["Set-Cookie"];
@@ -984,7 +984,7 @@ class eC {
           this.setCookie(e);
         }
         let o = this.getCacheConfig(n),
-          l = null != (r = this.storageAdapter) ? r : eC.storageAdapter;
+          l = null != (r = this.storageAdapter) ? r : eD.storageAdapter;
         return (
           (null == o ? void 0 : o.cacheKey) &&
             l &&
@@ -1008,7 +1008,7 @@ function eZ(e) {
     return null;
   }
 }
-ej(eC, "adapter", void 0), ej(eC, "storageAdapter", void 0);
+ej(eD, "adapter", void 0), ej(eD, "storageAdapter", void 0);
 class eM extends Error {
   constructor() {
     super("Cannot parse a reference cycle that closes through a transform"), (this.name = "ZodCyclicError");
@@ -1512,10 +1512,10 @@ let tt = /^[\s\S]{0,}$/,
             });
       });
   }),
-  tb = em("$ZodCheckLowerCase", (e, t) => {
+  t_ = em("$ZodCheckLowerCase", (e, t) => {
     t.pattern ?? (t.pattern = ta), ty.init(e, t);
   }),
-  t_ = em("$ZodCheckUpperCase", (e, t) => {
+  tb = em("$ZodCheckUpperCase", (e, t) => {
     t.pattern ?? (t.pattern = to), ty.init(e, t);
   }),
   tk = em("$ZodCheckIncludes", (e, t) => {
@@ -1704,7 +1704,7 @@ let tP = {
   tx = (e, t) =>
     e.issues.length
       ? {
-          issues: e.issues.map((e) => en(e, t, eb())),
+          issues: e.issues.map((e) => en(e, t, e_())),
         }
       : {
           value: e.value,
@@ -1791,7 +1791,7 @@ let tT = em("$ZodString", (e, t) => {
   tE = em("$ZodEmail", (e, t) => {
     t.pattern ?? (t.pattern = e1), tI.init(e, t);
   });
-function tD(e) {
+function tC(e) {
   try {
     if ("u" > typeof URL && "function" == typeof URL.canParse) return URL.canParse(e);
     return (new URL(e), !0);
@@ -1799,9 +1799,9 @@ function tD(e) {
     return !1;
   }
 }
-let tC = /[\t\n\r]/g;
+let tD = /[\t\n\r]/g;
 function tZ(e) {
-  return e.replace(tC, "");
+  return e.replace(tD, "");
 }
 let tM = em("$ZodURL", (e, t) => {
     tI.init(e, t),
@@ -1823,7 +1823,7 @@ let tM = em("$ZodURL", (e, t) => {
                       return 2;
                     }
                   })(a, t)
-                : tD(a) || 2;
+                : tC(a) || 2;
           if (1 === o)
             return void n.issues.push({
               code: "invalid_format",
@@ -1942,7 +1942,7 @@ let tM = em("$ZodURL", (e, t) => {
   }),
   tX = /^[0-9a-fA-F:.]+$/;
 function tY(e) {
-  return !!tX.test(e) && tD(`http://[${e}]`);
+  return !!tX.test(e) && tC(`http://[${e}]`);
 }
 let tQ = em("$ZodIPv6", (e, t) => {
     t.pattern ?? (t.pattern = e3),
@@ -2464,7 +2464,7 @@ function nf(e, t, n, r) {
         code: "invalid_union",
         input: t.value,
         inst: n,
-        errors: e.map((e) => e.issues.map((e) => en(e, r, eb()))),
+        errors: e.map((e) => e.issues.map((e) => en(e, r, e_()))),
       }),
       t);
 }
@@ -2659,7 +2659,7 @@ let ny = em("$ZodRecord", (e, t) => {
                 r.issues.push({
                   code: "invalid_key",
                   origin: "record",
-                  issues: l.issues.map((e) => en(e, i, eb())),
+                  issues: l.issues.map((e) => en(e, i, e_())),
                   input: n,
                   path: [n],
                   inst: e,
@@ -2729,7 +2729,7 @@ let ny = em("$ZodRecord", (e, t) => {
                   : r.issues.push({
                       code: "invalid_key",
                       origin: "record",
-                      issues: n.issues.map((e) => en(e, i, eb())),
+                      issues: n.issues.map((e) => en(e, i, e_())),
                       input: u,
                       path: [u],
                       inst: e,
@@ -2789,7 +2789,7 @@ let ny = em("$ZodRecord", (e, t) => {
         );
       });
   }),
-  nb = em("$ZodTransform", (e, t) => {
+  n_ = em("$ZodTransform", (e, t) => {
     tS.init(e, t),
       (e._zod.optin = "optional"),
       eg.memoizer?.guard(e),
@@ -2801,7 +2801,7 @@ let ny = em("$ZodRecord", (e, t) => {
         return ((n.value = i), n);
       });
   });
-function n_(e, t) {
+function nb(e, t) {
   return ((e.value = t.issues.length ? void 0 : t.value), e);
 }
 let nk = em("$ZodOptional", (e, t) => {
@@ -2826,7 +2826,7 @@ let nk = em("$ZodOptional", (e, t) => {
             },
             n,
           );
-          return r instanceof Promise ? r.then((t) => n_(e, t)) : n_(e, r);
+          return r instanceof Promise ? r.then((t) => nb(e, t)) : nb(e, r);
         }
         return t.innerType._zod.run(e, n);
       });
@@ -2901,7 +2901,7 @@ function nj(e, t, n, r) {
           ...t,
           value: e.value,
           error: {
-            issues: t.issues.map((e) => en(e, r, eb())),
+            issues: t.issues.map((e) => en(e, r, e_())),
           },
           input: e.value,
         }))
@@ -2967,18 +2967,18 @@ let nN = em("$ZodReadonly", (e, t) => {
 function nE(e) {
   return (e.memo || (e.value = Object.freeze(e.value)), e);
 }
-let nD = em("$ZodCustom", (e, t) => {
+let nC = em("$ZodCustom", (e, t) => {
   tl.init(e, t),
     tS.init(e, t),
     (e._zod.parse = (e, t) => e),
     (e._zod.check = (n) => {
       let r = n.value,
         i = t.fn(r);
-      if (i instanceof Promise) return i.then((t) => nC(t, n, r, e));
-      nC(i, n, r, e);
+      if (i instanceof Promise) return i.then((t) => nD(t, n, r, e));
+      nD(i, n, r, e);
     });
 });
-function nC(e, t, n, r) {
+function nD(e, t, n, r) {
   if (!e) {
     let e = {
       code: "custom",
@@ -3647,8 +3647,8 @@ let ry = (e) => {
         );
       if (l instanceof Promise) throw new ev();
       if (l.issues.length) {
-        let n = new (a?.Err ?? e)(l.issues.map((e) => en(e, o, eb())));
-        throw (C(n, a?.callee ?? t), n);
+        let n = new (a?.Err ?? e)(l.issues.map((e) => en(e, o, e_())));
+        throw (D(n, a?.callee ?? t), n);
       }
       return l.value;
     };
@@ -3672,14 +3672,14 @@ let ry = (e) => {
           o,
         );
       if ((l instanceof Promise && (l = await l), l.issues.length)) {
-        let n = new (a?.Err ?? e)(l.issues.map((e) => en(e, o, eb())));
-        throw (C(n, a?.callee ?? t), n);
+        let n = new (a?.Err ?? e)(l.issues.map((e) => en(e, o, e_())));
+        throw (D(n, a?.callee ?? t), n);
       }
       return l.value;
     };
     return t;
   },
-  rb = (e) => (t, n, r) => {
+  r_ = (e) => (t, n, r) => {
     let i = r
         ? {
             ...r,
@@ -3697,18 +3697,18 @@ let ry = (e) => {
       );
     if (a instanceof Promise) throw new ev();
     return a.issues.length
-      ? r_(e, a.issues, i)
+      ? rb(e, a.issues, i)
       : {
           success: !0,
           data: a.value,
         };
   };
-function r_(e, t, n) {
+function rb(e, t, n) {
   let r;
   return {
     success: !1,
     get error() {
-      return (r || ((r = new e(t.map((e) => en(e, n, eb())))), (t = void 0), (n = void 0)), r);
+      return (r || ((r = new e(t.map((e) => en(e, n, e_())))), (t = void 0), (n = void 0)), r);
     },
     set error(e) {
       (r = e), (t = void 0), (n = void 0);
@@ -3734,7 +3734,7 @@ let rk = (e) => async (t, n, r) => {
     return (
       a instanceof Promise && (a = await a),
       a.issues.length
-        ? r_(e, a.issues, i)
+        ? rb(e, a.issues, i)
         : {
             success: !0,
             data: a.value,
@@ -3889,7 +3889,7 @@ let rP = em(
   ),
   rS = ry(rP),
   rx = rg(rP),
-  rj = rb(rP),
+  rj = r_(rP),
   rT = rk(rP),
   rI =
     ((n = ry(rP)),
@@ -3922,7 +3922,7 @@ let rP = em(
       return await o(e, t, i, rv(l, r));
     })),
   rE = ((s = rg(rP)), (u = async (e, t, n, r) => await s(e, t, n, rv(u, r)))),
-  rD = (e, t, n) => {
+  rC = (e, t, n) => {
     let r = n
       ? {
           ...n,
@@ -3931,9 +3931,9 @@ let rP = em(
       : {
           direction: "backward",
         };
-    return rb(rP)(e, t, r);
+    return r_(rP)(e, t, r);
   },
-  rC = (e, t, n) => rb(rP)(e, t, n),
+  rD = (e, t, n) => r_(rP)(e, t, n),
   rZ = async (e, t, n) => {
     let r = n
       ? {
@@ -3948,7 +3948,7 @@ let rP = em(
   rM = async (e, t, n) => rk(rP)(e, t, n);
 function rF() {
   eg.memoizer ||
-    eb({
+    e_({
       memoizer: eB,
     });
 }
@@ -3956,7 +3956,7 @@ let rR = em(
     "ZodType",
     (e, t) => (
       eg.localeError ||
-        eb({
+        e_({
           localeError: (() => {
             let e = {
                 string: {
@@ -4079,7 +4079,7 @@ let rR = em(
       check(...e) {
         let t = this.def;
         return this.clone(
-          D(t, {
+          C(t, {
             checks: [
               ...(t.checks ?? []),
               ...e.map((e) =>
@@ -4180,7 +4180,7 @@ let rR = em(
         var t;
         return (
           (t = this),
-          new iD({
+          new iC({
             type: "nonoptional",
             innerType: t,
             ...K(e),
@@ -4244,7 +4244,7 @@ let rR = em(
       catch(e) {
         return (function (e, t) {
           let n;
-          return new iC({
+          return new iD({
             type: "catch",
             innerType: e,
             catchValue: "function" == typeof t ? t : (((n = () => t)["~constantCatch"] = !0), n),
@@ -4411,10 +4411,10 @@ let rR = em(
         });
       },
       safeEncode(e, t) {
-        return rD(this, e, t);
+        return rC(this, e, t);
       },
       safeDecode(e, t) {
-        return rC(this, e, t);
+        return rD(this, e, t);
       },
       async safeEncodeAsync(e, t) {
         return rZ(this, e, t);
@@ -4548,7 +4548,7 @@ let rR = em(
         },
         lowercase(e) {
           return this.check(
-            new tb({
+            new t_({
               check: "string_format",
               format: "lowercase",
               ...K(e),
@@ -4557,7 +4557,7 @@ let rR = em(
         },
         uppercase(e) {
           return this.check(
-            new t_({
+            new tb({
               check: "string_format",
               format: "uppercase",
               ...K(e),
@@ -5250,28 +5250,28 @@ let iy = em(
     },
     catchall(e) {
       return this.clone(
-        D(this._zod.def, {
+        C(this._zod.def, {
           catchall: e,
         }),
       );
     },
     passthrough() {
       return this.clone(
-        D(this._zod.def, {
+        C(this._zod.def, {
           catchall: ip(),
         }),
       );
     },
     loose() {
       return this.clone(
-        D(this._zod.def, {
+        C(this._zod.def, {
           catchall: ip(),
         }),
       );
     },
     strict() {
       return this.clone(
-        D(this._zod.def, {
+        C(this._zod.def, {
           catchall: new ih({
             type: "never",
             ...K(void 0),
@@ -5281,7 +5281,7 @@ let iy = em(
     },
     strip() {
       return this.clone(
-        D(this._zod.def, {
+        C(this._zod.def, {
           catchall: void 0,
         }),
       );
@@ -5297,7 +5297,7 @@ let iy = em(
       }
       return L(
         this,
-        D(this._zod.def, {
+        C(this._zod.def, {
           shape: H(this, e),
         }),
       );
@@ -5306,7 +5306,7 @@ let iy = em(
       if (!F(e)) throw Error("Invalid input to safeExtend: expected a plain object");
       return L(
         this,
-        D(this._zod.def, {
+        C(this._zod.def, {
           shape: H(this, e),
         }),
       );
@@ -5322,7 +5322,7 @@ let iy = em(
         E(t, e, Reflect.ownKeys(I(e))),
         L(
           this,
-          D(this._zod.def, {
+          C(this._zod.def, {
             shape: t,
             get catchall() {
               return e._zod.def.catchall;
@@ -5342,7 +5342,7 @@ let iy = em(
           E(i, e, V(e, t)),
           L(
             e,
-            D(n, {
+            C(n, {
               shape: i,
               checks: [],
             }),
@@ -5365,7 +5365,7 @@ let iy = em(
           ),
           L(
             e,
-            D(n, {
+            C(n, {
               shape: a,
               checks: [],
             }),
@@ -5387,14 +5387,14 @@ let iy = em(
         E((r = {}), this, Reflect.ownKeys(I(this)), (e, t) =>
           n && !n.has(t)
             ? e
-            : new iD({
+            : new iC({
                 type: "nonoptional",
                 innerType: e,
               }),
         ),
         L(
           this,
-          D(this._zod.def, {
+          C(this._zod.def, {
             shape: r,
           }),
         )
@@ -5409,7 +5409,7 @@ function ig(e, t) {
     ...K(t),
   });
 }
-function ib(e, t) {
+function i_(e, t) {
   return new iy({
     type: "object",
     shape: e,
@@ -5417,7 +5417,7 @@ function ib(e, t) {
     ...K(t),
   });
 }
-let i_ = em("ZodUnion", (e, t) => {
+let ib = em("ZodUnion", (e, t) => {
   nh.init(e, t),
     rR.init(e, t),
     (e._zod.processJSONSchema = (t, n, r) => {
@@ -5434,7 +5434,7 @@ let i_ = em("ZodUnion", (e, t) => {
     (e.options = t.options);
 });
 function ik(e, t) {
-  return new i_({
+  return new ib({
     type: "union",
     options: e,
     ...K(t),
@@ -5634,7 +5634,7 @@ function iP(e, t) {
 }
 let iS = em("ZodTransform", (e, t) => {
     rF(),
-      nb.init(e, t),
+      n_.init(e, t),
       rR.init(e, t),
       (e._zod.processJSONSchema = (t, n, r) => {
         nG(e, t, n, r, "Transforms cannot be represented in JSON Schema");
@@ -5720,7 +5720,7 @@ let iN = em("ZodDefault", (e, t) => {
         })(e, t, n, r)),
       (e.unwrap = () => e._zod.def.innerType);
   }),
-  iD = em("ZodNonOptional", (e, t) => {
+  iC = em("ZodNonOptional", (e, t) => {
     nS.init(e, t),
       rR.init(e, t),
       (e._zod.processJSONSchema = (t, n, r) => {
@@ -5729,7 +5729,7 @@ let iN = em("ZodDefault", (e, t) => {
       }),
       (e.unwrap = () => e._zod.def.innerType);
   }),
-  iC = em("ZodCatch", (e, t) => {
+  iD = em("ZodCatch", (e, t) => {
     nT.init(e, t),
       rR.init(e, t),
       (e._zod.processJSONSchema = (t, n, r) =>
@@ -5777,7 +5777,7 @@ let iF = em("ZodReadonly", (e, t) => {
       (e.unwrap = () => e._zod.def.innerType);
   }),
   iR = em("ZodCustom", (e, t) => {
-    nD.init(e, t),
+    nC.init(e, t),
       rR.init(e, t),
       (e._zod.processJSONSchema = (t, n, r) => {
         nG(e, t, n, r, "Custom types cannot be represented in JSON Schema");
@@ -5878,8 +5878,8 @@ let iL = ig({
   get: Widget.http.get.bind(Widget.http),
   post: Widget.http.post.bind(Widget.http),
 }),
-  eC.initializeAdapter(f),
-  eC.initializeStorageAdapter(iK);
+  eD.initializeAdapter(f),
+  eD.initializeStorageAdapter(iK);
 class iB {
   debug(e, ...t) {
     console.debug(`[${this.name}] ${e}`, ...t);
@@ -5977,7 +5977,7 @@ function iG(e) {
   }
   return e;
 }
-eb({
+e_({
   localeError:
     ((c = {
       string: {
@@ -6235,13 +6235,13 @@ function i5(e, t) {
       }),
       g = i3.safeParse(y);
     if (!g.success) return [];
-    let b = [];
+    let _ = [];
     for (let t of g.data.results) {
       let n = null == (s = null != (o = t.title) ? o : t.name) ? void 0 : s.trim();
       if (!n || !(t.poster_path || t.backdrop_path)) continue;
       let r = ae(t.vote_average),
         i = null == (u = null != (l = t.release_date) ? l : t.first_air_date) ? void 0 : u.trim();
-      b.push(
+      _.push(
         iG(
           {
             id: t.id,
@@ -6278,10 +6278,10 @@ function i5(e, t) {
       );
     }
     return (
-      iK.setJson(h, b, {
+      iK.setJson(h, _, {
         ttl: 86400000,
       }),
-      b
+      _
     );
   }).apply(this, arguments);
 }
@@ -6721,7 +6721,7 @@ function as(e) {
   let t = Number(null != e ? e : 1);
   return !Number.isSafeInteger(t) || t < 1 ? 1 : t;
 }
-let au = ib({
+let au = i_({
     season_id: ik([io(), rL()]).transform((e) => String(e)),
     title: rL().optional().default(""),
     cover: rL().optional().default(""),
@@ -6730,26 +6730,26 @@ let au = ib({
     badge: rL().optional().default(""),
     rating: rL().optional().default(""),
     rank: io().optional(),
-    icon_font: ib({
+    icon_font: i_({
       text: rL().optional(),
     }).optional(),
-    stat: ib({
+    stat: i_({
       view: io().optional(),
       follow: io().optional(),
     }).optional(),
-    new_ep: ib({
+    new_ep: i_({
       cover: rL().optional(),
       index_show: rL().optional(),
     }).optional(),
   }),
-  ac = ib({
+  ac = i_({
     code: io().optional(),
     message: rL().optional(),
-    data: ib({
+    data: i_({
       list: iv(au).optional().default([]),
     }).optional(),
   }),
-  ad = ib({
+  ad = i_({
     season_id: ik([io(), rL()]).transform((e) => String(e)),
     title: rL().optional().default(""),
     subTitle: rL().optional().default(""),
@@ -6760,14 +6760,14 @@ let au = ib({
     score: ik([rL(), io()])
       .optional()
       .transform((e) => (null == e ? "" : String(e))),
-    first_ep: ib({
+    first_ep: i_({
       cover: rL().optional(),
     }).optional(),
   }),
-  ap = ib({
+  ap = i_({
     code: io().optional(),
     message: rL().optional(),
-    data: ib({
+    data: i_({
       has_next: io().optional(),
       num: io().optional(),
       size: io().optional(),
@@ -6856,7 +6856,7 @@ let ag = {
     "User-Agent":
       "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
   },
-  ab = [
+  a_ = [
     {
       key: "bangumi",
       title: "番剧",
@@ -6895,12 +6895,12 @@ let ag = {
       mediaType: "tv",
     },
   ],
-  a_ = ab[0],
-  ak = new Map(ab.map((e) => [e.key, e]));
+  ab = a_[0],
+  ak = new Map(a_.map((e) => [e.key, e]));
 function aw(e) {
   var t;
   let n = String(null != e ? e : "").trim();
-  return null != (t = ak.get(n)) ? t : a_;
+  return null != (t = ak.get(n)) ? t : ab;
 }
 let aO = {
   bangumi: [
@@ -7367,7 +7367,7 @@ class ax {
     am(
       this,
       "fetch",
-      new eC({
+      new eD({
         headers: ag,
       }),
     );
@@ -7383,7 +7383,30 @@ function aj(e, t, n, r, i, a, o) {
   }
   l.done ? t(s) : Promise.resolve(s).then(r, i);
 }
-function aT(e, t, n, r, i, a, o) {
+function aT(e, t) {
+  var n;
+  return ((n = function* () {
+    var n;
+    let r = aw(e.channel),
+      i = new ax();
+    return aa(yield i.fetchChart(r.key, null != (n = e.chart) ? n : "", e.page), t);
+  }),
+  function () {
+    var e = this,
+      t = arguments;
+    return new Promise(function (r, i) {
+      var a = n.apply(e, t);
+      function o(e) {
+        aj(a, r, i, o, l, "next", e);
+      }
+      function l(e) {
+        aj(a, r, i, o, l, "throw", e);
+      }
+      o(void 0);
+    });
+  })();
+}
+function aI(e, t, n, r, i, a, o) {
   try {
     var l = e[a](o),
       s = l.value;
@@ -7393,23 +7416,23 @@ function aT(e, t, n, r, i, a, o) {
   }
   l.done ? t(s) : Promise.resolve(s).then(r, i);
 }
-function aI(e) {
+function aA(e) {
   return function () {
     var t = this,
       n = arguments;
     return new Promise(function (r, i) {
       var a = e.apply(t, n);
       function o(e) {
-        aT(a, r, i, o, l, "next", e);
+        aI(a, r, i, o, l, "next", e);
       }
       function l(e) {
-        aT(a, r, i, o, l, "throw", e);
+        aI(a, r, i, o, l, "throw", e);
       }
       o(void 0);
     });
   };
 }
-function aA(e, t, n) {
+function aN(e, t, n) {
   return (
     t in e
       ? Object.defineProperty(e, t, {
@@ -7422,7 +7445,7 @@ function aA(e, t, n) {
     e
   );
 }
-function aN(e) {
+function aE(e) {
   for (var t = 1; t < arguments.length; t++) {
     var n = null != arguments[t] ? arguments[t] : {},
       r = Object.keys(n);
@@ -7433,16 +7456,16 @@ function aN(e) {
         }),
       )),
       r.forEach(function (t) {
-        aA(e, t, n[t]);
+        aN(e, t, n[t]);
       });
   }
   return e;
 }
-ab.map((e) => ({
+a_.map((e) => ({
   title: e.title,
   value: e.key,
 }));
-let aE = {
+let aC = {
     Accept: "application/json, text/plain, */*",
     "Accept-Language": "zh-CN,zh;q=0.9",
     Referer: "https://movie.douban.com/",
@@ -7546,8 +7569,8 @@ let aE = {
       title: "纪录片",
     },
   ],
-  aC = new Map(aD.map((e) => [`${e.type}:${e.tag}`, e])),
-  aZ = ig({
+  aZ = new Map(aD.map((e) => [`${e.type}:${e.tag}`, e])),
+  aM = ig({
     subjects: iv(
       ig({
         id: rL(),
@@ -7559,9 +7582,9 @@ let aE = {
       }),
     ).default([]),
   });
-class aM {
+class aF {
   fetchTagChart(e, t, n) {
-    return aI(function* () {
+    return aA(function* () {
       var r, i;
       return (
         null !=
@@ -7579,7 +7602,7 @@ class aM {
               },
             },
             {
-              schema: aZ,
+              schema: aM,
               successStatus: [200],
               cache: {
                 cacheKey: `charts:douban:tag:${e}:${t}:${n}`,
@@ -7599,7 +7622,7 @@ class aM {
             if (!r || !i) return null;
             let a = Number(e.rate),
               o = e.episodes_info.trim();
-            return aN(
+            return aE(
               {
                 id: r,
                 type: "douban",
@@ -7633,14 +7656,14 @@ class aM {
     }).call(this);
   }
   fetchTop250(e) {
-    return aI(function* () {
+    return aA(function* () {
       if (e < 1 || e > 10) return [];
       let t = (e - 1) * 25,
         n = `charts:douban:top250:${e}`,
         r = yield iK.getJson(n);
       if (r) return r;
       let i = yield Widget.http.get(`https://movie.douban.com/top250?start=${t}`, {
-          headers: aE,
+          headers: aC,
         }),
         a = "string" == typeof i.data ? i.data : "",
         o = Widget.html.load(a),
@@ -7656,16 +7679,16 @@ class aM {
           let v = null != (a = null == (c = p.find("img").attr("src")) ? void 0 : c.trim()) ? a : "",
             y = Number(p.find(".rating_num").text().trim()),
             g = p.find(".bd p").first().text(),
-            b = null != (s = null == (d = /(\d{4})/.exec(g)) ? void 0 : d[1]) ? s : "",
-            _ = p.find(".inq").text().trim();
+            _ = null != (s = null == (d = /(\d{4})/.exec(g)) ? void 0 : d[1]) ? s : "",
+            b = p.find(".inq").text().trim();
           l.push(
-            aN(
+            aE(
               {
                 id: h,
                 type: "douban",
                 mediaType: "movie",
                 title: m,
-                subtitle: `No.${t + e + 1}${b ? ` · ${b}` : ""}`,
+                subtitle: `No.${t + e + 1}${_ ? ` · ${_}` : ""}`,
               },
               v
                 ? {
@@ -7678,9 +7701,9 @@ class aM {
                     rating: y,
                   }
                 : {},
-              _
+              b
                 ? {
-                    description: _,
+                    description: b,
                   }
                 : {},
             ),
@@ -7694,16 +7717,16 @@ class aM {
     })();
   }
   constructor() {
-    aA(
+    aN(
       this,
       "fetch",
-      new eC({
-        headers: aE,
+      new eD({
+        headers: aC,
       }),
     );
   }
 }
-function aF(e, t, n, r, i, a, o) {
+function aR(e, t, n, r, i, a, o) {
   try {
     var l = e[a](o),
       s = l.value;
@@ -7713,70 +7736,27 @@ function aF(e, t, n, r, i, a, o) {
   }
   l.done ? t(s) : Promise.resolve(s).then(r, i);
 }
-function aR(e) {
+function aU(e) {
   return function () {
     var t = this,
       n = arguments;
     return new Promise(function (r, i) {
       var a = e.apply(t, n);
       function o(e) {
-        aF(a, r, i, o, l, "next", e);
+        aR(a, r, i, o, l, "next", e);
       }
       function l(e) {
-        aF(a, r, i, o, l, "throw", e);
+        aR(a, r, i, o, l, "throw", e);
       }
       o(void 0);
     });
   };
 }
-function aU(e) {
-  for (var t = 1; t < arguments.length; t++) {
-    var n = null != arguments[t] ? arguments[t] : {},
-      r = Object.keys(n);
-    "function" == typeof Object.getOwnPropertySymbols &&
-      (r = r.concat(
-        Object.getOwnPropertySymbols(n).filter(function (e) {
-          return Object.getOwnPropertyDescriptor(n, e).enumerable;
-        }),
-      )),
-      r.forEach(function (t) {
-        var r;
-        (r = n[t]),
-          t in e
-            ? Object.defineProperty(e, t, {
-                value: r,
-                enumerable: !0,
-                configurable: !0,
-                writable: !0,
-              })
-            : (e[t] = r);
-      });
-  }
-  return e;
-}
-function aJ(e, t) {
-  return (
-    (t = null != t ? t : {}),
-    Object.getOwnPropertyDescriptors
-      ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t))
-      : (function (e) {
-          var t = Object.keys(e);
-          if (Object.getOwnPropertySymbols) {
-            var n = Object.getOwnPropertySymbols(e);
-            t.push.apply(t, n);
-          }
-          return t;
-        })(Object(t)).forEach(function (n) {
-          Object.defineProperty(e, n, Object.getOwnPropertyDescriptor(t, n));
-        }),
-    e
-  );
-}
-let aL = aD.map((e) => ({
+let aJ = aD.map((e) => ({
     title: e.title,
     value: `${e.type}:${e.tag}`,
   })),
-  aK = ig({
+  aL = ig({
     title: rL().optional().default(""),
     img: rL().optional().default(""),
     imageCover: rL().optional().default(""),
@@ -7791,14 +7771,14 @@ let aL = aD.map((e) => ({
     order: iW().optional(),
     channelId: iW().optional(),
   }),
-  aB = ig({
+  aK = ig({
     code: iq().optional(),
     data: ig({
       items: iv(
         ig({
           name: rL().optional(),
           subCardTitle: rL().optional(),
-          contents: iv(aK).optional().default([]),
+          contents: iv(aL).optional().default([]),
         }),
       )
         .optional()
@@ -7810,7 +7790,7 @@ let aL = aD.map((e) => ({
       ? t
       : [];
   });
-function aq(e, t, n, r, i, a, o) {
+function aB(e, t, n, r, i, a, o) {
   try {
     var l = e[a](o),
       s = l.value;
@@ -7820,7 +7800,7 @@ function aq(e, t, n, r, i, a, o) {
   }
   l.done ? t(s) : Promise.resolve(s).then(r, i);
 }
-function aW(e, t, n) {
+function aq(e, t, n) {
   return (
     t in e
       ? Object.defineProperty(e, t, {
@@ -7833,7 +7813,7 @@ function aW(e, t, n) {
     e
   );
 }
-function aV(e) {
+function aW(e) {
   for (var t = 1; t < arguments.length; t++) {
     var n = null != arguments[t] ? arguments[t] : {},
       r = Object.keys(n);
@@ -7844,13 +7824,13 @@ function aV(e) {
         }),
       )),
       r.forEach(function (t) {
-        aW(e, t, n[t]);
+        aq(e, t, n[t]);
       });
   }
   return e;
 }
-let aH = "17.121.27187",
-  aG = {
+let aV = "17.121.27187",
+  aH = {
     Accept: "application/json, text/plain, */*",
     "Accept-Language": "zh-CN,zh;q=0.9",
     Origin: "https://www.iqiyi.com",
@@ -7858,7 +7838,7 @@ let aH = "17.121.27187",
     "User-Agent":
       "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
   },
-  aX = [
+  aG = [
     {
       key: "all",
       title: "全站",
@@ -7902,14 +7882,14 @@ let aH = "17.121.27187",
       mediaType: "tv",
     },
   ],
-  aY = aX[1],
-  aQ = new Map(aX.map((e) => [e.key, e]));
-function a0(e) {
+  aX = aG[1],
+  aY = new Map(aG.map((e) => [e.key, e]));
+function aQ(e) {
   var t;
   let n = String(null != e ? e : "").trim();
-  return null != (t = aQ.get(n)) ? t : aY;
+  return null != (t = aY.get(n)) ? t : aX;
 }
-let a1 = {
+let a0 = {
   all: [
     {
       title: "热播榜",
@@ -8305,27 +8285,27 @@ let a1 = {
     },
   ],
 };
-function a2(e) {
+function a1(e) {
   let t = null == e ? void 0 : e.trim();
   if (t) return t.startsWith("//") ? `https:${t}` : t.startsWith("http://") ? `https://${t.slice(7)}` : t;
 }
-class a3 {
+class a2 {
   fetchChart(e, t, n) {
     var r;
     return ((r = function* () {
       var r, i, a;
       let o,
         l,
-        s = a0(e),
+        s = aQ(e),
         u = ((i = s.key),
-        (o = a1[i]),
+        (o = a0[i]),
         (l = String(null != t ? t : "").trim()),
         null != (a = o.find((e) => e.value === l)) ? a : o[0]).value,
         c =
           null !=
           (r = (yield this.fetch.get("https://mesh.if.iqiyi.com/portal/pcw/rankList/comSecRankList", {
             params: {
-              v: aH,
+              v: aV,
               refresh: "0",
               server: "false",
               page_st: u,
@@ -8334,12 +8314,12 @@ class a3 {
               channelId: s.channelId,
               date: "",
               pg_num: String(n),
-              version: aH,
+              version: aV,
             },
             headers: {
               Referer: `https://www.iqiyi.com/ranks1/${s.channelId}/${u}`,
             },
-            schema: aB,
+            schema: aK,
             successStatus: [200],
             cache: {
               cacheKey: `charts:iqiyi:rank:${s.channelId}:${u}:${n}`,
@@ -8401,7 +8381,7 @@ class a3 {
                         .slice(0, 3)
                         .join(" / ")
                     : void 0;
-                return aV(
+                return aW(
                   {},
                   t
                     ? {
@@ -8417,10 +8397,10 @@ class a3 {
               })(e.tags),
               h = (e.promptDesc || e.badgeIndex || e.recIndex).trim() || void 0,
               m = e.desc.trim() || void 0,
-              v = a2(e.img),
-              y = a2(e.imageCover);
-            return aV(
-              ((a = aV(
+              v = a1(e.img),
+              y = a1(e.imageCover);
+            return aW(
+              ((a = aW(
                 {
                   platform: "iqiyi",
                   nativeId: l,
@@ -8496,26 +8476,26 @@ class a3 {
       return new Promise(function (n, i) {
         var a = r.apply(e, t);
         function o(e) {
-          aq(a, n, i, o, l, "next", e);
+          aB(a, n, i, o, l, "next", e);
         }
         function l(e) {
-          aq(a, n, i, o, l, "throw", e);
+          aB(a, n, i, o, l, "throw", e);
         }
         o(void 0);
       });
     }).call(this);
   }
   constructor() {
-    aW(
+    aq(
       this,
       "fetch",
-      new eC({
-        headers: aG,
+      new eD({
+        headers: aH,
       }),
     );
   }
 }
-function a4(e, t, n, r, i, a, o) {
+function a3(e, t, n, r, i, a, o) {
   try {
     var l = e[a](o),
       s = l.value;
@@ -8525,11 +8505,34 @@ function a4(e, t, n, r, i, a, o) {
   }
   l.done ? t(s) : Promise.resolve(s).then(r, i);
 }
-aX.map((e) => ({
+function a4(e, t) {
+  var n;
+  return ((n = function* () {
+    var n;
+    let r = aQ(e.channel),
+      i = new a2();
+    return aa(yield i.fetchChart(r.key, null != (n = e.chart) ? n : "", e.page), t);
+  }),
+  function () {
+    var e = this,
+      t = arguments;
+    return new Promise(function (r, i) {
+      var a = n.apply(e, t);
+      function o(e) {
+        a3(a, r, i, o, l, "next", e);
+      }
+      function l(e) {
+        a3(a, r, i, o, l, "throw", e);
+      }
+      o(void 0);
+    });
+  })();
+}
+aG.map((e) => ({
   title: e.title,
   value: e.key,
 }));
-let a5 = ib({
+let a5 = i_({
     clipId: ik([rL(), io()]).transform((e) => String(e)),
     title: rL().optional().default(""),
     subtitle: rL().optional().default(""),
@@ -8542,20 +8545,20 @@ let a5 = ib({
       .optional()
       .transform((e) => (null == e ? "" : String(e))),
     kind: iv(rL()).optional().default([]),
-    rightCorner: ib({
+    rightCorner: i_({
       text: rL().optional(),
     }).optional(),
   }),
-  a9 = ib({
+  a9 = i_({
     code: io().optional(),
     msg: rL().optional(),
-    data: ib({
+    data: i_({
       hasMore: ic().optional(),
       totalHits: io().optional(),
       hitDocs: iv(a5).optional().default([]),
     }).optional(),
   }),
-  a6 = ib({
+  a6 = i_({
     jumpId: ik([rL(), io()])
       .optional()
       .transform((e) => (null == e ? "" : String(e))),
@@ -8568,17 +8571,17 @@ let a5 = ib({
     imageNew: rL().optional().default(""),
     videoUrl: rL().optional().default(""),
   }),
-  a8 = ib({
-    data: ib({
+  a8 = i_({
+    data: i_({
       title: rL().optional(),
       items: iv(a6).optional().default([]),
     }).optional(),
   }),
-  a7 = ib({
+  a7 = i_({
     moduleTitle: rL().optional().default(""),
     DSLList: iv(a8).optional().default([]),
   }),
-  oe = ib({
+  oe = i_({
     code: io().optional(),
     msg: rL().optional(),
     data: iv(a7).optional().default([]),
@@ -9214,7 +9217,7 @@ class oh {
     or(
       this,
       "fetch",
-      new eC({
+      new eD({
         headers: oo,
       }),
     );
@@ -9260,7 +9263,7 @@ let oy = ig({
     rank_page_size: rL().optional(),
     is_recommend_type: rL().optional(),
   }).passthrough(),
-  ob = ig({
+  o_ = ig({
     cid: rL().optional(),
     item_id: rL().optional(),
     title: rL().optional(),
@@ -9280,7 +9283,7 @@ let oy = ig({
     main_genre: rL().optional(),
     topic_label: rL().optional(),
   }).passthrough(),
-  o_ = ig({
+  ob = ig({
     id: rL().optional(),
     type: rL().optional(),
     params: i$(rL(), rL()).optional().default({}),
@@ -9292,7 +9295,7 @@ let oy = ig({
           ig({
             params: ip().transform((e) => {
               var t;
-              return null != (t = ob.safeParse(e).data) ? t : null;
+              return null != (t = o_.safeParse(e).data) ? t : null;
             }),
           }).transform((e) => e.params),
         )
@@ -9305,7 +9308,7 @@ let oy = ig({
   ok = ig({
     ret: io().optional(),
     data: ig({
-      CardList: iv(o_).optional().default([]),
+      CardList: iv(ob).optional().default([]),
     }).optional(),
   }).transform((e) => {
     var t, n, r;
@@ -9332,7 +9335,7 @@ let oy = ig({
   ow = ig({
     ret: io().optional(),
     data: ig({
-      card: o_.optional(),
+      card: ob.optional(),
     }).optional(),
   }).transform((e) => {
     var t, n, r, i, a, o, l, s;
@@ -9517,11 +9520,11 @@ let oT =
     },
   ],
   oE = oN[1],
-  oD = new Map(oN.map((e) => [e.key, e]));
-function oC(e) {
+  oC = new Map(oN.map((e) => [e.key, e]));
+function oD(e) {
   var t;
   let n = String(null != e ? e : "").trim();
-  return null != (t = oD.get(n)) ? t : oE;
+  return null != (t = oC.get(n)) ? t : oE;
 }
 let oZ = {
   all: [
@@ -10075,7 +10078,7 @@ class oJ {
       var r, i;
       let a,
         o,
-        l = oC(e),
+        l = oD(e),
         s =
           ((r = l.key),
           (a = oZ[r]),
@@ -10102,7 +10105,7 @@ class oJ {
       oS(
         this,
         "fetch",
-        new eC({
+        new eD({
           headers: oI,
         }),
       );
@@ -10118,59 +10121,82 @@ function oL(e, t, n, r, i, a, o) {
   }
   l.done ? t(s) : Promise.resolve(s).then(r, i);
 }
+function oK(e, t) {
+  var n;
+  return ((n = function* () {
+    var n;
+    let r = oD(e.channel),
+      i = new oJ();
+    return aa(yield i.fetchChart(r.key, null != (n = e.chart) ? n : "", e.page), t);
+  }),
+  function () {
+    var e = this,
+      t = arguments;
+    return new Promise(function (r, i) {
+      var a = n.apply(e, t);
+      function o(e) {
+        oL(a, r, i, o, l, "next", e);
+      }
+      function l(e) {
+        oL(a, r, i, o, l, "throw", e);
+      }
+      o(void 0);
+    });
+  })();
+}
 oN.map((e) => ({
   title: e.title,
   value: e.key,
 }));
-let oK = [
+let oB = [
     7, 12, 17, 22, 7, 12, 17, 22, 7, 12, 17, 22, 7, 12, 17, 22, 5, 9, 14, 20, 5, 9, 14, 20, 5, 9, 14, 20, 5, 9, 14, 20,
     4, 11, 16, 23, 4, 11, 16, 23, 4, 11, 16, 23, 4, 11, 16, 23, 6, 10, 15, 21, 6, 10, 15, 21, 6, 10, 15, 21, 6, 10, 15,
     21,
   ],
-  oB = Array.from(
+  oq = Array.from(
     {
       length: 64,
     },
     (e, t) => Math.floor(0x100000000 * Math.abs(Math.sin(t + 1))) >>> 0,
   );
-function oq(e) {
+function oW(e) {
   let t = "";
   for (let n = 0; n < 4; n += 1) t += ((e >>> (8 * n)) & 0xff).toString(16).padStart(2, "0");
   return t;
 }
-let oW = ib({
+let oV = i_({
     uiType: io().optional(),
-    text: ib({
+    text: i_({
       title: rL().optional(),
     }).optional(),
   }),
-  oV = ib({
+  oH = i_({
     title: rL().optional().default(""),
     subtitle: rL().optional().default(""),
     desc: rL().optional().default(""),
     summary: rL().optional().default(""),
     img: rL().optional().default(""),
     hImg: rL().optional().default(""),
-    tags: iv(oW).optional().default([]),
-    trackShow: ib({
+    tags: iv(oV).optional().default([]),
+    trackShow: i_({
       id: rL().optional(),
     }).optional(),
-    action: ib({
+    action: i_({
       type: rL().optional(),
       value: rL().optional(),
     }).optional(),
-    topLeftMark: ib({
-      text: ib({
+    topLeftMark: i_({
+      text: i_({
         title: rL().optional(),
       }).optional(),
     }).optional(),
   }),
-  oH = ib({
+  oG = i_({
     id: ik([io(), rL()]).optional(),
     level: io().optional(),
-    data: oV.optional(),
+    data: oH.optional(),
   }),
-  oG = ib({
+  oX = i_({
     subIndex: io().optional(),
     level: io().optional(),
     index: io().optional(),
@@ -10182,30 +10208,30 @@ let oW = ib({
     spmC: rL().optional(),
     pageName: rL().optional(),
   }),
-  oX = ib({
+  oY = i_({
     more: ic().optional(),
     typeName: rL().optional(),
-    data: ib({
-      session: oG.optional(),
+    data: i_({
+      session: oX.optional(),
     }).optional(),
-    nodes: iv(oH).optional().default([]),
+    nodes: iv(oG).optional().default([]),
   }),
-  oY = ib({
+  oQ = i_({
     more: ic().optional(),
-    data: ib({
-      session: oG.optional(),
+    data: i_({
+      session: oX.optional(),
     }).optional(),
     nodes: iv(ip()).optional().default([]),
   }),
-  oQ = ib({
+  o0 = i_({
     ret: iv(rL()).optional().default([]),
-    data: ib({
-      2019041100: ib({
-        data: oY.optional(),
+    data: i_({
+      2019041100: i_({
+        data: oQ.optional(),
       }).optional(),
     }).optional(),
   });
-function o0(e, t, n, r, i, a, o) {
+function o1(e, t, n, r, i, a, o) {
   try {
     var l = e[a](o),
       s = l.value;
@@ -10215,23 +10241,23 @@ function o0(e, t, n, r, i, a, o) {
   }
   l.done ? t(s) : Promise.resolve(s).then(r, i);
 }
-function o1(e) {
+function o2(e) {
   return function () {
     var t = this,
       n = arguments;
     return new Promise(function (r, i) {
       var a = e.apply(t, n);
       function o(e) {
-        o0(a, r, i, o, l, "next", e);
+        o1(a, r, i, o, l, "next", e);
       }
       function l(e) {
-        o0(a, r, i, o, l, "throw", e);
+        o1(a, r, i, o, l, "throw", e);
       }
       o(void 0);
     });
   };
 }
-function o2(e, t, n) {
+function o3(e, t, n) {
   return (
     t in e
       ? Object.defineProperty(e, t, {
@@ -10244,7 +10270,7 @@ function o2(e, t, n) {
     e
   );
 }
-function o3(e) {
+function o4(e) {
   for (var t = 1; t < arguments.length; t++) {
     var n = null != arguments[t] ? arguments[t] : {},
       r = Object.keys(n);
@@ -10255,14 +10281,14 @@ function o3(e) {
         }),
       )),
       r.forEach(function (t) {
-        o2(e, t, n[t]);
+        o3(e, t, n[t]);
       });
   }
   return e;
 }
-let o4 = "24679788",
-  o5 = "charts:youku:mtop-cookie:v1",
-  o9 = {
+let o5 = "24679788",
+  o9 = "charts:youku:mtop-cookie:v1",
+  o6 = {
     Accept: "application/json",
     "Accept-Language": "zh-CN,zh;q=0.9",
     Origin: "https://www.youku.com",
@@ -10270,15 +10296,15 @@ let o4 = "24679788",
     "User-Agent":
       "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
   },
-  o6 = JSON.stringify({
+  o8 = JSON.stringify({
     device: "pcweb",
     os: "pcweb",
     ver: "1.0.0.0",
     guid: "1590141704165YXe",
     appPackageKey: "com.youku.pcweb",
-    appkey: o4,
+    appkey: o5,
   }),
-  o8 = [
+  o7 = [
     {
       key: "all",
       title: "全站",
@@ -10315,14 +10341,14 @@ let o4 = "24679788",
       mediaType: "tv",
     },
   ],
-  o7 = o8[1],
-  le = new Map(o8.map((e) => [e.key, e]));
-function lt(e) {
+  le = o7[1],
+  lt = new Map(o7.map((e) => [e.key, e]));
+function ln(e) {
   var t;
   let n = String(null != e ? e : "").trim();
-  return null != (t = le.get(n)) ? t : o7;
+  return null != (t = lt.get(n)) ? t : le;
 }
-let ln = {
+let lr = {
   all: [
     {
       title: "热度榜",
@@ -10494,18 +10520,18 @@ let ln = {
     },
   ],
 };
-function lr(e) {
+function li(e) {
   let t = null == e ? void 0 : e.trim();
   if (t) return t.startsWith("//") ? `https:${t}` : t.startsWith("http://") ? `https://${t.slice(7)}` : t;
 }
-class li {
+class la {
   loadCachedCookie() {
-    return o1(function* () {
+    return o2(function* () {
       if (this.fetch.getCookie("_m_h5_tk")) return;
-      let e = yield iK.getJson(o5);
+      let e = yield iK.getJson(o9);
       (null == e ? void 0 : e._m_h5_tk) &&
         this.fetch.setCookie(
-          o3(
+          o4(
             {
               _m_h5_tk: e._m_h5_tk,
             },
@@ -10519,7 +10545,7 @@ class li {
     }).call(this);
   }
   persistCurrentCookie(e) {
-    return o1(function* () {
+    return o2(function* () {
       let t = (function (e) {
         if (!e) return null;
         let t = e["set-cookie"] || e["Set-Cookie"] || "";
@@ -10527,7 +10553,7 @@ class li {
         let n = /(?:^|[,\s;])_m_h5_tk=([^;\s,]+)/.exec(t);
         if (!(null == n ? void 0 : n[1])) return null;
         let r = /(?:^|[,\s;])_m_h5_tk_enc=([^;\s,]+)/.exec(t);
-        return o3(
+        return o4(
           {
             _m_h5_tk: n[1],
           },
@@ -10540,7 +10566,7 @@ class li {
       })(e);
       t &&
         this.fetch.setCookie(
-          o3(
+          o4(
             {
               _m_h5_tk: t._m_h5_tk,
             },
@@ -10556,8 +10582,8 @@ class li {
       let r = this.fetch.getCookie("_m_h5_tk_enc");
       return (
         yield iK.setJson(
-          o5,
-          o3(
+          o9,
+          o4(
             {
               _m_h5_tk: n,
             },
@@ -10576,11 +10602,11 @@ class li {
     }).call(this);
   }
   executeGateway(e) {
-    return o1(function* () {
+    return o2(function* () {
       var t;
       yield this.loadCachedCookie();
       let n = () =>
-          o1(function* () {
+          o2(function* () {
             var t, n, r, i, a;
             let o = String(Date.now()),
               l =
@@ -10617,19 +10643,19 @@ class li {
                           : e < 48
                             ? ((a = n ^ r ^ i), (o = (3 * e + 5) % 16))
                             : ((a = r ^ (n | ~i)), (o = (7 * e) % 16));
-                      let l = (t + a + oB[e] + c[o]) >>> 0,
-                        s = oK[e],
+                      let l = (t + a + oq[e] + c[o]) >>> 0,
+                        s = oB[e],
                         u = ((l << s) | (l >>> (32 - s))) >>> 0;
                       (t = i), (i = r), (r = n), (n = (n + u) >>> 0);
                     }
                     (o = (o + t) >>> 0), (l = (l + n) >>> 0), (s = (s + r) >>> 0), (u = (u + i) >>> 0);
                   }
-                  return `${oq(o)}${oq(l)}${oq(s)}${oq(u)}`;
-                })(`${a}&${o}&${o4}&${e}`)),
+                  return `${oW(o)}${oW(l)}${oW(s)}${oW(u)}`;
+                })(`${a}&${o}&${o5}&${e}`)),
               s = yield this.fetch.get("https://acs.youku.com/h5/mtop.youku.columbus.gateway.new.execute/1.0/", {
                 params: {
                   jsv: "2.6.1",
-                  appKey: o4,
+                  appKey: o5,
                   t: o,
                   sign: l,
                   api: "mtop.youku.columbus.gateway.new.execute",
@@ -10638,7 +10664,7 @@ class li {
                   type: "originaljson",
                   data: e,
                 },
-                schema: oQ,
+                schema: o0,
                 successStatus: [200],
               }),
               u = yield this.persistCurrentCookie(s.headers);
@@ -10659,15 +10685,15 @@ class li {
     }).call(this);
   }
   fetchChart(e, t, n) {
-    return o1(function* () {
+    return o2(function* () {
       var r, i, a, o, l, s;
       let u,
         c,
         d,
-        p = lt(e),
+        p = ln(e),
         f = Number(
           ((l = p.key),
-          (c = ln[l]),
+          (c = lr[l]),
           (d = String(null != t ? t : "").trim()),
           null != (s = c.find((e) => e.value === d)) ? s : c[0]).value,
         );
@@ -10705,7 +10731,7 @@ class li {
         bizKey: "kuflix_node_page",
         showNodeList: 0,
         nodeKey: "BANGDAN_BILLBOARD",
-        appKey: o4,
+        appKey: o5,
         ip: "127.0.0.1",
         bizContext: JSON.stringify({
           clarity: "4",
@@ -10716,14 +10742,14 @@ class li {
       let y = JSON.stringify({
           ms_codes: "2019041100",
           params: JSON.stringify(v),
-          system_info: o6,
+          system_info: o8,
         }),
         g = (function (e, t) {
           var n, r, i;
           let a = null == (i = e.data) || null == (r = i["2019041100"]) ? void 0 : r.data;
           if (!a) return null;
           if (t > 1) {
-            let e = oX.safeParse(a);
+            let e = oY.safeParse(a);
             return e.success ? e.data : null;
           }
           let o = [...(null != (n = a.nodes) ? n : [])];
@@ -10731,7 +10757,7 @@ class li {
             let e = o.shift();
             if (e && "object" == typeof e) {
               if ("KU_FLIX_V_GRID_BILLOARD_COMPONENT" === e.typeName) {
-                let t = oX.safeParse(e);
+                let t = oY.safeParse(e);
                 return t.success ? t.data : null;
               }
               if (Array.isArray(e.nodes)) for (let t of e.nodes) o.push(t);
@@ -10739,11 +10765,11 @@ class li {
           }
           return null;
         })(yield this.executeGateway(y), n),
-        b = null != (r = null == g ? void 0 : g.nodes) ? r : [],
-        _ = `charts:youku:session:${f}:${n + 1}`;
-      (null == g ? void 0 : g.more) === !1 || 0 === b.length
+        _ = null != (r = null == g ? void 0 : g.nodes) ? r : [],
+        b = `charts:youku:session:${f}:${n + 1}`;
+      (null == g ? void 0 : g.more) === !1 || 0 === _.length
         ? yield iK.setJson(
-            _,
+            b,
             {
               ended: !0,
             },
@@ -10753,7 +10779,7 @@ class li {
           )
         : (null == g || null == (a = g.data) ? void 0 : a.session) &&
           (yield iK.setJson(
-            _,
+            b,
             {
               ended: !1,
               session: g.data.session,
@@ -10764,7 +10790,7 @@ class li {
           ));
       let k = n > 1 ? (null != (i = null == u ? void 0 : u.subIndex) ? i : (n - 1) * 20) : 0,
         w = [];
-      for (let e = 0; e < b.length; e += 1) {
+      for (let e = 0; e < _.length; e += 1) {
         let t = (function (e, t, n) {
           var r, i, a, o;
           let l = e.data;
@@ -10793,7 +10819,7 @@ class li {
                           .join(" / "))
                     : (t = e));
               }
-              return o3(
+              return o4(
                 {},
                 t
                   ? {
@@ -10816,10 +10842,10 @@ class li {
           !p && c && /[集期话]/.test(c) && (p = "tv");
           let f = l.desc.trim() || void 0,
             h = l.subtitle.trim() || f || d || void 0,
-            m = lr(l.img),
-            v = lr(l.hImg);
-          return o3(
-            ((a = o3(
+            m = li(l.img),
+            v = li(l.hImg);
+          return o4(
+            ((a = o4(
               {
                 platform: "youku",
                 nativeId: s,
@@ -10879,7 +10905,7 @@ class li {
                 }
               : {},
           );
-        })(b[e], k + e + 1, p);
+        })(_[e], k + e + 1, p);
         t && w.push(t);
       }
       return (
@@ -10892,24 +10918,14 @@ class li {
     }).call(this);
   }
   constructor() {
-    o2(
+    o3(
       this,
       "fetch",
-      new eC({
-        headers: o9,
+      new eD({
+        headers: o6,
       }),
     );
   }
-}
-function la(e, t, n, r, i, a, o) {
-  try {
-    var l = e[a](o),
-      s = l.value;
-  } catch (e) {
-    n(e);
-    return;
-  }
-  l.done ? t(s) : Promise.resolve(s).then(r, i);
 }
 function lo(e, t, n, r, i, a, o) {
   try {
@@ -10921,12 +10937,19 @@ function lo(e, t, n, r, i, a, o) {
   }
   l.done ? t(s) : Promise.resolve(s).then(r, i);
 }
-function ll(e) {
-  return function () {
-    var t = this,
-      n = arguments;
+function ll(e, t) {
+  var n;
+  return ((n = function* () {
+    var n;
+    let r = ln(e.channel),
+      i = new la();
+    return aa(yield i.fetchChart(r.key, null != (n = e.chart) ? n : "", e.page), t);
+  }),
+  function () {
+    var e = this,
+      t = arguments;
     return new Promise(function (r, i) {
-      var a = e.apply(t, n);
+      var a = n.apply(e, t);
       function o(e) {
         lo(a, r, i, o, l, "next", e);
       }
@@ -10935,9 +10958,35 @@ function ll(e) {
       }
       o(void 0);
     });
+  })();
+}
+function ls(e, t, n, r, i, a, o) {
+  try {
+    var l = e[a](o),
+      s = l.value;
+  } catch (e) {
+    n(e);
+    return;
+  }
+  l.done ? t(s) : Promise.resolve(s).then(r, i);
+}
+function lu(e) {
+  return function () {
+    var t = this,
+      n = arguments;
+    return new Promise(function (r, i) {
+      var a = e.apply(t, n);
+      function o(e) {
+        ls(a, r, i, o, l, "next", e);
+      }
+      function l(e) {
+        ls(a, r, i, o, l, "throw", e);
+      }
+      o(void 0);
+    });
   };
 }
-function ls(e) {
+function lc(e) {
   for (var t = 1; t < arguments.length; t++) {
     var n = null != arguments[t] ? arguments[t] : {},
       r = Object.keys(n);
@@ -10962,7 +11011,7 @@ function ls(e) {
   }
   return e;
 }
-function lu(e, t) {
+function ld(e, t) {
   return (
     (t = null != t ? t : {}),
     Object.getOwnPropertyDescriptors
@@ -10980,7 +11029,7 @@ function lu(e, t) {
     e
   );
 }
-function lc(e, t) {
+function lp(e, t) {
   let n = [];
   for (let r of e)
     for (let e of t[r.key])
@@ -10990,7 +11039,7 @@ function lc(e, t) {
       });
   return n;
 }
-function ld(e) {
+function lf(e) {
   let t = String(null != e ? e : "").trim(),
     n = t.indexOf("|");
   return n < 0
@@ -11000,7 +11049,7 @@ function ld(e) {
         chart: t.slice(n + 1),
       };
 }
-o8.map((e) => ({
+o7.map((e) => ({
   title: e.title,
   value: e.key,
 })),
@@ -11129,6 +11178,21 @@ o8.map((e) => ({
         params: [],
       },
       {
+        id: "anime-charts",
+        title: "动漫热榜",
+        subtitle: "B站国创/番剧、腾讯、爱奇艺、优酷多平台动漫热门聚合",
+        functionName: "loadAnimeCharts",
+        cacheDuration: 1800,
+        params: [
+          {
+            name: "page",
+            title: "页码",
+            type: "page",
+            value: "1",
+          },
+        ],
+      },
+      {
         id: "douban",
         title: "豆瓣榜单",
         subtitle: "热门电影/剧集、高分经典与分类题材榜",
@@ -11140,7 +11204,7 @@ o8.map((e) => ({
             title: "榜单",
             type: "enumeration",
             value: "movie:热门",
-            enumOptions: aL,
+            enumOptions: aJ,
           },
           {
             name: "page",
@@ -11177,7 +11241,7 @@ o8.map((e) => ({
             title: "榜单",
             type: "enumeration",
             value: "tv|hot_rank:HotPlay",
-            enumOptions: lc(oN, oZ),
+            enumOptions: lp(oN, oZ),
           },
           {
             name: "page",
@@ -11199,7 +11263,7 @@ o8.map((e) => ({
             title: "榜单",
             type: "enumeration",
             value: "tv|0",
-            enumOptions: lc(aX, a1),
+            enumOptions: lp(aG, a0),
           },
           {
             name: "page",
@@ -11221,7 +11285,7 @@ o8.map((e) => ({
             title: "榜单",
             type: "enumeration",
             value: "tv|6906",
-            enumOptions: lc(o8, ln),
+            enumOptions: lp(o7, lr),
           },
           {
             name: "page",
@@ -11243,7 +11307,7 @@ o8.map((e) => ({
             title: "榜单",
             type: "enumeration",
             value: "tv|pianku:c2:a1:a1:a1",
-            enumOptions: lc(ol, od),
+            enumOptions: lp(ol, od),
           },
           {
             name: "page",
@@ -11265,7 +11329,7 @@ o8.map((e) => ({
             title: "榜单",
             type: "enumeration",
             value: "bangumi|rank:3",
-            enumOptions: lc(ab, aO),
+            enumOptions: lp(a_, aO),
           },
           {
             name: "page",
@@ -11278,18 +11342,18 @@ o8.map((e) => ({
     ],
   }),
   (loadDoubanCharts = (e) =>
-    ll(function* () {
+    lu(function* () {
       var t;
       let n = as(e.page);
       return (
-        (t = lu(ls({}, e), {
+        (t = ld(lc({}, e), {
           page: n,
         })),
-        aR(function* () {
+        aU(function* () {
           var e, n;
           let r = al(t),
-            i = ((e = t.chart), null != (n = aC.get(String(null != e ? e : "").trim())) ? n : aD[0]),
-            a = new aM();
+            i = ((e = t.chart), null != (n = aZ.get(String(null != e ? e : "").trim())) ? n : aD[0]),
+            a = new aF();
           return aa(
             (yield a.fetchTagChart(i.type, i.tag, t.page)).map((e) => {
               var t;
@@ -11304,15 +11368,13 @@ o8.map((e) => ({
                 posterUrl: null != (t = e.posterPath) ? t : e.coverUrl,
               };
             }),
-            aJ(aU({}, r), {
-              skipUnmatched: !1,
-            }),
+            r,
           );
         })()
       );
     })()),
   (loadTrending = (e) =>
-    ll(function* () {
+    lu(function* () {
       var t;
       let n = al(e),
         r = (null == e ? void 0 : e.time_window) === "day" ? "day" : "week",
@@ -11410,13 +11472,13 @@ o8.map((e) => ({
         .slice(0, 20)
         .map((e) => {
           var t;
-          return lu(ls({}, e), {
+          return ld(lc({}, e), {
             backdropPath: null != (t = e.backdropPath) ? t : e.posterPath,
           });
         });
     })()),
   (loadTopRated = (e) =>
-    ll(function* () {
+    lu(function* () {
       let t = al(e),
         [n, r, i, a] = yield Promise.all([
           i4("movie", t.language).catch(() => []),
@@ -11452,22 +11514,22 @@ o8.map((e) => ({
         h < d.length && f.push(d[h++]), m < p.length && f.push(p[m++]);
       return f.map((e) => {
         var t;
-        return lu(ls({}, e), {
+        return ld(lc({}, e), {
           backdropPath: null != (t = e.backdropPath) ? t : e.posterPath,
         });
       });
     })()),
   (loadDoubanTop250 = (e) =>
-    ll(function* () {
+    lu(function* () {
       var t;
       let n = as(e.page);
       return (
-        (t = lu(ls({}, e), {
+        (t = ld(lc({}, e), {
           page: n,
         })),
-        aR(function* () {
+        aU(function* () {
           let e = al(t),
-            n = new aM();
+            n = new aF();
           return aa(
             (yield n.fetchTop250(t.page)).map((e) => {
               var t;
@@ -11482,121 +11544,59 @@ o8.map((e) => ({
                 posterUrl: null != (t = e.posterPath) ? t : e.coverUrl,
               };
             }),
-            aJ(aU({}, e), {
-              skipUnmatched: !1,
-            }),
+            e,
           );
         })()
       );
     })()),
   (loadTencentCharts = (e) =>
-    ll(function* () {
-      var t, n;
-      let r = al(e),
-        i = as(e.page),
-        { channel: a, chart: o } = ld(e.chart);
-      return (
-        (t = {
-          channel: a,
-          chart: o,
-          page: i,
-        }),
-        ((n = function* () {
-          var e;
-          let n = oC(t.channel),
-            i = new oJ();
-          return aa(yield i.fetchChart(n.key, null != (e = t.chart) ? e : "", t.page), r);
-        }),
-        function () {
-          var e = this,
-            t = arguments;
-          return new Promise(function (r, i) {
-            var a = n.apply(e, t);
-            function o(e) {
-              oL(a, r, i, o, l, "next", e);
-            }
-            function l(e) {
-              oL(a, r, i, o, l, "throw", e);
-            }
-            o(void 0);
-          });
-        })()
+    lu(function* () {
+      let t = al(e),
+        n = as(e.page),
+        { channel: r, chart: i } = lf(e.chart);
+      return oK(
+        {
+          channel: r,
+          chart: i,
+          page: n,
+        },
+        t,
       );
     })()),
   (loadIqiyiCharts = (e) =>
-    ll(function* () {
-      var t, n;
-      let r = al(e),
-        i = as(e.page),
-        { channel: a, chart: o } = ld(e.chart);
-      return (
-        (t = {
-          channel: a,
-          chart: o,
-          page: i,
-        }),
-        ((n = function* () {
-          var e;
-          let n = a0(t.channel),
-            i = new a3();
-          return aa(yield i.fetchChart(n.key, null != (e = t.chart) ? e : "", t.page), r);
-        }),
-        function () {
-          var e = this,
-            t = arguments;
-          return new Promise(function (r, i) {
-            var a = n.apply(e, t);
-            function o(e) {
-              a4(a, r, i, o, l, "next", e);
-            }
-            function l(e) {
-              a4(a, r, i, o, l, "throw", e);
-            }
-            o(void 0);
-          });
-        })()
+    lu(function* () {
+      let t = al(e),
+        n = as(e.page),
+        { channel: r, chart: i } = lf(e.chart);
+      return a4(
+        {
+          channel: r,
+          chart: i,
+          page: n,
+        },
+        t,
       );
     })()),
   (loadYoukuCharts = (e) =>
-    ll(function* () {
-      var t, n;
-      let r = al(e),
-        i = as(e.page),
-        { channel: a, chart: o } = ld(e.chart);
-      return (
-        (t = {
-          channel: a,
-          chart: o,
-          page: i,
-        }),
-        ((n = function* () {
-          var e;
-          let n = lt(t.channel),
-            i = new li();
-          return aa(yield i.fetchChart(n.key, null != (e = t.chart) ? e : "", t.page), r);
-        }),
-        function () {
-          var e = this,
-            t = arguments;
-          return new Promise(function (r, i) {
-            var a = n.apply(e, t);
-            function o(e) {
-              la(a, r, i, o, l, "next", e);
-            }
-            function l(e) {
-              la(a, r, i, o, l, "throw", e);
-            }
-            o(void 0);
-          });
-        })()
+    lu(function* () {
+      let t = al(e),
+        n = as(e.page),
+        { channel: r, chart: i } = lf(e.chart);
+      return ll(
+        {
+          channel: r,
+          chart: i,
+          page: n,
+        },
+        t,
       );
     })()),
   (loadMgtvCharts = (e) =>
-    ll(function* () {
+    lu(function* () {
       var t, n;
       let r = al(e),
         i = as(e.page),
-        { channel: a, chart: o } = ld(e.chart);
+        { channel: a, chart: o } = lf(e.chart);
       return (
         (t = {
           channel: a,
@@ -11626,43 +11626,86 @@ o8.map((e) => ({
       );
     })()),
   (loadBilibiliCharts = (e) =>
-    ll(function* () {
-      var t, n;
-      let r = al(e),
-        i = as(e.page),
-        { channel: a, chart: o } = ld(e.chart);
-      return (
-        (t = {
-          channel: a,
-          chart: o,
-          page: i,
-        }),
-        ((n = function* () {
-          var e;
-          let n = aw(t.channel),
-            i = new ax();
-          return aa(yield i.fetchChart(n.key, null != (e = t.chart) ? e : "", t.page), r);
-        }),
-        function () {
-          var e = this,
-            t = arguments;
-          return new Promise(function (r, i) {
-            var a = n.apply(e, t);
-            function o(e) {
-              aj(a, r, i, o, l, "next", e);
-            }
-            function l(e) {
-              aj(a, r, i, o, l, "throw", e);
-            }
-            o(void 0);
-          });
-        })()
+    lu(function* () {
+      let t = al(e),
+        n = as(e.page),
+        { channel: r, chart: i } = lf(e.chart);
+      return aT(
+        {
+          channel: r,
+          chart: i,
+          page: n,
+        },
+        t,
       );
     })()),
-  (loadCarouselVideos = (e) =>
-    ll(function* () {
+  (loadAnimeCharts = (e) =>
+    lu(function* () {
       let t = al(e),
-        n = new aM(),
+        n = as(e.page),
+        r = yield Promise.all([
+          aT(
+            {
+              channel: "guochuang",
+              chart: "rank:3",
+              page: n,
+            },
+            t,
+          ).catch(() => []),
+          oK(
+            {
+              channel: "cartoon",
+              chart: "hot_rank:HotPlay",
+              page: n,
+            },
+            t,
+          ).catch(() => []),
+          a4(
+            {
+              channel: "cartoon",
+              chart: "0",
+              page: n,
+            },
+            t,
+          ).catch(() => []),
+          ll(
+            {
+              channel: "cartoon",
+              chart: "6942",
+              page: n,
+            },
+            t,
+          ).catch(() => []),
+          aT(
+            {
+              channel: "bangumi",
+              chart: "rank:3",
+              page: n,
+            },
+            t,
+          ).catch(() => []),
+        ]),
+        i = new Set(),
+        a = (e) => {
+          let t = "tmdb" === e.type ? `tmdb:${e.mediaType}:${e.id}` : `${e.type}:${e.id}`;
+          return i.has(t) ? null : (i.add(t), e);
+        },
+        o = r.map((e) => e.map(a).filter((e) => null !== e)).filter((e) => e.length > 0),
+        l = [],
+        s = !1;
+      for (; l.length < 30 && !s; )
+        for (let e of ((s = !0), o)) if (e.length > 0 && (l.push(e.shift()), (s = !1), l.length >= 30)) break;
+      return l.map((e) => {
+        var t;
+        return ld(lc({}, e), {
+          backdropPath: null != (t = e.backdropPath) ? t : e.posterPath,
+        });
+      });
+    })()),
+  (loadCarouselVideos = (e) =>
+    lu(function* () {
+      let t = al(e),
+        n = new aF(),
         [r, i] = yield Promise.all([n.fetchTagChart("movie", "热门", 1), n.fetchTagChart("movie", "最新", 1)]),
         a = new Set(),
         o = [];
@@ -11684,7 +11727,7 @@ o8.map((e) => ({
       });
       return (yield aa(
         l,
-        lu(ls({}, t), {
+        ld(lc({}, t), {
           skipUnmatched: !1,
         }),
       ))
@@ -11695,13 +11738,13 @@ o8.map((e) => ({
         .slice(0, 20)
         .map((e) => {
           var t;
-          return lu(ls({}, e), {
+          return ld(lc({}, e), {
             backdropPath: null != (t = e.backdropPath) ? t : e.posterPath,
           });
         });
     })()),
   (loadDetail = (e) =>
-    ll(function* () {
+    lu(function* () {
       let t = yield an(function* () {
         let t = e.trim();
         if (!/^(?:tencent|youku|iqiyi|mgtv|bilibili|douban):[a-zA-Z0-9_-]+$/.test(t))

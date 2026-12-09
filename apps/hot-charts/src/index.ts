@@ -29,6 +29,7 @@ if (import.meta.rstest) {
     "loadBilibiliCharts",
     "loadTrending",
     "loadTopRated",
+    "loadAnimeCharts",
     "loadCarouselVideos",
     "loadDetail",
   ]) {
@@ -198,6 +199,21 @@ WidgetMetadata = {
       functionName: "loadTopRated",
       cacheDuration: 1800,
       params: [],
+    },
+    {
+      id: "anime-charts",
+      title: "动漫热榜",
+      subtitle: "B站国创/番剧、腾讯、爱奇艺、优酷多平台动漫热门聚合",
+      functionName: "loadAnimeCharts",
+      cacheDuration: 1800,
+      params: [
+        {
+          name: "page",
+          title: "页码",
+          type: "page",
+          value: "1",
+        },
+      ],
     },
     {
       id: "douban",
@@ -494,6 +510,54 @@ loadBilibiliCharts = async (params) => {
   return fetchBilibiliChartVideoItems({ channel, chart, page }, config);
 };
 
+/** 多平台动漫热门聚合：B站国创/番剧 + 腾讯 + 爱奇艺 + 优酷，交错合并，仅保留 TMDB 命中条目。 */
+loadAnimeCharts = async (params) => {
+  const config = parseGlobalConfig(params as unknown as Record<string, unknown>);
+  const page = parsePage(params.page);
+
+  const sources = await Promise.all([
+    fetchBilibiliChartVideoItems({ channel: "guochuang", chart: "rank:3", page }, config).catch(
+      () => [] as VideoItem[],
+    ),
+    fetchTencentChartVideoItems({ channel: "cartoon", chart: "hot_rank:HotPlay", page }, config).catch(
+      () => [] as VideoItem[],
+    ),
+    fetchIqiyiChartVideoItems({ channel: "cartoon", chart: "0", page }, config).catch(() => [] as VideoItem[]),
+    fetchYoukuChartVideoItems({ channel: "cartoon", chart: "6942", page }, config).catch(() => [] as VideoItem[]),
+    fetchBilibiliChartVideoItems({ channel: "bangumi", chart: "rank:3", page }, config).catch(() => [] as VideoItem[]),
+  ]);
+
+  // 按 TMDB ID 去重后多路交错（国内平台在前，B站番剧殿后）
+  const seen = new Set<string>();
+  const dedup = (item: VideoItem): VideoItem | null => {
+    const key = item.type === "tmdb" ? `tmdb:${item.mediaType}:${item.id}` : `${item.type}:${item.id}`;
+    if (seen.has(key)) return null;
+    seen.add(key);
+    return item;
+  };
+  const pools = sources
+    .map((list) => list.map(dedup).filter((item): item is VideoItem => item !== null))
+    .filter((list) => list.length > 0);
+
+  const output: VideoItem[] = [];
+  let exhausted = false;
+  while (output.length < 30 && !exhausted) {
+    exhausted = true;
+    for (const pool of pools) {
+      if (pool.length > 0) {
+        output.push(pool.shift()!);
+        exhausted = false;
+        if (output.length >= 30) break;
+      }
+    }
+  }
+
+  return output.map((item) => ({
+    ...item,
+    backdropPath: item.backdropPath ?? item.posterPath,
+  }));
+};
+
 loadCarouselVideos = async (params) => {
   const config = parseGlobalConfig(params as unknown as Record<string, unknown>);
   const client = new DoubanChartClient();
@@ -558,6 +622,7 @@ if (import.meta.rstest) {
     expect(typeof loadBilibiliCharts).toBe("function");
     expect(typeof loadTrending).toBe("function");
     expect(typeof loadTopRated).toBe("function");
+    expect(typeof loadAnimeCharts).toBe("function");
     expect(typeof loadCarouselVideos).toBe("function");
     expect(typeof loadDetail).toBe("function");
   });
