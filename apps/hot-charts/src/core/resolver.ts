@@ -83,7 +83,9 @@ export async function resolveChartItems(rawItems: readonly RawChartItem[], confi
 
   const resolved = await mapWithConcurrency(validItems, MAX_CONCURRENCY, async (item): Promise<VideoItem | null> => {
     const searched = await searchTmdbByItem(item, config.language);
-    if (searched) {
+    // 仅在 TMDB 命中且带海报时才产出 tmdb 卡片；命中的条目若无海报
+    // （平台/豆瓣海报是完整 URL，塞进 tmdb 路径会渲染失败），走 fallback 保留原图。
+    if (searched && searched.meta.posterPath) {
       return toTmdbVideoItem(item, searched.meta);
     }
 

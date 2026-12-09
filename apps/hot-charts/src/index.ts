@@ -348,7 +348,53 @@ loadDoubanCharts = async (params) => {
 loadTrending = async (params) => {
   const config = parseGlobalConfig(params as unknown as Record<string, unknown>);
   const timeWindow = params?.time_window === "day" ? "day" : "week";
-  return fetchTrendingVideoItems(timeWindow, config.language);
+  const client = new DoubanChartClient();
+
+  // 国际（TMDB 趋势）与国内（豆瓣热门电影/剧集）并行抓取，任一失败不阻塞另一方
+  const [tmdbItems, doubanMovies, doubanTvs] = await Promise.all([
+    fetchTrendingVideoItems(timeWindow, config.language).catch(() => [] as VideoItem[]),
+    client.fetchTagChart("movie", "热门", 1).catch(() => [] as VideoItem[]),
+    client.fetchTagChart("tv", "热门", 1).catch(() => [] as VideoItem[]),
+  ]);
+
+  // 豆瓣条目经 TMDB 解析：命中的获得完整元数据，未命中的保留豆瓣海报卡片
+  const doubanRawItems: RawChartItem[] = [...doubanMovies, ...doubanTvs].map((item) => ({
+    platform: "douban",
+    nativeId: item.id,
+    title: item.title,
+    subtitle: item.subtitle,
+    description: item.description,
+    mediaType: item.mediaType === "movie" ? "movie" : "tv",
+    rating: item.rating,
+    posterUrl: item.posterPath ?? item.coverUrl,
+  }));
+  const doubanResolved = await resolveChartItems(doubanRawItems, { ...config, skipUnmatched: false });
+
+  // 去重（TMDB 命中可能与 TMDB 趋势重叠），先国际后国内
+  const seen = new Set<string>();
+  const dedup = (item: VideoItem): VideoItem | null => {
+    const key = item.type === "tmdb" ? `tmdb:${item.mediaType}:${item.id}` : `${item.type}:${item.id}`;
+    if (seen.has(key)) return null;
+    seen.add(key);
+    return item;
+  };
+  const international = tmdbItems.map(dedup).filter((item): item is VideoItem => item !== null);
+  const domestic = doubanResolved.map(dedup).filter((item): item is VideoItem => item !== null);
+
+  // 国际/国内逐条交错混合
+  const output: VideoItem[] = [];
+  let i = 0;
+  let j = 0;
+  while (output.length < 40 && (i < international.length || j < domestic.length)) {
+    if (i < international.length) output.push(international[i++]);
+    if (j < domestic.length) output.push(domestic[j++]);
+  }
+
+  // banner/fullWidthBackdrop 需要横图，缺 backdrop 的条目用海报兜底
+  return output.map((item) => ({
+    ...item,
+    backdropPath: item.backdropPath ?? item.posterPath,
+  }));
 };
 
 loadDoubanTop250 = async (params) => {

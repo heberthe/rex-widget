@@ -7,16 +7,25 @@
       {
         "id": "home-banner-card",
         "style": "banner",
-        "gridSize": [-1, 3],
+        "gridSize": [
+          -1,
+          3
+        ],
         "title": "",
         "functionId": "loadTrending",
-        "params": [{ "key": "time_window", "value": "day" }],
+        "params": [
+          {
+            "key": "time_window",
+            "value": "day"
+          }
+        ],
         "subtitle": "",
         "name": "",
         "count": 0,
         "widgetBundleId": "baranwang.charts.hot",
-        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@832c1dd2715e5c61ddf1ab1fb63ded500a6e50d0/apps/hot-charts/hot-charts.js?v=0.0.3",
-        "iconUrl": ""
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@832c1dd2715e5c61ddf1ab1fb63ded500a6e50d0/apps/hot-charts/hot-charts.js?v=0.0.4",
+        "iconUrl": "",
+        "widgetId": "baranwang.charts.hot"
       }
     ]
   },
@@ -28,10 +37,18 @@
       {
         "id": "home-continue-card",
         "style": "fullWidthWatchProgress",
-        "gridSize": [-1, 2],
+        "gridSize": [
+          -1,
+          2
+        ],
         "title": "",
         "functionId": "",
-        "params": [{ "key": "type", "value": "history" }],
+        "params": [
+          {
+            "key": "type",
+            "value": "history"
+          }
+        ],
         "subtitle": "",
         "name": "",
         "count": 0,
@@ -49,16 +66,25 @@
       {
         "id": "home-now-playing-card",
         "style": "fullWidthPoster",
-        "gridSize": [-1, 2.3],
+        "gridSize": [
+          -1,
+          2.3
+        ],
         "title": "正在热映",
         "functionId": "loadDoubanCharts",
-        "params": [{ "key": "chart", "value": "movie:热门" }],
+        "params": [
+          {
+            "key": "chart",
+            "value": "movie:热门"
+          }
+        ],
         "subtitle": "",
         "name": "",
         "count": 0,
         "widgetBundleId": "baranwang.charts.hot",
-        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@832c1dd2715e5c61ddf1ab1fb63ded500a6e50d0/apps/hot-charts/hot-charts.js?v=0.0.3",
-        "iconUrl": ""
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@832c1dd2715e5c61ddf1ab1fb63ded500a6e50d0/apps/hot-charts/hot-charts.js?v=0.0.4",
+        "iconUrl": "",
+        "widgetId": "baranwang.charts.hot"
       }
     ]
   },
@@ -70,16 +96,25 @@
       {
         "id": "home-on-the-air-card",
         "style": "fullWidthPoster",
-        "gridSize": [-1, 2.3],
+        "gridSize": [
+          -1,
+          2.3
+        ],
         "title": "正在播出",
         "functionId": "loadDoubanCharts",
-        "params": [{ "key": "chart", "value": "tv:热门" }],
+        "params": [
+          {
+            "key": "chart",
+            "value": "tv:热门"
+          }
+        ],
         "subtitle": "",
         "name": "",
         "count": 0,
         "widgetBundleId": "baranwang.charts.hot",
-        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@832c1dd2715e5c61ddf1ab1fb63ded500a6e50d0/apps/hot-charts/hot-charts.js?v=0.0.3",
-        "iconUrl": ""
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@832c1dd2715e5c61ddf1ab1fb63ded500a6e50d0/apps/hot-charts/hot-charts.js?v=0.0.4",
+        "iconUrl": "",
+        "widgetId": "baranwang.charts.hot"
       }
     ]
   },
@@ -91,16 +126,25 @@
       {
         "id": "home-trending-week-card",
         "style": "fullWidthBackdrop",
-        "gridSize": [-1, 2],
+        "gridSize": [
+          -1,
+          2
+        ],
         "title": "",
         "functionId": "loadTrending",
-        "params": [{ "key": "time_window", "value": "week" }],
+        "params": [
+          {
+            "key": "time_window",
+            "value": "week"
+          }
+        ],
         "subtitle": "",
         "name": "",
         "count": 0,
         "widgetBundleId": "baranwang.charts.hot",
-        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@832c1dd2715e5c61ddf1ab1fb63ded500a6e50d0/apps/hot-charts/hot-charts.js?v=0.0.3",
-        "iconUrl": ""
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@832c1dd2715e5c61ddf1ab1fb63ded500a6e50d0/apps/hot-charts/hot-charts.js?v=0.0.4",
+        "iconUrl": "",
+        "widgetId": "baranwang.charts.hot"
       }
     ]
   },
@@ -112,44 +156,71 @@
       {
         "id": "home-tv-douban",
         "style": "fullWidthPoster",
-        "gridSize": [-1, 2.3],
+        "gridSize": [
+          -1,
+          2.3
+        ],
         "title": "国产剧",
         "functionId": "loadDoubanCharts",
-        "params": [{ "key": "chart", "value": "tv:国产剧" }],
+        "params": [
+          {
+            "key": "chart",
+            "value": "tv:国产剧"
+          }
+        ],
         "subtitle": "",
         "name": "",
         "count": 0,
         "widgetBundleId": "baranwang.charts.hot",
-        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@832c1dd2715e5c61ddf1ab1fb63ded500a6e50d0/apps/hot-charts/hot-charts.js?v=0.0.3",
-        "iconUrl": ""
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@832c1dd2715e5c61ddf1ab1fb63ded500a6e50d0/apps/hot-charts/hot-charts.js?v=0.0.4",
+        "iconUrl": "",
+        "widgetId": "baranwang.charts.hot"
       },
       {
         "id": "home-tv-tencent",
         "style": "fullWidthPoster",
-        "gridSize": [-1, 2.3],
+        "gridSize": [
+          -1,
+          2.3
+        ],
         "title": "腾讯热播",
         "functionId": "loadTencentCharts",
-        "params": [{ "key": "chart", "value": "tv|hot_rank:HotPlay" }],
+        "params": [
+          {
+            "key": "chart",
+            "value": "tv|hot_rank:HotPlay"
+          }
+        ],
         "subtitle": "",
         "name": "",
         "count": 0,
         "widgetBundleId": "baranwang.charts.hot",
-        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@832c1dd2715e5c61ddf1ab1fb63ded500a6e50d0/apps/hot-charts/hot-charts.js?v=0.0.3",
-        "iconUrl": ""
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@832c1dd2715e5c61ddf1ab1fb63ded500a6e50d0/apps/hot-charts/hot-charts.js?v=0.0.4",
+        "iconUrl": "",
+        "widgetId": "baranwang.charts.hot"
       },
       {
         "id": "home-tv-us",
         "style": "fullWidthPoster",
-        "gridSize": [-1, 2.3],
+        "gridSize": [
+          -1,
+          2.3
+        ],
         "title": "美剧",
         "functionId": "loadDoubanCharts",
-        "params": [{ "key": "chart", "value": "tv:美剧" }],
+        "params": [
+          {
+            "key": "chart",
+            "value": "tv:美剧"
+          }
+        ],
         "subtitle": "",
         "name": "",
         "count": 0,
         "widgetBundleId": "baranwang.charts.hot",
-        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@832c1dd2715e5c61ddf1ab1fb63ded500a6e50d0/apps/hot-charts/hot-charts.js?v=0.0.3",
-        "iconUrl": ""
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@832c1dd2715e5c61ddf1ab1fb63ded500a6e50d0/apps/hot-charts/hot-charts.js?v=0.0.4",
+        "iconUrl": "",
+        "widgetId": "baranwang.charts.hot"
       }
     ]
   },
@@ -161,30 +232,48 @@
       {
         "id": "home-movie-latest",
         "style": "fullWidthPoster",
-        "gridSize": [-1, 2.3],
+        "gridSize": [
+          -1,
+          2.3
+        ],
         "title": "最新电影",
         "functionId": "loadDoubanCharts",
-        "params": [{ "key": "chart", "value": "movie:最新" }],
+        "params": [
+          {
+            "key": "chart",
+            "value": "movie:最新"
+          }
+        ],
         "subtitle": "",
         "name": "",
         "count": 0,
         "widgetBundleId": "baranwang.charts.hot",
-        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@832c1dd2715e5c61ddf1ab1fb63ded500a6e50d0/apps/hot-charts/hot-charts.js?v=0.0.3",
-        "iconUrl": ""
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@832c1dd2715e5c61ddf1ab1fb63ded500a6e50d0/apps/hot-charts/hot-charts.js?v=0.0.4",
+        "iconUrl": "",
+        "widgetId": "baranwang.charts.hot"
       },
       {
         "id": "home-movie-high",
         "style": "fullWidthPoster",
-        "gridSize": [-1, 2.3],
+        "gridSize": [
+          -1,
+          2.3
+        ],
         "title": "豆瓣高分",
         "functionId": "loadDoubanCharts",
-        "params": [{ "key": "chart", "value": "movie:豆瓣高分" }],
+        "params": [
+          {
+            "key": "chart",
+            "value": "movie:豆瓣高分"
+          }
+        ],
         "subtitle": "",
         "name": "",
         "count": 0,
         "widgetBundleId": "baranwang.charts.hot",
-        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@832c1dd2715e5c61ddf1ab1fb63ded500a6e50d0/apps/hot-charts/hot-charts.js?v=0.0.3",
-        "iconUrl": ""
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@832c1dd2715e5c61ddf1ab1fb63ded500a6e50d0/apps/hot-charts/hot-charts.js?v=0.0.4",
+        "iconUrl": "",
+        "widgetId": "baranwang.charts.hot"
       }
     ]
   },
@@ -196,30 +285,48 @@
       {
         "id": "home-variety-douban",
         "style": "list",
-        "gridSize": [4, 4],
+        "gridSize": [
+          4,
+          4
+        ],
         "title": "热门综艺",
         "functionId": "loadDoubanCharts",
-        "params": [{ "key": "chart", "value": "tv:综艺" }],
+        "params": [
+          {
+            "key": "chart",
+            "value": "tv:综艺"
+          }
+        ],
         "subtitle": "",
         "name": "",
         "count": 0,
         "widgetBundleId": "baranwang.charts.hot",
-        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@832c1dd2715e5c61ddf1ab1fb63ded500a6e50d0/apps/hot-charts/hot-charts.js?v=0.0.3",
-        "iconUrl": ""
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@832c1dd2715e5c61ddf1ab1fb63ded500a6e50d0/apps/hot-charts/hot-charts.js?v=0.0.4",
+        "iconUrl": "",
+        "widgetId": "baranwang.charts.hot"
       },
       {
         "id": "home-variety-mgtv",
         "style": "list",
-        "gridSize": [4, 4],
+        "gridSize": [
+          4,
+          4
+        ],
         "title": "芒果综艺",
         "functionId": "loadMgtvCharts",
-        "params": [{ "key": "chart", "value": "variety|pianku:c2:a1:a1:a1" }],
+        "params": [
+          {
+            "key": "chart",
+            "value": "variety|pianku:c2:a1:a1:a1"
+          }
+        ],
         "subtitle": "",
         "name": "",
         "count": 0,
         "widgetBundleId": "baranwang.charts.hot",
-        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@832c1dd2715e5c61ddf1ab1fb63ded500a6e50d0/apps/hot-charts/hot-charts.js?v=0.0.3",
-        "iconUrl": ""
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@832c1dd2715e5c61ddf1ab1fb63ded500a6e50d0/apps/hot-charts/hot-charts.js?v=0.0.4",
+        "iconUrl": "",
+        "widgetId": "baranwang.charts.hot"
       }
     ]
   },
@@ -231,58 +338,94 @@
       {
         "id": "home-anime-guochuang",
         "style": "fullWidthPoster",
-        "gridSize": [-1, 2.3],
+        "gridSize": [
+          -1,
+          2.3
+        ],
         "title": "国创热播",
         "functionId": "loadBilibiliCharts",
-        "params": [{ "key": "chart", "value": "guochuang|rank:3" }],
+        "params": [
+          {
+            "key": "chart",
+            "value": "guochuang|rank:3"
+          }
+        ],
         "subtitle": "",
         "name": "",
         "count": 0,
         "widgetBundleId": "baranwang.charts.hot",
-        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@832c1dd2715e5c61ddf1ab1fb63ded500a6e50d0/apps/hot-charts/hot-charts.js?v=0.0.3",
-        "iconUrl": ""
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@832c1dd2715e5c61ddf1ab1fb63ded500a6e50d0/apps/hot-charts/hot-charts.js?v=0.0.4",
+        "iconUrl": "",
+        "widgetId": "baranwang.charts.hot"
       },
       {
         "id": "home-anime-tencent",
         "style": "fullWidthPoster",
-        "gridSize": [-1, 2.3],
+        "gridSize": [
+          -1,
+          2.3
+        ],
         "title": "腾讯动漫",
         "functionId": "loadTencentCharts",
-        "params": [{ "key": "chart", "value": "cartoon|hot_rank:HotPlay" }],
+        "params": [
+          {
+            "key": "chart",
+            "value": "cartoon|hot_rank:HotPlay"
+          }
+        ],
         "subtitle": "",
         "name": "",
         "count": 0,
         "widgetBundleId": "baranwang.charts.hot",
-        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@832c1dd2715e5c61ddf1ab1fb63ded500a6e50d0/apps/hot-charts/hot-charts.js?v=0.0.3",
-        "iconUrl": ""
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@832c1dd2715e5c61ddf1ab1fb63ded500a6e50d0/apps/hot-charts/hot-charts.js?v=0.0.4",
+        "iconUrl": "",
+        "widgetId": "baranwang.charts.hot"
       },
       {
         "id": "home-anime-bangumi",
         "style": "fullWidthPoster",
-        "gridSize": [-1, 2.3],
+        "gridSize": [
+          -1,
+          2.3
+        ],
         "title": "B站番剧",
         "functionId": "loadBilibiliCharts",
-        "params": [{ "key": "chart", "value": "bangumi|rank:3" }],
+        "params": [
+          {
+            "key": "chart",
+            "value": "bangumi|rank:3"
+          }
+        ],
         "subtitle": "",
         "name": "",
         "count": 0,
         "widgetBundleId": "baranwang.charts.hot",
-        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@832c1dd2715e5c61ddf1ab1fb63ded500a6e50d0/apps/hot-charts/hot-charts.js?v=0.0.3",
-        "iconUrl": ""
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@832c1dd2715e5c61ddf1ab1fb63ded500a6e50d0/apps/hot-charts/hot-charts.js?v=0.0.4",
+        "iconUrl": "",
+        "widgetId": "baranwang.charts.hot"
       },
       {
         "id": "home-anime-japan",
         "style": "fullWidthPoster",
-        "gridSize": [-1, 2.3],
+        "gridSize": [
+          -1,
+          2.3
+        ],
         "title": "日本动画",
         "functionId": "loadDoubanCharts",
-        "params": [{ "key": "chart", "value": "tv:日本动画" }],
+        "params": [
+          {
+            "key": "chart",
+            "value": "tv:日本动画"
+          }
+        ],
         "subtitle": "",
         "name": "",
         "count": 0,
         "widgetBundleId": "baranwang.charts.hot",
-        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@832c1dd2715e5c61ddf1ab1fb63ded500a6e50d0/apps/hot-charts/hot-charts.js?v=0.0.3",
-        "iconUrl": ""
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@832c1dd2715e5c61ddf1ab1fb63ded500a6e50d0/apps/hot-charts/hot-charts.js?v=0.0.4",
+        "iconUrl": "",
+        "widgetId": "baranwang.charts.hot"
       }
     ]
   },
@@ -294,72 +437,117 @@
       {
         "id": "home-platform-tencent",
         "style": "stack",
-        "gridSize": [3, 1.5],
+        "gridSize": [
+          3,
+          1.5
+        ],
         "title": "腾讯视频",
         "functionId": "loadTencentCharts",
-        "params": [{ "key": "chart", "value": "tv|hot_rank:HotPlay" }],
+        "params": [
+          {
+            "key": "chart",
+            "value": "tv|hot_rank:HotPlay"
+          }
+        ],
         "subtitle": "",
         "name": "",
         "count": 0,
         "widgetBundleId": "baranwang.charts.hot",
-        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@832c1dd2715e5c61ddf1ab1fb63ded500a6e50d0/apps/hot-charts/hot-charts.js?v=0.0.3",
-        "iconUrl": ""
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@832c1dd2715e5c61ddf1ab1fb63ded500a6e50d0/apps/hot-charts/hot-charts.js?v=0.0.4",
+        "iconUrl": "",
+        "widgetId": "baranwang.charts.hot"
       },
       {
         "id": "home-platform-iqiyi",
         "style": "stack",
-        "gridSize": [3, 1.5],
+        "gridSize": [
+          3,
+          1.5
+        ],
         "title": "爱奇艺",
         "functionId": "loadIqiyiCharts",
-        "params": [{ "key": "chart", "value": "tv|0" }],
+        "params": [
+          {
+            "key": "chart",
+            "value": "tv|0"
+          }
+        ],
         "subtitle": "",
         "name": "",
         "count": 0,
         "widgetBundleId": "baranwang.charts.hot",
-        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@832c1dd2715e5c61ddf1ab1fb63ded500a6e50d0/apps/hot-charts/hot-charts.js?v=0.0.3",
-        "iconUrl": ""
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@832c1dd2715e5c61ddf1ab1fb63ded500a6e50d0/apps/hot-charts/hot-charts.js?v=0.0.4",
+        "iconUrl": "",
+        "widgetId": "baranwang.charts.hot"
       },
       {
         "id": "home-platform-youku",
         "style": "stack",
-        "gridSize": [3, 1.5],
+        "gridSize": [
+          3,
+          1.5
+        ],
         "title": "优酷",
         "functionId": "loadYoukuCharts",
-        "params": [{ "key": "chart", "value": "tv|6906" }],
+        "params": [
+          {
+            "key": "chart",
+            "value": "tv|6906"
+          }
+        ],
         "subtitle": "",
         "name": "",
         "count": 0,
         "widgetBundleId": "baranwang.charts.hot",
-        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@832c1dd2715e5c61ddf1ab1fb63ded500a6e50d0/apps/hot-charts/hot-charts.js?v=0.0.3",
-        "iconUrl": ""
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@832c1dd2715e5c61ddf1ab1fb63ded500a6e50d0/apps/hot-charts/hot-charts.js?v=0.0.4",
+        "iconUrl": "",
+        "widgetId": "baranwang.charts.hot"
       },
       {
         "id": "home-platform-mgtv",
         "style": "stack",
-        "gridSize": [3, 1.5],
+        "gridSize": [
+          3,
+          1.5
+        ],
         "title": "芒果TV",
         "functionId": "loadMgtvCharts",
-        "params": [{ "key": "chart", "value": "tv|pianku:c2:a1:a1:a1" }],
+        "params": [
+          {
+            "key": "chart",
+            "value": "tv|pianku:c2:a1:a1:a1"
+          }
+        ],
         "subtitle": "",
         "name": "",
         "count": 0,
         "widgetBundleId": "baranwang.charts.hot",
-        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@832c1dd2715e5c61ddf1ab1fb63ded500a6e50d0/apps/hot-charts/hot-charts.js?v=0.0.3",
-        "iconUrl": ""
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@832c1dd2715e5c61ddf1ab1fb63ded500a6e50d0/apps/hot-charts/hot-charts.js?v=0.0.4",
+        "iconUrl": "",
+        "widgetId": "baranwang.charts.hot"
       },
       {
         "id": "home-platform-bilibili",
         "style": "stack",
-        "gridSize": [3, 1.5],
+        "gridSize": [
+          3,
+          1.5
+        ],
         "title": "哔哩哔哩",
         "functionId": "loadBilibiliCharts",
-        "params": [{ "key": "chart", "value": "bangumi|rank:3" }],
+        "params": [
+          {
+            "key": "chart",
+            "value": "bangumi|rank:3"
+          }
+        ],
         "subtitle": "",
         "name": "",
         "count": 0,
         "widgetBundleId": "baranwang.charts.hot",
-        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@832c1dd2715e5c61ddf1ab1fb63ded500a6e50d0/apps/hot-charts/hot-charts.js?v=0.0.3",
-        "iconUrl": ""
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@832c1dd2715e5c61ddf1ab1fb63ded500a6e50d0/apps/hot-charts/hot-charts.js?v=0.0.4",
+        "iconUrl": "",
+        "widgetId": "baranwang.charts.hot"
       }
     ]
   },
@@ -371,100 +559,163 @@
       {
         "id": "home-genre-huayu",
         "style": "stack",
-        "gridSize": [2, 1],
+        "gridSize": [
+          2,
+          1
+        ],
         "title": "华语电影",
         "functionId": "loadDoubanCharts",
-        "params": [{ "key": "chart", "value": "movie:华语" }],
+        "params": [
+          {
+            "key": "chart",
+            "value": "movie:华语"
+          }
+        ],
         "subtitle": "",
         "name": "",
         "count": 0,
         "widgetBundleId": "baranwang.charts.hot",
-        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@832c1dd2715e5c61ddf1ab1fb63ded500a6e50d0/apps/hot-charts/hot-charts.js?v=0.0.3",
-        "iconUrl": ""
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@832c1dd2715e5c61ddf1ab1fb63ded500a6e50d0/apps/hot-charts/hot-charts.js?v=0.0.4",
+        "iconUrl": "",
+        "widgetId": "baranwang.charts.hot"
       },
       {
         "id": "home-genre-oumei",
         "style": "stack",
-        "gridSize": [2, 1],
+        "gridSize": [
+          2,
+          1
+        ],
         "title": "欧美电影",
         "functionId": "loadDoubanCharts",
-        "params": [{ "key": "chart", "value": "movie:欧美" }],
+        "params": [
+          {
+            "key": "chart",
+            "value": "movie:欧美"
+          }
+        ],
         "subtitle": "",
         "name": "",
         "count": 0,
         "widgetBundleId": "baranwang.charts.hot",
-        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@832c1dd2715e5c61ddf1ab1fb63ded500a6e50d0/apps/hot-charts/hot-charts.js?v=0.0.3",
-        "iconUrl": ""
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@832c1dd2715e5c61ddf1ab1fb63ded500a6e50d0/apps/hot-charts/hot-charts.js?v=0.0.4",
+        "iconUrl": "",
+        "widgetId": "baranwang.charts.hot"
       },
       {
         "id": "home-genre-riben",
         "style": "stack",
-        "gridSize": [2, 1],
+        "gridSize": [
+          2,
+          1
+        ],
         "title": "日本电影",
         "functionId": "loadDoubanCharts",
-        "params": [{ "key": "chart", "value": "movie:日本" }],
+        "params": [
+          {
+            "key": "chart",
+            "value": "movie:日本"
+          }
+        ],
         "subtitle": "",
         "name": "",
         "count": 0,
         "widgetBundleId": "baranwang.charts.hot",
-        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@832c1dd2715e5c61ddf1ab1fb63ded500a6e50d0/apps/hot-charts/hot-charts.js?v=0.0.3",
-        "iconUrl": ""
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@832c1dd2715e5c61ddf1ab1fb63ded500a6e50d0/apps/hot-charts/hot-charts.js?v=0.0.4",
+        "iconUrl": "",
+        "widgetId": "baranwang.charts.hot"
       },
       {
         "id": "home-genre-meiju",
         "style": "stack",
-        "gridSize": [2, 1],
+        "gridSize": [
+          2,
+          1
+        ],
         "title": "美剧",
         "functionId": "loadDoubanCharts",
-        "params": [{ "key": "chart", "value": "tv:美剧" }],
+        "params": [
+          {
+            "key": "chart",
+            "value": "tv:美剧"
+          }
+        ],
         "subtitle": "",
         "name": "",
         "count": 0,
         "widgetBundleId": "baranwang.charts.hot",
-        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@832c1dd2715e5c61ddf1ab1fb63ded500a6e50d0/apps/hot-charts/hot-charts.js?v=0.0.3",
-        "iconUrl": ""
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@832c1dd2715e5c61ddf1ab1fb63ded500a6e50d0/apps/hot-charts/hot-charts.js?v=0.0.4",
+        "iconUrl": "",
+        "widgetId": "baranwang.charts.hot"
       },
       {
         "id": "home-genre-riju",
         "style": "stack",
-        "gridSize": [2, 1],
+        "gridSize": [
+          2,
+          1
+        ],
         "title": "日剧",
         "functionId": "loadDoubanCharts",
-        "params": [{ "key": "chart", "value": "tv:日剧" }],
+        "params": [
+          {
+            "key": "chart",
+            "value": "tv:日剧"
+          }
+        ],
         "subtitle": "",
         "name": "",
         "count": 0,
         "widgetBundleId": "baranwang.charts.hot",
-        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@832c1dd2715e5c61ddf1ab1fb63ded500a6e50d0/apps/hot-charts/hot-charts.js?v=0.0.3",
-        "iconUrl": ""
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@832c1dd2715e5c61ddf1ab1fb63ded500a6e50d0/apps/hot-charts/hot-charts.js?v=0.0.4",
+        "iconUrl": "",
+        "widgetId": "baranwang.charts.hot"
       },
       {
         "id": "home-genre-hanju",
         "style": "stack",
-        "gridSize": [2, 1],
+        "gridSize": [
+          2,
+          1
+        ],
         "title": "韩剧",
         "functionId": "loadDoubanCharts",
-        "params": [{ "key": "chart", "value": "tv:韩剧" }],
+        "params": [
+          {
+            "key": "chart",
+            "value": "tv:韩剧"
+          }
+        ],
         "subtitle": "",
         "name": "",
         "count": 0,
         "widgetBundleId": "baranwang.charts.hot",
-        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@832c1dd2715e5c61ddf1ab1fb63ded500a6e50d0/apps/hot-charts/hot-charts.js?v=0.0.3",
-        "iconUrl": ""
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@832c1dd2715e5c61ddf1ab1fb63ded500a6e50d0/apps/hot-charts/hot-charts.js?v=0.0.4",
+        "iconUrl": "",
+        "widgetId": "baranwang.charts.hot"
       },
       {
         "id": "home-genre-jilupian",
         "style": "stack",
-        "gridSize": [2, 1],
+        "gridSize": [
+          2,
+          1
+        ],
         "title": "纪录片",
         "functionId": "loadDoubanCharts",
-        "params": [{ "key": "chart", "value": "tv:纪录片" }],
+        "params": [
+          {
+            "key": "chart",
+            "value": "tv:纪录片"
+          }
+        ],
         "subtitle": "",
         "name": "",
         "count": 0,
         "widgetBundleId": "baranwang.charts.hot",
-        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@832c1dd2715e5c61ddf1ab1fb63ded500a6e50d0/apps/hot-charts/hot-charts.js?v=0.0.3",
-        "iconUrl": ""
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@832c1dd2715e5c61ddf1ab1fb63ded500a6e50d0/apps/hot-charts/hot-charts.js?v=0.0.4",
+        "iconUrl": "",
+        "widgetId": "baranwang.charts.hot"
       }
     ]
   },
@@ -476,7 +727,10 @@
       {
         "id": "home-top-250",
         "style": "posterCollage",
-        "gridSize": [4, 4],
+        "gridSize": [
+          4,
+          4
+        ],
         "title": "豆瓣 Top250",
         "functionId": "loadDoubanTop250",
         "params": [],
@@ -484,22 +738,32 @@
         "name": "",
         "count": 0,
         "widgetBundleId": "baranwang.charts.hot",
-        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@832c1dd2715e5c61ddf1ab1fb63ded500a6e50d0/apps/hot-charts/hot-charts.js?v=0.0.3",
-        "iconUrl": ""
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@832c1dd2715e5c61ddf1ab1fb63ded500a6e50d0/apps/hot-charts/hot-charts.js?v=0.0.4",
+        "iconUrl": "",
+        "widgetId": "baranwang.charts.hot"
       },
       {
         "id": "home-top-movie",
         "style": "posterCollage",
-        "gridSize": [4, 4],
+        "gridSize": [
+          4,
+          4
+        ],
         "title": "高分电影",
         "functionId": "loadDoubanCharts",
-        "params": [{ "key": "chart", "value": "movie:豆瓣高分" }],
+        "params": [
+          {
+            "key": "chart",
+            "value": "movie:豆瓣高分"
+          }
+        ],
         "subtitle": "8分以上的高分佳作",
         "name": "",
         "count": 0,
         "widgetBundleId": "baranwang.charts.hot",
-        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@832c1dd2715e5c61ddf1ab1fb63ded500a6e50d0/apps/hot-charts/hot-charts.js?v=0.0.3",
-        "iconUrl": ""
+        "widgetURL": "https://cdn.jsdelivr.net/gh/heberthe/rex-widget@832c1dd2715e5c61ddf1ab1fb63ded500a6e50d0/apps/hot-charts/hot-charts.js?v=0.0.4",
+        "iconUrl": "",
+        "widgetId": "baranwang.charts.hot"
       }
     ]
   }

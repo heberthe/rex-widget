@@ -258,15 +258,15 @@ let M = new S(() => {
     return !1;
   }
 });
-function F(e) {
+function U(e) {
   if (!1 === Z(e)) return !1;
   let t = e.constructor;
   if (void 0 === t || "function" != typeof t) return !0;
   let n = t.prototype;
   return !1 !== Z(n) && !1 !== Object.prototype.hasOwnProperty.call(n, "isPrototypeOf");
 }
-function R(e) {
-  return F(e)
+function F(e) {
+  return U(e)
     ? {
         ...e,
       }
@@ -278,7 +278,7 @@ function R(e) {
           ? new Set(e)
           : e;
 }
-let U = new Set(["string", "number", "symbol"]);
+let R = new Set(["string", "number", "symbol"]);
 function J(e) {
   return e.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
@@ -1014,9 +1014,9 @@ class eM extends Error {
     super("Cannot parse a reference cycle that closes through a transform"), (this.name = "ZodCyclicError");
   }
 }
-let eF = "~memo",
-  eR = [];
-function eU(e) {
+let eU = "~memo",
+  eF = [];
+function eR(e) {
   return null !== e && "object" == typeof e;
 }
 function eJ(e) {
@@ -1054,7 +1054,7 @@ let eL = new WeakMap(),
               let a;
               if (
                 "backward" !== n.direction &&
-                ((r = n), (i = e.value), void 0 !== (a = r[eF]?.backEdges) && eU(i) && a.has(i))
+                ((r = n), (i = e.value), void 0 !== (a = r[eU]?.backEdges) && eR(i) && a.has(i))
               )
                 throw new eM();
               return t(e, n);
@@ -1191,15 +1191,15 @@ let eL = new WeakMap(),
                 2 === t || o ? (r = !0) : (o = !0);
               }
               let d = s.value;
-              if (!eU(d)) return n(s, u);
-              let p = u[eF];
+              if (!eR(d)) return n(s, u);
+              let p = u[eU];
               if (
                 (p ||
                   ((p = {
                     buckets: new WeakMap(),
                     backEdges: void 0,
                   }),
-                  (u[eF] = p)),
+                  (u[eU] = p)),
                 i === u)
               )
                 c = a;
@@ -1223,8 +1223,8 @@ let eL = new WeakMap(),
               t = void 0;
               let y = eK.length > m ? eK.pop() : void 0;
               return v instanceof Promise
-                ? v.then((e) => (y && (y.issues = e.issues.length ? eJ(e.issues) : eR), e))
-                : (y && (y.issues = v.issues.length ? eJ(v.issues) : eR), v);
+                ? v.then((e) => (y && (y.issues = e.issues.length ? eJ(e.issues) : eF), e))
+                : (y && (y.issues = v.issues.length ? eJ(v.issues) : eF), v);
             };
           (e._zod.parse = l), e._zod.run === n && (e._zod.run = l);
         });
@@ -1881,7 +1881,7 @@ let tM = em("$ZodURL", (e, t) => {
         }
       });
   }),
-  tF = em("$ZodEmoji", (e, t) => {
+  tU = em("$ZodEmoji", (e, t) => {
     t.pattern ??
       (t.pattern = RegExp(
         "^(?=[\\s\\S]*[\\p{Extended_Pictographic}\\p{Regional_Indicator}\\u20E3])[\\p{Extended_Pictographic}\\p{Emoji_Component}]+$",
@@ -1889,14 +1889,14 @@ let tM = em("$ZodURL", (e, t) => {
       )),
       tI.init(e, t);
   }),
-  tR = em("$ZodNanoID", (e, t) => {
+  tF = em("$ZodNanoID", (e, t) => {
     var n;
     if (void 0 !== t.length && (!Number.isInteger(t.length) || t.length < 1))
       throw Error(`Invalid nanoid length: ${t.length}`);
     t.pattern ?? (t.pattern = void 0 === t.length ? eX : ((n = t.length), RegExp(`^[a-zA-Z0-9_-]{${n}}$`))),
       tI.init(e, t);
   }),
-  tU = em("$ZodCUID", (e, t) => {
+  tR = em("$ZodCUID", (e, t) => {
     t.pattern ?? (t.pattern = eB), tI.init(e, t);
   }),
   tJ = em("$ZodCUID2", (e, t) => {
@@ -2568,7 +2568,7 @@ function nv(e, t, n) {
         valid: !0,
         data: t,
       };
-    if (F(t) && F(n)) {
+    if (U(t) && U(n)) {
       let r = Object.keys(n),
         i = Object.keys(t).filter((e) => -1 !== r.indexOf(e)),
         a = {
@@ -2628,7 +2628,7 @@ let ny = em("$ZodRecord", (e, t) => {
     n?.attach(e),
       (e._zod.parse = (r, i) => {
         let a = r.value;
-        if (!F(a))
+        if (!U(a))
           return (
             r.issues.push({
               expected: "record",
@@ -2772,7 +2772,7 @@ let ny = em("$ZodRecord", (e, t) => {
       r = new Set(n);
     (e._zod.values = r),
       ep(e, "pattern", (e) => {
-        let t = $(e.def.entries).filter((e) => U.has(typeof e));
+        let t = $(e.def.entries).filter((e) => R.has(typeof e));
         return new RegExp(t.length ? `^(${t.map((e) => J(e.toString())).join("|")})$` : "^[^\\s\\S]$");
       }),
       (e._zod.parse = (t, i) => {
@@ -3029,7 +3029,7 @@ let nZ = globalThis.__zod_globalRegistry;
 function nM(e) {
   return (e.checks && (e.checks = [...e.checks]), e);
 }
-function nF(e, t) {
+function nU(e, t) {
   return new tc({
     check: "less_than",
     ...K(t),
@@ -3037,7 +3037,7 @@ function nF(e, t) {
     inclusive: !1,
   });
 }
-function nR(e, t) {
+function nF(e, t) {
   return new tc({
     check: "less_than",
     ...K(t),
@@ -3045,7 +3045,7 @@ function nR(e, t) {
     inclusive: !0,
   });
 }
-function nU(e, t) {
+function nR(e, t) {
   return new td({
     check: "greater_than",
     ...K(t),
@@ -3946,13 +3946,13 @@ let rP = em(
     return rk(rP)(e, t, r);
   },
   rM = async (e, t, n) => rk(rP)(e, t, n);
-function rF() {
+function rU() {
   eg.memoizer ||
     eb({
       memoizer: eq,
     });
 }
-let rR = em(
+let rF = em(
     "ZodType",
     (e, t) => (
       eg.localeError ||
@@ -4117,7 +4117,7 @@ let rR = em(
       refine(e, t) {
         return this.check(
           (function (e, t = {}) {
-            return new iR({
+            return new iF({
               type: "custom",
               check: "custom",
               fn: e,
@@ -4222,7 +4222,7 @@ let rR = em(
             type: "default",
             innerType: t,
             get defaultValue() {
-              return "function" == typeof n ? n() : R(n);
+              return "function" == typeof n ? n() : F(n);
             },
           })
         );
@@ -4236,7 +4236,7 @@ let rR = em(
             type: "prefault",
             innerType: t,
             get defaultValue() {
-              return "function" == typeof n ? n() : R(n);
+              return "function" == typeof n ? n() : F(n);
             },
           })
         );
@@ -4258,7 +4258,7 @@ let rR = em(
         var e;
         return (
           (e = this),
-          new iF({
+          new iU({
             type: "readonly",
             innerType: e,
           })
@@ -4445,11 +4445,11 @@ let rR = em(
       },
     },
   ),
-  rU = em(
+  rR = em(
     "_ZodString",
     (e, t) => {
       tT.init(e, t),
-        rR.init(e, t),
+        rF.init(e, t),
         (e._zod.processJSONSchema = (t, n, r) =>
           ((e, t, n) => {
             n.type = "string";
@@ -4598,7 +4598,7 @@ let rR = em(
   rJ = em(
     "ZodString",
     (e, t) => {
-      tT.init(e, t), rU.init(e, t);
+      tT.init(e, t), rR.init(e, t);
     },
     {
       email(e) {
@@ -4901,7 +4901,7 @@ function rL(e) {
   );
 }
 let rK = em("ZodStringFormat", (e, t) => {
-    tI.init(e, t), rU.init(e, t);
+    tI.init(e, t), rR.init(e, t);
   }),
   rq = em("ZodISODateTime", (e, t) => {
     tB.init(e, t), rK.init(e, t);
@@ -4928,13 +4928,13 @@ let rK = em("ZodStringFormat", (e, t) => {
     tM.init(e, t), rK.init(e, t);
   }),
   rQ = em("ZodEmoji", (e, t) => {
-    tF.init(e, t), rK.init(e, t);
+    tU.init(e, t), rK.init(e, t);
   }),
   r0 = em("ZodNanoID", (e, t) => {
-    tR.init(e, t), rK.init(e, t);
+    tF.init(e, t), rK.init(e, t);
   }),
   r1 = em("ZodCUID", (e, t) => {
-    tU.init(e, t), rK.init(e, t);
+    tR.init(e, t), rK.init(e, t);
   }),
   r2 = em("ZodCUID2", (e, t) => {
     tJ.init(e, t), rK.init(e, t);
@@ -4976,7 +4976,7 @@ let rK = em("ZodStringFormat", (e, t) => {
     "ZodNumber",
     (e, t) => {
       t8.init(e, t),
-        rR.init(e, t),
+        rF.init(e, t),
         (e._zod.processJSONSchema = (t, n, r) =>
           ((e, t, n, r) => {
             let { minimum: i, maximum: a, multipleOf: o, exclusiveMaximum: l, exclusiveMinimum: s, isInt: u } = rl(e);
@@ -5033,7 +5033,7 @@ let rK = em("ZodStringFormat", (e, t) => {
       },
       {
         gt(e, t) {
-          return this.check(nU(e, t));
+          return this.check(nR(e, t));
         },
         gte(e, t) {
           return this.check(nJ(e, t));
@@ -5042,13 +5042,13 @@ let rK = em("ZodStringFormat", (e, t) => {
           return this.check(nJ(e, t));
         },
         lt(e, t) {
-          return this.check(nF(e, t));
+          return this.check(nU(e, t));
         },
         lte(e, t) {
-          return this.check(nR(e, t));
+          return this.check(nF(e, t));
         },
         max(e, t) {
-          return this.check(nR(e, t));
+          return this.check(nF(e, t));
         },
         int(e) {
           return this.check(is(e));
@@ -5057,16 +5057,16 @@ let rK = em("ZodStringFormat", (e, t) => {
           return this.check(is(e));
         },
         positive(e) {
-          return this.check(nU(0, e));
+          return this.check(nR(0, e));
         },
         nonnegative(e) {
           return this.check(nJ(0, e));
         },
         negative(e) {
-          return this.check(nF(0, e));
+          return this.check(nU(0, e));
         },
         nonpositive(e) {
-          return this.check(nR(0, e));
+          return this.check(nF(0, e));
         },
         multipleOf(e, t) {
           return this.check(nL(e, t));
@@ -5103,7 +5103,7 @@ function is(e) {
 }
 let iu = em("ZodBoolean", (e, t) => {
   nt.init(e, t),
-    rR.init(e, t),
+    rF.init(e, t),
     (e._zod.processJSONSchema = (e, t, n) => {
       t.type = "boolean";
     });
@@ -5115,7 +5115,7 @@ function ic(e) {
   });
 }
 let id = em("ZodUnknown", (e, t) => {
-  nn.init(e, t), rR.init(e, t), (e._zod.processJSONSchema = (e, t, n) => void 0);
+  nn.init(e, t), rF.init(e, t), (e._zod.processJSONSchema = (e, t, n) => void 0);
 });
 function ip() {
   return new id({
@@ -5124,7 +5124,7 @@ function ip() {
 }
 let ih = em("ZodNever", (e, t) => {
     nr.init(e, t),
-      rR.init(e, t),
+      rF.init(e, t),
       (e._zod.processJSONSchema = (e, t, n) => {
         t.not = {};
       });
@@ -5132,9 +5132,9 @@ let ih = em("ZodNever", (e, t) => {
   im = em(
     "ZodArray",
     (e, t) => {
-      rF(),
+      rU(),
         no.init(e, t),
-        rR.init(e, t),
+        rF.init(e, t),
         (e._zod.processJSONSchema = (t, n, r) =>
           ((e, t, n, r) => {
             let i = e._zod.def,
@@ -5179,9 +5179,9 @@ let iy = em(
   (e, t) => {
     var n;
     let r, i;
-    rF(),
+    rU(),
       np.init(e, t),
-      rR.init(e, t),
+      rF.init(e, t),
       (e._zod.processJSONSchema = (t, n, r) =>
         ((e, t, n, r) => {
           let i = e._zod.def,
@@ -5287,7 +5287,7 @@ let iy = em(
       );
     },
     extend(e) {
-      if (!F(e)) throw Error("Invalid input to extend: expected a plain object");
+      if (!U(e)) throw Error("Invalid input to extend: expected a plain object");
       let t = this._zod.def.checks;
       if (t && t.length > 0) {
         let t = I(this);
@@ -5303,7 +5303,7 @@ let iy = em(
       );
     },
     safeExtend(e) {
-      if (!F(e)) throw Error("Invalid input to safeExtend: expected a plain object");
+      if (!U(e)) throw Error("Invalid input to safeExtend: expected a plain object");
       return L(
         this,
         C(this._zod.def, {
@@ -5419,7 +5419,7 @@ function ib(e, t) {
 }
 let i_ = em("ZodUnion", (e, t) => {
   nh.init(e, t),
-    rR.init(e, t),
+    rF.init(e, t),
     (e._zod.processJSONSchema = (t, n, r) => {
       let i, a, o;
       (a = !1 === (i = e._zod.def).inclusive),
@@ -5442,7 +5442,7 @@ function ik(e, t) {
 }
 let iw = em("ZodIntersection", (e, t) => {
     nm.init(e, t),
-      rR.init(e, t),
+      rF.init(e, t),
       (e._zod.processJSONSchema = (t, n, r) => {
         let i, a, o, l, s;
         (a = nX((i = e._zod.def).left, t, {
@@ -5462,9 +5462,9 @@ let iw = em("ZodIntersection", (e, t) => {
       });
   }),
   iO = em("ZodRecord", (e, t) => {
-    rF(),
+    rU(),
       ny.init(e, t),
-      rR.init(e, t),
+      rF.init(e, t),
       (e._zod.processJSONSchema = (t, n, r) =>
         ((e, t, n, r) => {
           let i = e._zod.def;
@@ -5583,7 +5583,7 @@ function i$(e, t, n) {
 }
 let iz = em("ZodEnum", (e, t) => {
   ng.init(e, t),
-    rR.init(e, t),
+    rF.init(e, t),
     (e._zod.processJSONSchema = (t, n, r) =>
       ((e, t) => {
         let n = $(e._zod.def.entries);
@@ -5633,9 +5633,9 @@ function iP(e, t) {
   });
 }
 let iS = em("ZodTransform", (e, t) => {
-    rF(),
+    rU(),
       nb.init(e, t),
-      rR.init(e, t),
+      rF.init(e, t),
       (e._zod.processJSONSchema = (t, n, r) => {
         nG(e, t, n, r, "Transforms cannot be represented in JSON Schema");
       }),
@@ -5656,7 +5656,7 @@ let iS = em("ZodTransform", (e, t) => {
   }),
   ix = em("ZodOptional", (e, t) => {
     nk.init(e, t),
-      rR.init(e, t),
+      rF.init(e, t),
       (e._zod.processJSONSchema = (t, n, r) => rm(e, t, n, r)),
       (e.unwrap = () => e._zod.def.innerType);
   });
@@ -5668,13 +5668,13 @@ function ij(e) {
 }
 let iT = em("ZodExactOptional", (e, t) => {
     nw.init(e, t),
-      rR.init(e, t),
+      rF.init(e, t),
       (e._zod.processJSONSchema = (t, n, r) => rm(e, t, n, r)),
       (e.unwrap = () => e._zod.def.innerType);
   }),
   iI = em("ZodNullable", (e, t) => {
     nO.init(e, t),
-      rR.init(e, t),
+      rF.init(e, t),
       (e._zod.processJSONSchema = (t, n, r) => {
         let i, a, o;
         (a = nX((i = e._zod.def).innerType, t, r)),
@@ -5698,7 +5698,7 @@ function iA(e) {
 }
 let iN = em("ZodDefault", (e, t) => {
     n$.init(e, t),
-      rR.init(e, t),
+      rF.init(e, t),
       (e._zod.processJSONSchema = (t, n, r) => {
         let i, a;
         nX((i = e._zod.def).innerType, t, r),
@@ -5710,7 +5710,7 @@ let iN = em("ZodDefault", (e, t) => {
   }),
   iE = em("ZodPrefault", (e, t) => {
     nP.init(e, t),
-      rR.init(e, t),
+      rF.init(e, t),
       (e._zod.processJSONSchema = (t, n, r) =>
         ((e, t, n, r) => {
           let i = e._zod.def;
@@ -5722,7 +5722,7 @@ let iN = em("ZodDefault", (e, t) => {
   }),
   iC = em("ZodNonOptional", (e, t) => {
     nS.init(e, t),
-      rR.init(e, t),
+      rF.init(e, t),
       (e._zod.processJSONSchema = (t, n, r) => {
         let i;
         nX((i = e._zod.def).innerType, t, r), (t.seen.get(e).ref = i.innerType);
@@ -5731,7 +5731,7 @@ let iN = em("ZodDefault", (e, t) => {
   }),
   iD = em("ZodCatch", (e, t) => {
     nT.init(e, t),
-      rR.init(e, t),
+      rF.init(e, t),
       (e._zod.processJSONSchema = (t, n, r) =>
         ((e, t, n, r) => {
           let i,
@@ -5750,7 +5750,7 @@ let iN = em("ZodDefault", (e, t) => {
   }),
   iZ = em("ZodPipe", (e, t) => {
     nI.init(e, t),
-      rR.init(e, t),
+      rF.init(e, t),
       (e._zod.processJSONSchema = (t, n, r) => {
         let i, a, o;
         (a = (i = e._zod.def).in._zod.traits.has("$ZodTransform")),
@@ -5767,23 +5767,23 @@ function iM(e, t) {
     out: t,
   });
 }
-let iF = em("ZodReadonly", (e, t) => {
+let iU = em("ZodReadonly", (e, t) => {
     nN.init(e, t),
-      rR.init(e, t),
+      rF.init(e, t),
       (e._zod.processJSONSchema = (t, n, r) => {
         let i;
         nX((i = e._zod.def).innerType, t, r), (t.seen.get(e).ref = i.innerType), (n.readOnly = !0);
       }),
       (e.unwrap = () => e._zod.def.innerType);
   }),
-  iR = em("ZodCustom", (e, t) => {
+  iF = em("ZodCustom", (e, t) => {
     nC.init(e, t),
-      rR.init(e, t),
+      rF.init(e, t),
       (e._zod.processJSONSchema = (t, n, r) => {
         nG(e, t, n, r, "Custom types cannot be represented in JSON Schema");
       });
   });
-function iU(e, t, n, r, i, a, o) {
+function iR(e, t, n, r, i, a, o) {
   try {
     var l = e[a](o),
       s = l.value;
@@ -5800,10 +5800,10 @@ function iJ(e) {
     return new Promise(function (r, i) {
       var a = e.apply(t, n);
       function o(e) {
-        iU(a, r, i, o, l, "next", e);
+        iR(a, r, i, o, l, "next", e);
       }
       function l(e) {
-        iU(a, r, i, o, l, "throw", e);
+        iR(a, r, i, o, l, "throw", e);
       }
       o(void 0);
     });
@@ -6401,7 +6401,7 @@ function ae(e, t) {
                     ),
                   null);
             })());
-          return h
+          return h && h.meta.posterPath
             ? i7(
                 {
                   id: (r = h.meta).id,
@@ -7603,7 +7603,7 @@ let aM = aT.map((e) => ({
     title: e.title,
     value: `${e.type}:${e.tag}`,
   })),
-  aF = ig({
+  aU = ig({
     title: rL().optional().default(""),
     img: rL().optional().default(""),
     imageCover: rL().optional().default(""),
@@ -7618,14 +7618,14 @@ let aM = aT.map((e) => ({
     order: iW().optional(),
     channelId: iW().optional(),
   }),
-  aR = ig({
+  aF = ig({
     code: iB().optional(),
     data: ig({
       items: iv(
         ig({
           name: rL().optional(),
           subCardTitle: rL().optional(),
-          contents: iv(aF).optional().default([]),
+          contents: iv(aU).optional().default([]),
         }),
       )
         .optional()
@@ -7637,7 +7637,7 @@ let aM = aT.map((e) => ({
       ? t
       : [];
   });
-function aU(e, t, n, r, i, a, o) {
+function aR(e, t, n, r, i, a, o) {
   try {
     var l = e[a](o),
       s = l.value;
@@ -8166,7 +8166,7 @@ class aY {
             headers: {
               Referer: `https://www.iqiyi.com/ranks1/${s.channelId}/${u}`,
             },
-            schema: aR,
+            schema: aF,
             successStatus: [200],
             cache: {
               cacheKey: `charts:iqiyi:rank:${s.channelId}:${u}:${n}`,
@@ -8323,10 +8323,10 @@ class aY {
       return new Promise(function (n, i) {
         var a = r.apply(e, t);
         function o(e) {
-          aU(a, n, i, o, l, "next", e);
+          aR(a, n, i, o, l, "next", e);
         }
         function l(e) {
-          aU(a, n, i, o, l, "throw", e);
+          aR(a, n, i, o, l, "throw", e);
         }
         o(void 0);
       });
@@ -9949,18 +9949,18 @@ ox.map((e) => ({
   title: e.title,
   value: e.key,
 }));
-let oF = [
+let oU = [
     7, 12, 17, 22, 7, 12, 17, 22, 7, 12, 17, 22, 7, 12, 17, 22, 5, 9, 14, 20, 5, 9, 14, 20, 5, 9, 14, 20, 5, 9, 14, 20,
     4, 11, 16, 23, 4, 11, 16, 23, 4, 11, 16, 23, 4, 11, 16, 23, 6, 10, 15, 21, 6, 10, 15, 21, 6, 10, 15, 21, 6, 10, 15,
     21,
   ],
-  oR = Array.from(
+  oF = Array.from(
     {
       length: 64,
     },
     (e, t) => Math.floor(0x100000000 * Math.abs(Math.sin(t + 1))) >>> 0,
   );
-function oU(e) {
+function oR(e) {
   let t = "";
   for (let n = 0; n < 4; n += 1) t += ((e >>> (8 * n)) & 0xff).toString(16).padStart(2, "0");
   return t;
@@ -10444,14 +10444,14 @@ class o8 {
                           : e < 48
                             ? ((a = n ^ r ^ i), (o = (3 * e + 5) % 16))
                             : ((a = r ^ (n | ~i)), (o = (7 * e) % 16));
-                      let l = (t + a + oR[e] + c[o]) >>> 0,
-                        s = oF[e],
+                      let l = (t + a + oF[e] + c[o]) >>> 0,
+                        s = oU[e],
                         u = ((l << s) | (l >>> (32 - s))) >>> 0;
                       (t = i), (i = r), (r = n), (n = (n + u) >>> 0);
                     }
                     (o = (o + t) >>> 0), (l = (l + n) >>> 0), (s = (s + r) >>> 0), (u = (u + i) >>> 0);
                   }
-                  return `${oU(o)}${oU(l)}${oU(s)}${oU(u)}`;
+                  return `${oR(o)}${oR(l)}${oR(s)}${oR(u)}`;
                 })(`${a}&${o}&${oQ}&${e}`)),
               s = yield this.fetch.get("https://acs.youku.com/h5/mtop.youku.columbus.gateway.new.execute/1.0/", {
                 params: {
@@ -11132,97 +11132,137 @@ o3.map((e) => ({
     })()),
   (loadTrending = (e) =>
     ln(function* () {
-      var t, n;
-      let r = an(e);
-      return (
-        (t = (null == e ? void 0 : e.time_window) === "day" ? "day" : "week"),
-        (n = r.language),
-        iV(function* () {
-          let e = `charts:tmdb:trending:${t}:${n}`,
-            r = yield iK.getJson(e);
-          if (r) return r;
-          let i = yield Widget.tmdb.get(`trending/all/${t}`, {
-              params: {
-                language: n,
-              },
-            }),
-            a = i0.safeParse(i);
-          if (!a.success) return [];
-          let o = [];
-          for (let e of a.data.results) {
-            var l, s, u, c, d;
-            let t = null == (u = null != (l = e.title) ? l : e.name) ? void 0 : u.trim();
-            if (!t || !(e.poster_path || e.backdrop_path)) continue;
-            let n = i5(e.vote_average),
-              r = null == (c = null != (s = e.release_date) ? s : e.first_air_date) ? void 0 : c.trim();
-            o.push(
-              (function (e) {
-                for (var t = 1; t < arguments.length; t++) {
-                  var n = null != arguments[t] ? arguments[t] : {},
-                    r = Object.keys(n);
-                  "function" == typeof Object.getOwnPropertySymbols &&
-                    (r = r.concat(
-                      Object.getOwnPropertySymbols(n).filter(function (e) {
-                        return Object.getOwnPropertyDescriptor(n, e).enumerable;
-                      }),
-                    )),
-                    r.forEach(function (t) {
-                      var r;
-                      (r = n[t]),
-                        t in e
-                          ? Object.defineProperty(e, t, {
-                              value: r,
-                              enumerable: !0,
-                              configurable: !0,
-                              writable: !0,
-                            })
-                          : (e[t] = r);
-                    });
-                }
-                return e;
-              })(
-                {
-                  id: e.id,
-                  type: "tmdb",
-                  mediaType: e.media_type,
-                  title: t,
+      var t;
+      let n = an(e),
+        r = (null == e ? void 0 : e.time_window) === "day" ? "day" : "week",
+        i = new aN(),
+        [a, o, l] = yield Promise.all([
+          ((t = n.language),
+          iV(function* () {
+            let e = `charts:tmdb:trending:${r}:${t}`,
+              n = yield iK.getJson(e);
+            if (n) return n;
+            let i = yield Widget.tmdb.get(`trending/all/${r}`, {
+                params: {
+                  language: t,
                 },
-                e.poster_path
-                  ? {
-                      posterPath: e.poster_path,
-                    }
-                  : {},
-                e.backdrop_path
-                  ? {
-                      backdropPath: e.backdrop_path,
-                    }
-                  : {},
-                r
-                  ? {
-                      releaseDate: r,
-                    }
-                  : {},
-                void 0 !== n
-                  ? {
-                      rating: n,
-                    }
-                  : {},
-                (null == (d = e.overview) ? void 0 : d.trim())
-                  ? {
-                      description: e.overview.trim(),
-                    }
-                  : {},
-              ),
+              }),
+              a = i0.safeParse(i);
+            if (!a.success) return [];
+            let o = [];
+            for (let e of a.data.results) {
+              var l, s, u, c, d;
+              let t = null == (u = null != (l = e.title) ? l : e.name) ? void 0 : u.trim();
+              if (!t || !(e.poster_path || e.backdrop_path)) continue;
+              let n = i5(e.vote_average),
+                r = null == (c = null != (s = e.release_date) ? s : e.first_air_date) ? void 0 : c.trim();
+              o.push(
+                (function (e) {
+                  for (var t = 1; t < arguments.length; t++) {
+                    var n = null != arguments[t] ? arguments[t] : {},
+                      r = Object.keys(n);
+                    "function" == typeof Object.getOwnPropertySymbols &&
+                      (r = r.concat(
+                        Object.getOwnPropertySymbols(n).filter(function (e) {
+                          return Object.getOwnPropertyDescriptor(n, e).enumerable;
+                        }),
+                      )),
+                      r.forEach(function (t) {
+                        var r;
+                        (r = n[t]),
+                          t in e
+                            ? Object.defineProperty(e, t, {
+                                value: r,
+                                enumerable: !0,
+                                configurable: !0,
+                                writable: !0,
+                              })
+                            : (e[t] = r);
+                      });
+                  }
+                  return e;
+                })(
+                  {
+                    id: e.id,
+                    type: "tmdb",
+                    mediaType: e.media_type,
+                    title: t,
+                  },
+                  e.poster_path
+                    ? {
+                        posterPath: e.poster_path,
+                      }
+                    : {},
+                  e.backdrop_path
+                    ? {
+                        backdropPath: e.backdrop_path,
+                      }
+                    : {},
+                  r
+                    ? {
+                        releaseDate: r,
+                      }
+                    : {},
+                  void 0 !== n
+                    ? {
+                        rating: n,
+                      }
+                    : {},
+                  (null == (d = e.overview) ? void 0 : d.trim())
+                    ? {
+                        description: e.overview.trim(),
+                      }
+                    : {},
+                ),
+              );
+            }
+            return (
+              iK.setJson(e, o, {
+                ttl: 86400000,
+              }),
+              o
             );
-          }
-          return (
-            iK.setJson(e, o, {
-              ttl: 86400000,
-            }),
-            o
-          );
-        })()
-      );
+          })()).catch(() => []),
+          i.fetchTagChart("movie", "热门", 1).catch(() => []),
+          i.fetchTagChart("tv", "热门", 1).catch(() => []),
+        ]),
+        s = [...o, ...l].map((e) => {
+          var t;
+          return {
+            platform: "douban",
+            nativeId: e.id,
+            title: e.title,
+            subtitle: e.subtitle,
+            description: e.description,
+            mediaType: "movie" === e.mediaType ? "movie" : "tv",
+            rating: e.rating,
+            posterUrl: null != (t = e.posterPath) ? t : e.coverUrl,
+          };
+        }),
+        u = yield ae(
+          s,
+          li(lr({}, n), {
+            skipUnmatched: !1,
+          }),
+        ),
+        c = new Set(),
+        d = (e) => {
+          let t = "tmdb" === e.type ? `tmdb:${e.mediaType}:${e.id}` : `${e.type}:${e.id}`;
+          return c.has(t) ? null : (c.add(t), e);
+        },
+        p = a.map(d).filter((e) => null !== e),
+        f = u.map(d).filter((e) => null !== e),
+        h = [],
+        m = 0,
+        v = 0;
+      for (; h.length < 40 && (m < p.length || v < f.length); )
+        m < p.length && h.push(p[m++]), v < f.length && h.push(f[v++]);
+      return h.map((e) => {
+        var t;
+        return li(lr({}, e), {
+          backdropPath: null != (t = e.backdropPath) ? t : e.posterPath,
+        });
+      });
     })()),
   (loadDoubanTop250 = (e) =>
     ln(function* () {
