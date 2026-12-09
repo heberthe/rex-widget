@@ -378,17 +378,25 @@ loadTrending = async (params) => {
   const international = tmdbItems.map(dedup).filter((item): item is VideoItem => item !== null);
   const domestic = [...chinaMovies, ...chinaTvs].map(dedup).filter((item): item is VideoItem => item !== null);
 
-  // 国际/国内逐条交错混合，最多 20 条
-  const output: VideoItem[] = [];
+  // 国际/国内逐条交错混合
+  const mixed: VideoItem[] = [];
   let i = 0;
   let j = 0;
-  while (output.length < 20 && (i < international.length || j < domestic.length)) {
-    if (i < international.length) output.push(international[i++]);
-    if (j < domestic.length) output.push(domestic[j++]);
+  while (mixed.length < 40 && (i < international.length || j < domestic.length)) {
+    if (i < international.length) mixed.push(international[i++]);
+    if (j < domestic.length) mixed.push(domestic[j++]);
   }
 
-  // banner/fullWidthBackdrop 需要横图，缺 backdrop 的条目用海报兜底
-  return output.map((item) => ({
+  // 统一按年份过滤（trending 国际池也会混入往年经典片），仅保留今年内容
+  const minYear = new Date().getFullYear();
+  const output = mixed.filter((item) => {
+    if (!item.releaseDate) return true;
+    const year = Number(/^(\d{4})/.exec(item.releaseDate)?.[1]);
+    return Number.isSafeInteger(year) ? year >= minYear : true;
+  });
+
+  // 最多 20 条；banner/fullWidthBackdrop 需要横图，缺 backdrop 的条目用海报兜底
+  return output.slice(0, 20).map((item) => ({
     ...item,
     backdropPath: item.backdropPath ?? item.posterPath,
   }));
